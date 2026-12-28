@@ -141,7 +141,7 @@ export function ProgressView({ sessions = [], weights = [], mätningar = [], act
           <div style={{ display: "flex", alignItems: "flex-end", gap: 6, height: 118, borderBottom: `1px solid ${C.border}`, paddingBottom: 6 }}>
             {veckor.map((v, i) => (
               <div key={i} style={{ flex: 1, height: Math.max(2, (v.ton / maxTon) * 100),
-                background: i === veckor.length - 1 ? C.lime : C.border, borderRadius: 3,
+                background: i === veckor.length - 1 ? C.accent : C.accentDeep, borderRadius: 3,
                 opacity: v.ton ? 1 : 0.35 }} title={`${v.ton.toFixed(1)} ton · ${v.pass} pass`} />
             ))}
           </div>

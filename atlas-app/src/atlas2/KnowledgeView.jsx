@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { C, HFONT, MONO, hdr, label, btnText, card, volt } from "./design.js";
+import { C, HFONT, MONO, hdr, label, btnText, card, tint } from "./design.js";
 import { TOPICS, KNOWLEDGE, LEVELS, CATEGORIES, MEDICAL_DISCLAIMER } from "../data/knowledge.js";
 import { MUSCLES } from "../data/muscles.js";
 
@@ -116,9 +116,9 @@ export function KnowledgeView({ onClose }) {
           <button key={f.id} onClick={() => { setFlik(f.id); setÖppen(null); }} data-kflik={f.id}
             style={{
               padding: "8px 14px", minHeight: 40, borderRadius: 999, cursor: "pointer", fontSize: 12.5,
-              border: `1px solid ${flik === f.id ? C.lime : C.border}`,
-              color: flik === f.id ? C.lime : C.muted,
-              background: flik === f.id ? volt(.08) : C.card2,
+              border: `1px solid ${flik === f.id ? C.accent : C.border}`,
+              color: flik === f.id ? C.accentText : C.muted,
+              background: flik === f.id ? tint(.08) : C.card2,
             }}>{f.namn}</button>
         ))}
       </div>

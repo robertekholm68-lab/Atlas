@@ -2133,6 +2133,22 @@ Glyfvakten i `ikoner.test.jsx` täcker nu sju filer och alla tretton tecknen.
 och konstant, men i en vy utan slack är liten och konstant precis det som
 avgör.
 
+## Grafisk profil 3.5 (2026-12-28)
+
+Askr 2.0 följer ASKR Performance grafiska manual 3.5, samma grund som AP Klubb
+och AP Medlem. Guiden från juli (Volt, Archivo, Inter, JetBrains Mono) gäller
+inte längre.
+
+- **Färger** bor i `atlas2/design.js`. `C.lime`/`volt()` heter nu `C.accent`/
+  `tint()`. Text i accentfärg är `C.accentText`, text på accenten `C.onAccent`.
+- **Accenten är app-avdelningens blå (#2962FF).** Manualen har ingen egen färg
+  för gymappen. Kartans statusfärger är data och är orörda.
+- **Montserrat** bäddas in ur `src/assets/brand/`. Inget anrop till Google Fonts.
+- **Märket är AP-symbolen ensam.** Appens nya namn är inte bestämt, så texten
+  säger fortfarande Askr. Applogotyp enligt mönstret AP + namn återstår.
+- **Inte omgjort:** desktop- och mobilbygget (färger och typsnitt) samt
+  landningssidorna i `landing/`.
+
 ## Matloggen bakåt i tiden
 
 Matvyn var låst till dagens datum: `foodLog` filtrerades på `idag(e.ts)` och

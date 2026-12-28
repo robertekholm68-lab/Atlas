@@ -10,7 +10,7 @@
 // visas som ren information och kommenteras inte.
 
 import { useState } from "react";
-import { C, HFONT, MONO, hdr, label, card, btnGhost, volt } from "./design.js";
+import { C, HFONT, MONO, hdr, label, card, btnGhost, tint } from "./design.js";
 import { SUPPLEMENTS } from "../data/supplements.js";
 import { takenToday, toggleToday, streak, adherence } from "../engines/supplements.js";
 
@@ -20,8 +20,8 @@ function Bock({ på }) {
   return (
     <span aria-hidden style={{
       width: 22, height: 22, borderRadius: 7, flexShrink: 0, display: "grid", placeItems: "center",
-      border: `1px solid ${på ? C.lime : C.border}`, background: på ? C.lime : "transparent",
-      color: C.bg, fontSize: 14, fontWeight: 700, lineHeight: 1,
+      border: `1px solid ${på ? C.accent : C.border}`, background: på ? C.accent : "transparent",
+      color: C.onAccent, fontSize: 14, fontWeight: 700, lineHeight: 1,
     }}>{på ? "✓" : ""}</span>
   );
 }
@@ -39,7 +39,7 @@ export function SupplementsPanel({ mina = [], logg = [], onBocka, onÄndra, komp
   if (!valda.length && !väljer) {
     return (
       <div style={{ ...card }}>
-        <div style={label(C.lime)}>Dagens tillskott</div>
+        <div style={label(C.accentText)}>Dagens tillskott</div>
         <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.6, marginTop: 8 }}>
           Lägg till det du faktiskt tar, så håller jag räkningen. Det handlar om
           att det blir taget — inte när på dagen.
@@ -53,7 +53,7 @@ export function SupplementsPanel({ mina = [], logg = [], onBocka, onÄndra, komp
     return (
       <div style={{ ...card }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-          <div style={label(C.lime)}>Välj tillskott</div>
+          <div style={label(C.accentText)}>Välj tillskott</div>
           <button onClick={() => setVäljer(false)} style={{
             background: "none", border: "none", cursor: "pointer", minHeight: 44, padding: "0 2px",
             fontFamily: MONO, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: C.muted,
@@ -95,7 +95,7 @@ export function SupplementsPanel({ mina = [], logg = [], onBocka, onÄndra, komp
   return (
     <div style={{ ...card }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10 }}>
-        <div style={label(C.lime)}>Dagens tillskott</div>
+        <div style={label(C.accentText)}>Dagens tillskott</div>
         <button onClick={() => setVäljer(true)} style={{
           background: "none", border: "none", cursor: "pointer", minHeight: 44, padding: "0 2px",
           fontFamily: MONO, fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase", color: C.muted,

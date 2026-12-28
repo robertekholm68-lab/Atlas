@@ -27,7 +27,7 @@ export function BottomNav({ aktiv, onChange }) {
     <nav style={{
       position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 40,
       maxWidth: MOBIL_MAX, margin: "0 auto",
-      background: "rgba(10,10,10,0.94)", backdropFilter: "blur(12px)",
+      background: "rgba(11,11,13,0.94)", backdropFilter: "blur(12px)",
       borderTop: `1px solid ${C.border}`,
       display: "flex", paddingBottom: "env(safe-area-inset-bottom)",
     }}>
@@ -37,10 +37,10 @@ export function BottomNav({ aktiv, onChange }) {
           <button key={id} onClick={() => onChange(id)} aria-current={på ? "page" : undefined} style={{
             flex: 1, background: "none", border: "none", cursor: "pointer",
             padding: "9px 0 11px", display: "flex", flexDirection: "column",
-            alignItems: "center", gap: 4, color: på ? C.lime : C.muted,
+            alignItems: "center", gap: 4, color: på ? C.accentText : C.muted,
           }}>
-            <NavIcon name={id} size={23} color={på ? C.lime : C.muted} />
-            <span style={{ fontFamily: HFONT, fontSize: 10.5, fontWeight: 700, letterSpacing: 1.1, textTransform: "uppercase" }}>{l}</span>
+            <NavIcon name={id} size={23} color={på ? C.accentText : C.muted} />
+            <span style={{ fontFamily: HFONT, fontSize: 10, fontWeight: 700, letterSpacing: 0.3, textTransform: "uppercase" }}>{l}</span>
           </button>
         );
       })}

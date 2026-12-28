@@ -130,7 +130,7 @@ export function primärMuskel(exercise) {
  * kroppsform utan att behöva ett separat siluettlager. Utan konturen skulle en
  * ensam markerad muskel sväva i tomma intet och vara omöjlig att placera.
  */
-export function MuskelIkon({ exercise, size = 34, färg = "#D4FF00", kontur = "#3A3A3A" }) {
+export function MuskelIkon({ exercise, size = 34, färg = "#7C9CFF", kontur = "#3A3A3A" }) {
   const muskel = primärMuskel(exercise);
   const region = muskel ? regionFörMuskel(muskel) : null;
   const vy = region ? region.vy : "front";

@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { C, MONO, hdr, label, btnPrimary, btnGhost, btnText, card, volt } from "./design.js";
+import { C, MONO, hdr, label, btnPrimary, btnGhost, btnText, card, tint } from "./design.js";
 import { recipeMacros } from "../engines/recipes.js";
 import { searchFoods } from "../engines/index.js";
 
@@ -97,9 +97,9 @@ export function CustomRecipe({ onSpara, onClose }) {
           <button key={m.id} onClick={() => setMeal(m.id)} data-maltid={m.id}
             style={{
               ...rad, padding: "7px 13px", minHeight: 36, cursor: "pointer", fontSize: 12.5,
-              borderColor: meal === m.id ? C.lime : C.border,
-              color: meal === m.id ? C.lime : C.muted,
-              background: meal === m.id ? volt(.08) : C.card2,
+              borderColor: meal === m.id ? C.accent : C.border,
+              color: meal === m.id ? C.accentText : C.muted,
+              background: meal === m.id ? tint(.08) : C.card2,
             }}>{m.namn}</button>
         ))}
       </div>
@@ -166,7 +166,7 @@ export function CustomRecipe({ onSpara, onClose }) {
           recept. Ett handskrivet kcal-tal hade blivit en andra sanning. */}
       {näring && (
         <div style={{ ...card, padding: 14, marginTop: 14 }}>
-          <div style={{ ...label(C.lime), marginBottom: 8 }}>Per portion</div>
+          <div style={{ ...label(C.accentText), marginBottom: 8 }}>Per portion</div>
           <div style={{ fontFamily: MONO, fontSize: 13, color: C.text }}>
             {näring.kcal} kcal · P {näring.protein} g · K {näring.carbs} g · F {näring.fat} g
           </div>

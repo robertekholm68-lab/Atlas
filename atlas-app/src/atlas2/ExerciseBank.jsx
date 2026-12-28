@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { C, hdr, label, btnText, btnPrimary, card, volt } from "./design.js";
+import { C, hdr, label, btnText, btnPrimary, card, tint } from "./design.js";
 import { EXERCISES } from "../data/exercises.js";
 import { MUSCLES } from "../data/muscles.js";
 
@@ -143,16 +143,16 @@ export function ExerciseBank({ onClose, onStarta, iPågåendePass = false, start
       <div style={{ display: "flex", gap: 7, flexWrap: "wrap", margin: "12px 0 4px" }}>
         <button onClick={() => setGrupp(null)} data-grupp="alla" style={{
           ...rad, padding: "7px 13px", minHeight: 36, cursor: "pointer", fontSize: 12.5,
-          borderColor: grupp ? C.border : C.lime, color: grupp ? C.muted : C.lime,
-          background: grupp ? C.card2 : volt(.08),
+          borderColor: grupp ? C.border : C.accent, color: grupp ? C.muted : C.accentText,
+          background: grupp ? C.card2 : tint(.08),
         }}>Alla</button>
         {grupper.map(g => (
           <button key={g.id} onClick={() => setGrupp(grupp === g.id ? null : g.id)} data-grupp={g.id}
             style={{
               ...rad, padding: "7px 13px", minHeight: 36, cursor: "pointer", fontSize: 12.5,
-              borderColor: grupp === g.id ? C.lime : C.border,
-              color: grupp === g.id ? C.lime : C.muted,
-              background: grupp === g.id ? volt(.08) : C.card2,
+              borderColor: grupp === g.id ? C.accent : C.border,
+              color: grupp === g.id ? C.accentText : C.muted,
+              background: grupp === g.id ? tint(.08) : C.card2,
             }}>{g.namn} <span style={{ opacity: .6 }}>{g.antal}</span></button>
         ))}
       </div>
@@ -239,8 +239,8 @@ export function ExerciseBank({ onClose, onStarta, iPågåendePass = false, start
                 style={{
                   width: 48, flexShrink: 0, cursor: "pointer", fontSize: 17,
                   border: "none", borderLeft: `1px solid ${C.border}`,
-                  background: valda.includes(e.id) ? volt(.1) : "transparent",
-                  color: valda.includes(e.id) ? C.lime : C.muted,
+                  background: valda.includes(e.id) ? tint(.1) : "transparent",
+                  color: valda.includes(e.id) ? C.accentText : C.muted,
                 }}>{valda.includes(e.id) ? "✓" : "+"}</button>
             )}
             </div>

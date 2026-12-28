@@ -8,7 +8,7 @@
 // på en siffra. Kan coachen inte belägga något säger den det i stället.
 
 import { useState, useEffect } from "react";
-import { C, HFONT, hdr, label, btnPrimary, card, volt } from "./design.js";
+import { C, HFONT, hdr, label, btnPrimary, card, tint } from "./design.js";
 import { coachFacts, recommendation, målfokus } from "./facts.js";
 import { CoachChat } from "./CoachChat.jsx";
 import { load } from "./store.js";
@@ -18,8 +18,8 @@ function Rad({ text }) {
   return (
     <div style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "7px 0" }}>
       <svg viewBox="0 0 24 24" width="17" height="17" style={{ flexShrink: 0, marginTop: 1 }} aria-hidden>
-        <circle cx="12" cy="12" r="10" fill="none" stroke={C.lime} strokeWidth="1.6" />
-        <path d="M7.5 12.5 l3 3 l6 -6.5" fill="none" stroke={C.lime} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="12" r="10" fill="none" stroke={C.accent} strokeWidth="1.6" />
+        <path d="M7.5 12.5 l3 3 l6 -6.5" fill="none" stroke={C.accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span style={{ fontSize: 13.5, color: C.text2, lineHeight: 1.5 }}>{text}</span>
     </div>
@@ -70,7 +70,7 @@ export function CoachView({ sessions, activeProgram, weights, profile, foodLog, 
     <div style={{ padding: "16px 18px 68px" }}>
       <div style={{ textAlign: "center", marginBottom: 4 }}>
         <div style={hdr(20)}>Coachen</div>
-        <div style={{ ...label(C.lime), marginTop: 3 }}>Nästa bästa beslut</div>
+        <div style={{ ...label(C.accentText), marginTop: 3 }}>Nästa bästa beslut</div>
       </div>
 
       {/* Hälsningen låg i ett eget kort på 111 px; ramen togs bort i
@@ -89,8 +89,8 @@ export function CoachView({ sessions, activeProgram, weights, profile, foodLog, 
       )}
 
       {/* REKOMMENDATIONEN — appens kärna. Störst på skärmen med flit. */}
-      <div style={{ ...card, marginTop: 12, borderColor: rek.knapp ? C.lime : C.border, background: rek.knapp ? volt(0.045) : C.card }}>
-        <div style={label(C.lime)}>Min rekommendation</div>
+      <div style={{ ...card, marginTop: 12, borderColor: rek.knapp ? C.accent : C.border, background: rek.knapp ? tint(0.045) : C.card }}>
+        <div style={label(C.accentText)}>Min rekommendation</div>
         <div style={{ fontSize: 17.5, fontWeight: 700, lineHeight: 1.4, margin: "9px 0 8px" }}>{rek.rubrik}</div>
         <div style={{ fontSize: 13.5, color: C.text2, lineHeight: 1.6 }}>{rek.brödtext}</div>
         {(rek.reservation || facts.kropp.tillit.sänkt) && (
@@ -108,7 +108,7 @@ export function CoachView({ sessions, activeProgram, weights, profile, foodLog, 
             målet är samma fråga. Talen kommer ur malplan-motorn. */}
         {fokus && (
           <div style={{ marginTop: 12, paddingTop: 11, borderTop: `1px solid ${C.border}` }}>
-            <div style={label(fokus.status === "efter" ? C.recovering : C.lime)}>{fokus.namn}</div>
+            <div style={label(fokus.status === "efter" ? C.recovering : C.accentText)}>{fokus.namn}</div>
             <div style={{ fontSize: 13.5, color: C.text2, lineHeight: 1.6, marginTop: 5 }}>{fokus.besked}</div>
             {fokus.rader.map((r, i) => (
               <div key={i} style={{ fontSize: 12, color: C.muted, lineHeight: 1.55, marginTop: 3 }}>{r}</div>
@@ -125,7 +125,7 @@ export function CoachView({ sessions, activeProgram, weights, profile, foodLog, 
       <button onClick={onOpenGoal} style={{ ...card, marginTop: 12, width: "100%", textAlign: "left", cursor: "pointer", color: C.text, display: "block" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
           <div style={{ minWidth: 0 }}>
-            <div style={label(C.lime)}>Målresa</div>
+            <div style={label(C.accentText)}>Målresa</div>
             {facts.målresa.namn ? (
               <>
                 <div style={{ fontSize: 15, fontWeight: 600, marginTop: 6 }}>{facts.målresa.namn}</div>
@@ -137,7 +137,7 @@ export function CoachView({ sessions, activeProgram, weights, profile, foodLog, 
                 {/* Med en coachplanerad plan är nästa DATERADE delmål mer
                     användbart än fasnamnet — det är det man styr efter. */}
                 {facts.målresa.nästaMätbara && !facts.målresa.passerat && (
-                  <div style={{ fontSize: 12, color: C.lime, marginTop: 3 }}>
+                  <div style={{ fontSize: 12, color: C.accentText, marginTop: 3 }}>
                     Nästa delmål om {facts.målresa.nästaMätbara.dagarKvar} dgr
                   </div>
                 )}
@@ -162,7 +162,7 @@ export function CoachView({ sessions, activeProgram, weights, profile, foodLog, 
             display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12,
             width: "100%", background: "none", border: "none", padding: 0, cursor: "pointer", minHeight: 44,
           }}>
-            <span style={label(C.lime)}>Varför denna rekommendation?</span>
+            <span style={label(C.accentText)}>Varför denna rekommendation?</span>
             <span style={{ color: C.muted, fontSize: 15, transform: visaSkäl ? "rotate(180deg)" : "none", transition: "transform 150ms ease-out" }}>⌄</span>
           </button>
           {visaSkäl && <div style={{ marginTop: 8 }}>{rek.skäl.map(s => <Rad key={s} text={s} />)}</div>}
@@ -171,7 +171,7 @@ export function CoachView({ sessions, activeProgram, weights, profile, foodLog, 
 
       {signal && (
         <div style={{ ...card, marginTop: 12, borderColor: signal.kind === "recovery" ? C.recovering : C.hairline }}>
-          <div style={label(signal.kind === "recovery" ? C.recovering : C.lime)}>Vad dina svar säger</div>
+          <div style={label(signal.kind === "recovery" ? C.recovering : C.accentText)}>Vad dina svar säger</div>
           <div style={{ fontSize: 13.5, color: C.text2, lineHeight: 1.6, marginTop: 8 }}>{signal.text}</div>
         </div>
       )}
@@ -202,7 +202,7 @@ export function CoachView({ sessions, activeProgram, weights, profile, foodLog, 
           background: "none", border: "none", padding: 0, minHeight: 44,
         }}>
           <span style={{ minWidth: 0 }}>
-            <span style={{ ...label(C.lime), display: "block" }}>Fråga coachen</span>
+            <span style={{ ...label(C.accentText), display: "block" }}>Fråga coachen</span>
             {!visaChatt && (
               <span style={{ display: "block", fontSize: 12.5, color: C.muted, marginTop: 5, lineHeight: 1.5 }}>
                 Om din återhämtning, ditt program eller din kost.

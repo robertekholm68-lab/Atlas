@@ -17,7 +17,7 @@
 // Fröet gör menyn reproducerbar — samma frö ger samma vecka.
 
 import { useState, useMemo, useEffect } from "react";
-import { C, HFONT, MONO, hdr, label, card, btnPrimary, btnGhost, volt } from "./design.js";
+import { C, HFONT, MONO, hdr, label, card, btnPrimary, btnGhost, tint } from "./design.js";
 import { generateWeekMenu, shoppingList, filterRecipes, recipeLogEntry, räknaOmDag, alternativFör, matpreferenser } from "../engines/recipes.js";
 import { load, save } from "./store.js";
 import { receptBild } from "../data/recipeImages.js";
@@ -29,8 +29,8 @@ function Chip({ på, onClick, children }) {
   return (
     <button onClick={onClick} style={{
       padding: "9px 13px", borderRadius: 999, minHeight: 44, cursor: "pointer", fontSize: 12.5,
-      border: `1px solid ${på ? C.lime : C.border}`, background: på ? volt(0.08) : C.card2,
-      color: på ? C.lime : C.text2,
+      border: `1px solid ${på ? C.accent : C.border}`, background: på ? tint(0.08) : C.card2,
+      color: på ? C.accentText : C.text2,
     }}>{children}</button>
   );
 }
@@ -38,7 +38,7 @@ function Chip({ på, onClick, children }) {
 function Kostval({ diet, restrictions, onDiet, onRestriction }) {
   return (
     <div style={{ ...card }}>
-      <div style={label(C.lime)}>Din kost</div>
+      <div style={label(C.accentText)}>Din kost</div>
       <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.6, margin: "8px 0 12px" }}>
         Styr både veckomenyn och receptlistan. Sparas på din profil.
       </div>
@@ -254,7 +254,7 @@ export function MealPrepView({ nutritionTargets, profile = {}, setProfile, onLä
                       {onLägg && (
                         <button onClick={() => onLägg(recipeLogEntry(m.recipe, m.servings || 1))} aria-label={`Logga ${m.recipe.name}`} style={{
                           padding: "0 14px", minHeight: 44, borderRadius: 999, flexShrink: 0,
-                          border: `1px solid ${C.lime}`, background: "transparent", color: C.lime, fontSize: 12, cursor: "pointer",
+                          border: `1px solid ${C.accent}`, background: "transparent", color: C.accentText, fontSize: 12, cursor: "pointer",
                         }}>Logga</button>
                       )}
                     </div>
@@ -312,7 +312,7 @@ export function MealPrepView({ nutritionTargets, profile = {}, setProfile, onLä
 
           {visaInköp && (
             <div style={{ ...card, marginTop: 12 }}>
-              <div style={label(C.lime)}>Inköpslista · hela veckan</div>
+              <div style={label(C.accentText)}>Inköpslista · hela veckan</div>
               {inköp.map(grupp => (
                 <div key={grupp.cat} style={{ marginTop: 14 }}>
                   <div style={{ ...label(), color: C.muted }}>{grupp.cat}</div>

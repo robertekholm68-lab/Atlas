@@ -11,7 +11,7 @@
 // densamma, så historiken förblir en sak och inte två.
 
 import { useEffect, useMemo, useState } from "react";
-import { C, HFONT, MONO, hdr, label, card, btnPrimary, btnGhost, volt } from "./design.js";
+import { C, HFONT, MONO, hdr, label, card, btnPrimary, btnGhost, tint } from "./design.js";
 import { SPORT_CATEGORIES, SPORT_META, LEGACY_MAP } from "../data/sportLibrary.js";
 import { harDistans, tempoPerKm } from "../data/sportDistans.js";
 import { resolveActivity, SPORT_INTENSITY } from "../data/exercises.js";
@@ -167,8 +167,8 @@ export function SportView({ onLogg, onClose, profile = null }) {
                 style={{
                   ...card, width: "100%", display: "flex", alignItems: "center",
                   justifyContent: "space-between", padding: "11px 13px", minHeight: 44,
-                  cursor: "pointer", background: expanderad ? volt(0.045) : C.card,
-                  borderColor: expanderad ? C.lime : C.border, color: C.text,
+                  cursor: "pointer", background: expanderad ? tint(0.045) : C.card,
+                  borderColor: expanderad ? C.accent : C.border, color: C.text,
                   fontFamily: HFONT, fontSize: 13.5, textAlign: "left",
                 }}>
                 <span>{k.sv}</span>
@@ -184,8 +184,8 @@ export function SportView({ onLogg, onClose, profile = null }) {
                         style={{
                           ...card, padding: "10px 4px", minHeight: 44, cursor: "pointer",
                           display: "flex", flexDirection: "column", alignItems: "center", gap: 4,
-                          background: vald ? volt(0.06) : C.card2,
-                          borderColor: vald ? C.lime : C.border, color: C.text,
+                          background: vald ? tint(0.06) : C.card2,
+                          borderColor: vald ? C.accent : C.border, color: C.text,
                         }}>
                         <SportIkon id={p.id} size={28} />
                         <span style={{ fontSize: 11, lineHeight: 1.25, textAlign: "center" }}>{p.namn}</span>
@@ -246,7 +246,7 @@ export function SportView({ onLogg, onClose, profile = null }) {
                 <span style={{ fontSize: 13, color: C.muted, width: 30 }}>km</span>
               </div>
               {tempo && (
-                <div style={{ fontFamily: MONO, fontSize: 12, color: C.lime, marginTop: 8, textAlign: "center" }}>
+                <div style={{ fontFamily: MONO, fontSize: 12, color: C.accentText, marginTop: 8, textAlign: "center" }}>
                   {tempo} min/km
                 </div>
               )}
@@ -260,8 +260,8 @@ export function SportView({ onLogg, onClose, profile = null }) {
               <button key={k} onClick={() => setIntensitet(k)}
                 style={{
                   ...card, flex: 1, padding: "11px 4px", minHeight: 44, cursor: "pointer",
-                  background: intensitet === k ? volt(0.06) : C.card2,
-                  borderColor: intensitet === k ? C.lime : C.border,
+                  background: intensitet === k ? tint(0.06) : C.card2,
+                  borderColor: intensitet === k ? C.accent : C.border,
                   color: C.text, fontSize: 12.5, fontFamily: HFONT,
                 }}>{k}</button>
             ))}
@@ -279,7 +279,7 @@ export function SportView({ onLogg, onClose, profile = null }) {
             <span style={{ fontSize: 11, color: C.muted, flexShrink: 0 }}>slag/min</span>
           </div>
           {pulsGiltig != null && (
-            <div data-puls-not="1" style={{ fontSize: 11.5, color: urPulsen ? C.lime : C.muted, marginTop: 6, lineHeight: 1.5 }}>
+            <div data-puls-not="1" style={{ fontSize: 11.5, color: urPulsen ? C.accentText : C.muted, marginTop: 6, lineHeight: 1.5 }}>
               {urPulsen
                 ? `${urPulsen} enligt pulsen — ${Math.round(pulsGiltig / (220 - ålder) * 100)} % av din beräknade maxpuls.`
                 : "Pulsen sparas på passet. Fyll i ålder i Om dig så väljer den intensiteten åt dig."}
@@ -293,8 +293,8 @@ export function SportView({ onLogg, onClose, profile = null }) {
               <button key={txt} onClick={() => setHiit(v)}
                 style={{
                   ...card, flex: 1, padding: "11px 4px", minHeight: 44, cursor: "pointer",
-                  background: hiit === v ? volt(0.06) : C.card2,
-                  borderColor: hiit === v ? C.lime : C.border,
+                  background: hiit === v ? tint(0.06) : C.card2,
+                  borderColor: hiit === v ? C.accent : C.border,
                   color: C.text, fontSize: 12.5, fontFamily: HFONT,
                 }}>{txt}</button>
             ))}
@@ -327,7 +327,7 @@ export function SportView({ onLogg, onClose, profile = null }) {
                       <span style={{ fontFamily: MONO, color: C.muted }}>{m.värde}</span>
                     </div>
                     <div style={{ height: 4, background: C.card2, borderRadius: 2, marginTop: 3, overflow: "hidden" }}>
-                      <div style={{ height: "100%", width: `${Math.round((m.värde / max) * 100)}%`, background: C.lime }} />
+                      <div style={{ height: "100%", width: `${Math.round((m.värde / max) * 100)}%`, background: C.accent }} />
                     </div>
                   </div>
                 );

@@ -17,7 +17,7 @@
 // hjälp i stället för till en ångestmotor, och den ska läsas.
 
 import { useState } from "react";
-import { C, HFONT, MONO, hdr, label, card, btnPrimary, btnGhost, volt } from "./design.js";
+import { C, HFONT, MONO, hdr, label, card, btnPrimary, btnGhost, tint } from "./design.js";
 import { RESCUE_SITUATIONS, NUTRITION_STYLES } from "../data/foods.js";
 import { buildRescue, interpretCrisis, recentIntakeSummary, nutritionProgress } from "../engines/index.js";
 
@@ -39,10 +39,10 @@ function Tonval({ vald, onVälj }) {
         return (
           <button key={s.id} onClick={() => onVälj(s.id)} style={{
             textAlign: "left", padding: "12px 14px", borderRadius: 12, minHeight: 44, cursor: "pointer",
-            border: `1px solid ${på ? C.lime : C.border}`, background: på ? volt(0.06) : C.card2,
+            border: `1px solid ${på ? C.accent : C.border}`, background: på ? tint(0.06) : C.card2,
             color: C.text, boxShadow: "none",
           }}>
-            <div style={{ fontFamily: HFONT, fontSize: 12.5, fontWeight: 700, letterSpacing: 1.1, textTransform: "uppercase", color: på ? C.lime : C.text }}>{s.label}</div>
+            <div style={{ fontFamily: HFONT, fontSize: 12.5, fontWeight: 700, letterSpacing: 1.1, textTransform: "uppercase", color: på ? C.accentText : C.text }}>{s.label}</div>
             <div style={{ fontSize: 12, color: C.muted, marginTop: 4, lineHeight: 1.5 }}>{s.tag}</div>
           </button>
         );
@@ -125,8 +125,8 @@ export function RescueView({ foodLog = [], nutritionTargets, profile = {}, setPr
           return (
             <button key={s.id} onClick={() => { setLäge(på ? null : s.id); setText(""); setEko(""); }} style={{
               padding: "9px 13px", borderRadius: 999, minHeight: 44, cursor: "pointer", fontSize: 13,
-              border: `1px solid ${på ? C.lime : C.border}`, background: på ? volt(0.08) : C.card2,
-              color: på ? C.lime : C.text2,
+              border: `1px solid ${på ? C.accent : C.border}`, background: på ? tint(0.08) : C.card2,
+              color: på ? C.accentText : C.text2,
             }}>{s.label}</button>
           );
         })}
@@ -152,7 +152,7 @@ export function RescueView({ foodLog = [], nutritionTargets, profile = {}, setPr
             </div>
           )}
 
-          <div style={{ ...card, marginTop: 14, borderLeft: `3px solid ${C.lime}` }}>
+          <div style={{ ...card, marginTop: 14, borderLeft: `3px solid ${C.accent}` }}>
             <div style={{ fontSize: 13, color: C.text2, lineHeight: 1.6 }}>{r.context}</div>
           </div>
 
@@ -178,7 +178,7 @@ export function RescueView({ foodLog = [], nutritionTargets, profile = {}, setPr
             return (
               <div key={i} style={{
                 ...card, marginBottom: 8, padding: "13px 15px",
-                borderColor: rek ? C.lime : C.hairline,
+                borderColor: rek ? C.accent : C.hairline,
               }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
                   <div style={{ fontSize: 14, fontWeight: 600, color: C.text, minWidth: 0 }}>{o.title}</div>
@@ -186,7 +186,7 @@ export function RescueView({ foodLog = [], nutritionTargets, profile = {}, setPr
                     {o.kcal}{o.tag ? ` · ${o.tag}` : ""}
                   </div>
                 </div>
-                {rek && <div style={{ ...label(C.lime), marginTop: 6 }}>Rekommenderas · {r.rec.why}</div>}
+                {rek && <div style={{ ...label(C.accentText), marginTop: 6 }}>Rekommenderas · {r.rec.why}</div>}
                 {o.detail && <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.55, marginTop: 6 }}>{o.detail}</div>}
               </div>
             );

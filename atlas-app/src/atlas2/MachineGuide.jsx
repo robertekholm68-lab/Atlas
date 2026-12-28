@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { C, HFONT, hdr, label, btnText, card, volt } from "./design.js";
+import { C, HFONT, hdr, label, btnText, card, tint } from "./design.js";
 import { Ikon } from "./ikoner.jsx";
 import { ersättandeÖvningar } from "../engines/machines.js";
 import { EXERCISES } from "../data/exercises.js";
@@ -116,16 +116,16 @@ export function MachineGuide({ onClose }) {
       <div style={{ display: "flex", gap: 7, flexWrap: "wrap", margin: "12px 0 4px" }}>
         <button onClick={() => setKategori(null)} data-kat="alla" style={{
           ...rad, padding: "7px 13px", minHeight: 36, cursor: "pointer", fontSize: 12.5,
-          borderColor: kategori ? C.border : C.lime, color: kategori ? C.muted : C.lime,
-          background: kategori ? C.card2 : volt(.08),
+          borderColor: kategori ? C.border : C.accent, color: kategori ? C.muted : C.accentText,
+          background: kategori ? C.card2 : tint(.08),
         }}>Alla</button>
         {kategorier.map(k => (
           <button key={k.id} onClick={() => setKategori(kategori === k.id ? null : k.id)} data-kat={k.id}
             style={{
               ...rad, padding: "7px 13px", minHeight: 36, cursor: "pointer", fontSize: 12.5,
-              borderColor: kategori === k.id ? C.lime : C.border,
-              color: kategori === k.id ? C.lime : C.muted,
-              background: kategori === k.id ? volt(.08) : C.card2,
+              borderColor: kategori === k.id ? C.accent : C.border,
+              color: kategori === k.id ? C.accentText : C.muted,
+              background: kategori === k.id ? tint(.08) : C.card2,
             }}>{k.namn} <span style={{ opacity: .6 }}>{k.antal}</span></button>
         ))}
       </div>
@@ -176,7 +176,7 @@ export function MachineGuide({ onClose }) {
                         <span style={{ width: 74, height: 5, borderRadius: 3, background: C.border, flexShrink: 0 }}>
                           <span style={{ display: "block", height: "100%", borderRadius: 3,
                             width: `${Math.round(Math.min(1, a.factor) * 100)}%`,
-                            background: a.factor >= 1 ? C.lime : volt(.45) }} />
+                            background: a.factor >= 1 ? C.accent : tint(.45) }} />
                         </span>
                         <span style={{ fontSize: 11, color: C.muted, width: 26, textAlign: "right", flexShrink: 0 }}>
                           {String(a.factor).replace(".", ",")}

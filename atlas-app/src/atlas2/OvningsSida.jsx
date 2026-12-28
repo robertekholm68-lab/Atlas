@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { C, HFONT, MONO, hdr, label, card, btnGhost, btnText, volt } from "./design.js";
+import { C, HFONT, MONO, hdr, label, card, btnGhost, btnText, tint } from "./design.js";
 import { EXERCISES, TEKNIK_CUES } from "../data/exercises.js";
 import { MUSCLES } from "../data/muscles.js";
 import { bildFör } from "../data/exerciseImages.js";
@@ -135,7 +135,7 @@ export function ÖvningsSida({ exId, sessions = [], lista = null, onByt, onClose
                   <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: 9, marginBottom: 7, fontSize: 12, color: C.text2, lineHeight: 1.4 }}>
                     <span style={{
                       flexShrink: 0, width: 17, height: 17, borderRadius: 999,
-                      background: C.lime, color: "#0A0A0A", fontSize: 10, fontWeight: 700,
+                      background: C.accent, color: C.onAccent, fontSize: 10, fontWeight: 700,
                       display: "flex", alignItems: "center", justifyContent: "center", marginTop: 1,
                     }}>{i + 1}</span>
                     <span>{rad}</span>
@@ -172,7 +172,7 @@ export function ÖvningsSida({ exId, sessions = [], lista = null, onByt, onClose
                   <span style={{
                     display: "block", height: "100%", borderRadius: 3,
                     width: `${Math.round(Math.min(1, a.factor) * 100)}%`,
-                    background: a.factor >= 1 ? C.lime : volt(.45),
+                    background: a.factor >= 1 ? C.accent : tint(.45),
                   }} />
                 </span>
                 <span style={{ fontFamily: MONO, fontSize: 11, color: C.muted, width: 26, textAlign: "right", flexShrink: 0 }}>
@@ -192,7 +192,7 @@ export function ÖvningsSida({ exId, sessions = [], lista = null, onByt, onClose
             <span style={label()}>Din utveckling</span>
             <span style={hdr(17)}>{rekord.oneRM}<span style={{ fontSize: 12, color: C.muted }}> kg</span></span>
           </div>
-          <Kurva punkter={kurva} fält="oneRM" färg={C.lime} />
+          <Kurva punkter={kurva} fält="oneRM" färg={C.accent} />
           <div style={{ fontSize: 11, color: C.muted, marginTop: 8, lineHeight: 1.45 }}>
             Uppskattat 1RM över {kurva.length} pass. Bästa set: {rekord.weight} kg × {rekord.reps} reps.
           </div>
@@ -213,7 +213,7 @@ export function ÖvningsSida({ exId, sessions = [], lista = null, onByt, onClose
 
       {onStarta && (
         <button onClick={() => onStarta(e.id)} data-starta-ovning="1"
-          style={{ ...btnGhost, borderColor: C.lime, color: C.lime }}>
+          style={{ ...btnGhost, borderColor: C.accent, color: C.accentText }}>
           {iPågåendePass ? "Lägg till i passet" : "Starta pass med den här"}
         </button>
       )}

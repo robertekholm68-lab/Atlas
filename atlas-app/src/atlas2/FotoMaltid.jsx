@@ -1,5 +1,5 @@
 import { useState, useRef, useMemo } from "react";
-import { C, MONO, hdr, label, btnPrimary, btnGhost, btnText, card, volt } from "./design.js";
+import { C, MONO, hdr, label, btnPrimary, btnGhost, btnText, card, tint } from "./design.js";
 import { FOTO_SYSTEM, tolkaFotosvar, matchaLivsmedel, fotoNäring } from "../engines/fotoMaltid.js";
 import { nyId } from "./store.js";
 
@@ -139,7 +139,7 @@ export function FotoMaltid({ onLägg, onClose }) {
           {förhandsvisning && (
             <img src={förhandsvisning} alt="" style={{ width: "100%", borderRadius: 14, marginTop: 14, display: "block" }} />
           )}
-          <div style={{ ...label(C.lime), marginTop: 16, textAlign: "center" }}>Tittar på bilden…</div>
+          <div style={{ ...label(C.accentText), marginTop: 16, textAlign: "center" }}>Tittar på bilden…</div>
         </>
       )}
 
@@ -229,7 +229,7 @@ export function FotoMaltid({ onLägg, onClose }) {
               mycket; kalorierna kommer ur Livsmedelsverkets data via samma väg
               som all annan matloggning. */}
           <div style={{ ...card, padding: 14, marginTop: 14 }}>
-            <div style={{ ...label(C.lime), marginBottom: 8 }}>Summa</div>
+            <div style={{ ...label(C.accentText), marginBottom: 8 }}>Summa</div>
             <div style={{ fontFamily: MONO, fontSize: 13.5, color: C.text }}>
               {näring.kcal} kcal · P {näring.protein} g · K {näring.carbs} g · F {näring.fat} g
             </div>

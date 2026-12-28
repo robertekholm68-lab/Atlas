@@ -20,7 +20,7 @@ import { Streckkod } from "./Streckkod.jsx";
 import { läggISkafferi, skafferiFrånPost, sorteratSkafferi, redanISkafferiet, uppdateraSkafferi, taBortUrSkafferi, läggTillPortion, taBortPortion, portionsval } from "../engines/skafferi.js";
 import { FotoMaltid } from "./FotoMaltid.jsx";
 import { useLayout } from "./layout.js";
-import { C, HFONT, MONO, hdr, label, btnPrimary, btnGhost, btnText, card, statRow, statCell, orDash, DASH, volt } from "./design.js";
+import { C, HFONT, MONO, hdr, label, btnPrimary, btnGhost, btnText, card, statRow, statCell, orDash, DASH, tint } from "./design.js";
 import { Ikon } from "./ikoner.jsx";
 import { FOOD_INDEX } from "../data/foods.js";
 import { RECIPES } from "../data/recipes.js";
@@ -79,7 +79,7 @@ function Ring({ kcal, mål }) {
     <svg width={storlek} height={storlek} aria-label={`${kcal} kcal`}>
       <circle cx={storlek / 2} cy={storlek / 2} r={r} fill="none" stroke={C.track} strokeWidth="9" />
       {mål > 0 && (
-        <circle cx={storlek / 2} cy={storlek / 2} r={r} fill="none" stroke={C.lime} strokeWidth="9"
+        <circle cx={storlek / 2} cy={storlek / 2} r={r} fill="none" stroke={C.accent} strokeWidth="9"
           strokeLinecap="round" strokeDasharray={omkrets} strokeDashoffset={omkrets * (1 - andel)}
           transform={`rotate(-90 ${storlek / 2} ${storlek / 2})`} />
       )}
@@ -143,8 +143,8 @@ function Oversikt({ dagensLogg, totaler, mål, dagTs, visarIdag, onByt, dagarMed
         <div style={{ flex: 1 }}>
           {/* Guiden: max två accentnivåer i samma graf. Protein är hjälten
               (volt), kolhydrater sekundär datalinje (volt dim), fett neutral. */}
-          <Makro namn="Protein" värde={t.protein} mål={mål && mål.protein} färg={C.lime} />
-          <Makro namn="Kolhydrater" värde={t.carbs} mål={mål && mål.carbs} färg={C.voltDim} />
+          <Makro namn="Protein" värde={t.protein} mål={mål && mål.protein} färg={C.accent} />
+          <Makro namn="Kolhydrater" värde={t.carbs} mål={mål && mål.carbs} färg={C.accentDim} />
           <Makro namn="Fett" värde={t.fat} mål={mål && mål.fat} färg={C.text2} />
         </div>
       </div>
@@ -152,14 +152,14 @@ function Oversikt({ dagensLogg, totaler, mål, dagTs, visarIdag, onByt, dagarMed
       {kvar !== null ? (
         <div style={{ textAlign: "center", marginTop: 12, fontSize: 13 }}>
           <span style={{ color: C.muted }}>Återstående </span>
-          <span style={{ color: kvar >= 0 ? C.lime : C.critical, fontWeight: 700 }}>{Math.round(kvar)} kcal</span>
+          <span style={{ color: kvar >= 0 ? C.accentText : C.critical, fontWeight: 700 }}>{Math.round(kvar)} kcal</span>
           {onSätta && <button onClick={onSätta} style={{ background: "none", border: "none", color: C.muted, fontSize: 12, cursor: "pointer", textDecoration: "underline", display: "inline-block", minHeight: 44, padding: "12px 10px", verticalAlign: "middle" }}>Ändra mål</button>}
         </div>
       ) : (
         <div style={{ textAlign: "center", marginTop: 12, fontSize: 12.5, color: C.muted, lineHeight: 1.55 }}>
           Inget kalorimål satt. {onSätta
-            ? <button onClick={onSätta} style={{ background: "none", border: "none", color: C.lime, fontSize: 12.5, cursor: "pointer", textDecoration: "underline", display: "inline-block", minHeight: 44, padding: "12px 10px", verticalAlign: "middle" }}>Sätt ett mål</button>
-            : "Sätt ett i profilen"} så visas hur mycket som återstår — appen hittar inte på ett åt dig.
+            ? <button onClick={onSätta} style={{ background: "none", border: "none", color: C.accentText, fontSize: 12.5, cursor: "pointer", textDecoration: "underline", display: "inline-block", minHeight: 44, padding: "12px 3px", verticalAlign: "middle" }}>Sätt ett mål</button>
+            : "Sätt ett i profilen"} så visas vad som återstår.
         </div>
       )}
 
@@ -193,13 +193,13 @@ function Oversikt({ dagensLogg, totaler, mål, dagTs, visarIdag, onByt, dagarMed
               likadan ut som en dag man inte hunnit fram till än. */}
           {harLogg(dagTs) && (
             <div aria-hidden style={{
-              width: 4, height: 4, borderRadius: 999, background: C.lime,
+              width: 4, height: 4, borderRadius: 999, background: C.accent,
               margin: "3px auto 0",
             }} />
           )}
           {!visarIdag && (
             <button onClick={() => onByt(null)} data-till-idag="1"
-              style={{ ...btnText, padding: "2px 8px", minHeight: 26, fontSize: 11.5, color: C.lime }}>
+              style={{ ...btnText, padding: "2px 8px", minHeight: 26, fontSize: 11.5, color: C.accentText }}>
               Tillbaka till idag
             </button>
           )}
@@ -289,7 +289,7 @@ function Oversikt({ dagensLogg, totaler, mål, dagTs, visarIdag, onByt, dagarMed
                 {e.quality === "estimated" || e.quality === "photo" ? "~" : ""}
                 {e.antal ? `${e.antal} st` : e.grams ? `${e.grams} g` : ""}
               </span>
-              <span style={{ fontFamily: HFONT, fontWeight: 700, fontSize: 15, color: C.lime, flexShrink: 0, marginLeft: 12 }}>
+              <span style={{ fontFamily: HFONT, fontWeight: 700, fontSize: 15, color: C.accentText, flexShrink: 0, marginLeft: 12 }}>
                 {k}<span style={{ fontSize: 11, color: C.muted }}> kcal</span>
               </span>
             </button>
@@ -404,9 +404,9 @@ function Oversikt({ dagensLogg, totaler, mål, dagTs, visarIdag, onByt, dagarMed
                       <button key={t} onClick={() => sättMåltid(e.id, t)} data-maltid={t}
                         style={{
                           padding: "6px 11px", minHeight: 38, borderRadius: 999, fontSize: 11.5, cursor: "pointer",
-                          border: `1px solid ${nu === t ? C.lime : C.border}`,
-                          color: nu === t ? C.lime : C.muted,
-                          background: nu === t ? volt(.08) : C.card2,
+                          border: `1px solid ${nu === t ? C.accent : C.border}`,
+                          color: nu === t ? C.accentText : C.muted,
+                          background: nu === t ? tint(.08) : C.card2,
                         }}>{MÅLTID_SV[t]}</button>
                     );
                   })}
@@ -687,20 +687,20 @@ function SnabbLogg({ onLägg, onLoggad, skafferi = [] }) {
         <input value={text} onChange={e => { setText(e.target.value); setEst(null); setFråga(null); }}
           onKeyDown={e => { if (e.key === "Enter") uppskatta(); }}
           placeholder={lyssnar ? "Lyssnar…" : "t.ex. kyckling med ris och broccoli"}
-          style={{ flex: 1, minWidth: 0, background: C.card2, color: C.text, border: `1px solid ${lyssnar ? C.lime : C.border}`, borderRadius: 12, padding: "12px 14px", fontSize: 14, boxSizing: "border-box" }} />
+          style={{ flex: 1, minWidth: 0, background: C.card2, color: C.text, border: `1px solid ${lyssnar ? C.accent : C.border}`, borderRadius: 12, padding: "12px 14px", fontSize: 14, boxSizing: "border-box" }} />
         <button onClick={lyssna} aria-label={lyssnar ? "Sluta lyssna" : "Säg måltiden"} style={{
           width: 46, minHeight: 44, flexShrink: 0, borderRadius: 12, cursor: "pointer",
-          border: `1px solid ${lyssnar ? C.lime : C.border}`,
-          background: lyssnar ? volt(.12) : C.card2,
-          color: stöd.ok ? (lyssnar ? C.lime : C.text) : C.muted, fontSize: 19,
+          border: `1px solid ${lyssnar ? C.accent : C.border}`,
+          background: lyssnar ? tint(.12) : C.card2,
+          color: stöd.ok ? (lyssnar ? C.accentText : C.text) : C.muted, fontSize: 19,
           // Ringen växer med ljudnivån. Det är den enda återkopplingen som
           // fungerar på håll: man ser att mikrofonen hör en utan att läsa text.
           boxShadow: lyssnar && nivå > 0.05
-            ? `0 0 0 ${Math.round(2 + nivå * 7)}px ${volt(0.16)}` : "none",
+            ? `0 0 0 ${Math.round(2 + nivå * 7)}px ${tint(0.16)}` : "none",
           transition: "box-shadow 90ms linear",
         }}>
           <Ikon name={lyssnar ? "stopp" : "mikrofon"} size={19}
-            color={stöd.ok ? (lyssnar ? C.lime : C.text) : C.muted} />
+            color={stöd.ok ? (lyssnar ? C.accentText : C.text) : C.muted} />
         </button>
       </div>
       {röstNote && <div style={{ fontSize: 11.5, color: C.recovering, lineHeight: 1.5, marginTop: 8 }}>{röstNote}</div>}
@@ -743,8 +743,8 @@ function SnabbLogg({ onLägg, onLoggad, skafferi = [] }) {
       {/* TRÄFF I SKAFFERIET. Exakta värden från förpackningen slår alltid en
           uppskattning — och det man sparat är nästan alltid det man menar. */}
       {skafferiTräff && (
-        <div style={{ ...card, padding: 15, marginTop: 14, borderColor: C.lime }}>
-          <div style={{ ...label(C.lime), marginBottom: 7 }}>Ur ditt skafferi</div>
+        <div style={{ ...card, padding: 15, marginTop: 14, borderColor: C.accent }}>
+          <div style={{ ...label(C.accentText), marginBottom: 7 }}>Ur ditt skafferi</div>
           <div style={{ ...hdr(15), marginBottom: 4 }}>{skafferiTräff.vara.name}</div>
           <div style={{ fontFamily: MONO, fontSize: 13, color: C.text2 }}>
             {Math.round((skafferiTräff.vara.kcal || 0) * (skafferiTräff.vara.portionsMat ? 1 : skafferiTräff.gram / 100))} kcal
@@ -761,9 +761,9 @@ function SnabbLogg({ onLägg, onLoggad, skafferi = [] }) {
                   data-skafferi-portion="1"
                   style={{
                     padding: "7px 12px", minHeight: 38, borderRadius: 999, cursor: "pointer", fontSize: 12,
-                    border: `1px solid ${skafferiTräff.gram === pt.gram ? C.lime : C.border}`,
-                    color: skafferiTräff.gram === pt.gram ? C.lime : C.muted,
-                    background: skafferiTräff.gram === pt.gram ? volt(.08) : C.card2,
+                    border: `1px solid ${skafferiTräff.gram === pt.gram ? C.accent : C.border}`,
+                    color: skafferiTräff.gram === pt.gram ? C.accentText : C.muted,
+                    background: skafferiTräff.gram === pt.gram ? tint(.08) : C.card2,
                   }}>{pt.namn}</button>
               ))}
             </div>
@@ -821,8 +821,8 @@ function SnabbLogg({ onLägg, onLoggad, skafferi = [] }) {
                     display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10,
                     width: "100%", textAlign: "left", padding: "10px 12px", marginBottom: 6,
                     borderRadius: 12, minHeight: 44, cursor: "pointer",
-                    border: `1px solid ${valdProdukt && valdProdukt.id === a.id ? C.lime : C.border}`,
-                    background: valdProdukt && valdProdukt.id === a.id ? volt(.08) : C.card2,
+                    border: `1px solid ${valdProdukt && valdProdukt.id === a.id ? C.accent : C.border}`,
+                    background: valdProdukt && valdProdukt.id === a.id ? tint(.08) : C.card2,
                     color: C.text,
                   }}>
                   <span style={{ fontSize: 12.5, minWidth: 0 }}>{a.name}</span>
@@ -847,7 +847,7 @@ function SnabbLogg({ onLägg, onLoggad, skafferi = [] }) {
               Att byta ut talet tyst hade gjort appen omöjlig att lita på: man
               skulle inte veta om siffran var mätt eller minnd. */}
           {aiLäge === "frågar" && (
-            <div style={{ ...label(C.lime), marginTop: 14, textAlign: "center" }}>
+            <div style={{ ...label(C.accentText), marginTop: 14, textAlign: "center" }}>
               Frågar coachen om rätten…
             </div>
           )}
@@ -862,7 +862,7 @@ function SnabbLogg({ onLägg, onLoggad, skafferi = [] }) {
               mycket i en logg man gör flera gånger om dagen. */}
           {aiLäge === "klar" && aiSvar && aiSvar.flera && (
             <div style={{ marginTop: 14 }}>
-              <div style={{ ...label(C.lime), marginBottom: 8 }}>{aiSvar.fråga}</div>
+              <div style={{ ...label(C.accentText), marginBottom: 8 }}>{aiSvar.fråga}</div>
               {aiSvar.alternativ.map(a => (
                 <button key={a.namn} onClick={() => läggAI(a)} data-ai-alt="1"
                   style={{
@@ -888,9 +888,9 @@ function SnabbLogg({ onLägg, onLoggad, skafferi = [] }) {
               style={{
                 width: "100%", textAlign: "left", marginTop: 14, padding: "14px 15px",
                 borderRadius: 14, minHeight: 44, cursor: "pointer",
-                border: `1px solid ${C.lime}`, background: volt(.07), color: C.text,
+                border: `1px solid ${C.accent}`, background: tint(.07), color: C.text,
               }}>
-              <div style={{ ...label(C.lime), marginBottom: 7 }}>Coachen känner igen rätten</div>
+              <div style={{ ...label(C.accentText), marginBottom: 7 }}>Coachen känner igen rätten</div>
               <div style={{ ...hdr(15), marginBottom: 4 }}>{aiSvar.namn}</div>
               <div style={{ fontFamily: MONO, fontSize: 13, color: C.text2 }}>
                 ~{aiSvar.kcal} kcal · P {aiSvar.protein} g · K {aiSvar.carbs} g · F {aiSvar.fat} g
@@ -1097,9 +1097,9 @@ function Logga({ onLägg, foodLog, skafferi = [], setSkafferi, onLoggad, onErbju
           aria-expanded={visarSkafferi} style={{
           display: "flex", alignItems: "center", justifyContent: "center", gap: 9,
           width: "100%", marginBottom: 12, padding: "12px 14px", borderRadius: 12, minHeight: 44,
-          border: `1px solid ${visarSkafferi ? C.lime : C.border}`,
-          background: visarSkafferi ? volt(.08) : C.card2,
-          color: visarSkafferi ? C.lime : C.text, cursor: "pointer",
+          border: `1px solid ${visarSkafferi ? C.accent : C.border}`,
+          background: visarSkafferi ? tint(.08) : C.card2,
+          color: visarSkafferi ? C.accentText : C.text, cursor: "pointer",
           fontFamily: HFONT, fontSize: 12, fontWeight: 700, letterSpacing: 1.1, textTransform: "uppercase",
         }}>
           <Ikon name="skafferi" size={16} color="currentColor" /> Skafferiet ({skafferi.length})
@@ -1200,7 +1200,7 @@ function Logga({ onLägg, foodLog, skafferi = [], setSkafferi, onLoggad, onErbju
                       }} data-portion-spara="1"
                         style={{
                           padding: "0 15px", minHeight: 40, borderRadius: 10, cursor: "pointer",
-                          border: "none", background: C.lime, color: "#0A0A0A", fontSize: 13, fontWeight: 600,
+                          border: "none", background: C.accent, color: C.onAccent, fontSize: 13, fontWeight: 600,
                         }}>+</button>
                     </div>
 
@@ -1324,8 +1324,8 @@ function receptNäring(r) {
 
 const lägesknapp = på => ({
   flex: 1, padding: "11px 10px", borderRadius: 12, minHeight: 44, cursor: "pointer",
-  border: `1px solid ${på ? C.lime : C.border}`, background: på ? volt(0.06) : C.card2,
-  color: på ? C.lime : C.text2, fontFamily: HFONT, fontSize: 12,
+  border: `1px solid ${på ? C.accent : C.border}`, background: på ? tint(0.06) : C.card2,
+  color: på ? C.accentText : C.text2, fontFamily: HFONT, fontSize: 12,
   fontWeight: 700, letterSpacing: 1.1, textTransform: "uppercase",
 });
 
@@ -1415,7 +1415,7 @@ function Recept({ onLägg, nutritionTargets, profile = {}, setProfile, bred, foo
             </div>
           </div>
           <button onClick={() => onLägg({ id: nyId("f_"), name: r.name, kcal: n.kcal, protein: n.protein, carbs: n.carbs, fat: n.fat, ts: Date.now(), recipeId: r.id })}
-            style={{ padding: "0 18px", minHeight: 44, borderRadius: 999, border: `1px solid ${C.lime}`, background: "transparent", color: C.lime, fontSize: 12.5, cursor: "pointer", flexShrink: 0 }}>
+            style={{ padding: "0 18px", minHeight: 44, borderRadius: 999, border: `1px solid ${C.accent}`, background: "transparent", color: C.accentText, fontSize: 12.5, cursor: "pointer", flexShrink: 0 }}>
             Logga
           </button>
         </div>
@@ -1603,8 +1603,8 @@ export function FoodView({ foodLog = [], setFoodLog, nutritionTargets, onSätta,
           <button key={id} onClick={() => setFlik(id)} style={{
             background: "none", border: "none", cursor: "pointer", padding: "15px 4px 12px", minHeight: 44,
             fontFamily: HFONT, fontSize: 11, fontWeight: 700, letterSpacing: 0.5, textTransform: "uppercase", whiteSpace: "nowrap",
-            color: flik === id ? C.lime : C.muted,
-            borderBottom: `2px solid ${flik === id ? C.lime : "transparent"}`, marginBottom: -1,
+            color: flik === id ? C.accentText : C.muted,
+            borderBottom: `2px solid ${flik === id ? C.accent : "transparent"}`, marginBottom: -1,
           }}>{l}</button>
         ))}
       </div>
@@ -1613,8 +1613,8 @@ export function FoodView({ foodLog = [], setFoodLog, nutritionTargets, onSätta,
           Det är ett erbjudande, inte en fråga som blockerar — trycker man inte
           försvinner det vid nästa loggning. */}
       {flik === "oversikt" && erbjudande && (
-        <div style={{ ...card, padding: 14, marginBottom: 14, borderColor: C.lime }}>
-          <div style={{ ...label(C.lime), marginBottom: 6 }}>Sparad i loggen</div>
+        <div style={{ ...card, padding: 14, marginBottom: 14, borderColor: C.accent }}>
+          <div style={{ ...label(C.accentText), marginBottom: 6 }}>Sparad i loggen</div>
           <div style={{ fontSize: 13, color: C.text, lineHeight: 1.55 }}>
             {erbjudande._skafferipost
               ? `Spara ”${erbjudande.name}” i skafferiet så hittar du den på namn nästa gång — utan att skanna om.`
@@ -1630,7 +1630,7 @@ export function FoodView({ foodLog = [], setFoodLog, nutritionTargets, onSätta,
             }} data-spara-erbjudande="1"
               style={{
                 flex: 1, padding: "11px 0", minHeight: 44, borderRadius: 999, cursor: "pointer",
-                border: "none", background: C.lime, color: "#0A0A0A", fontSize: 12.5, fontWeight: 600,
+                border: "none", background: C.accent, color: C.onAccent, fontSize: 12.5, fontWeight: 600,
               }}>Spara</button>
             <button onClick={() => setErbjudande(null)}
               style={{

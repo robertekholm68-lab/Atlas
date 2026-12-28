@@ -10,7 +10,7 @@
 // Testerna vaktar därför två saker samtidigt: att kroppsmåtten fungerar, och
 // att den gamla viktkedjan är orörd.
 
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   byggMätning, tolkaTal, slåIhopMätningar, vikterUrMätningar, mätvärde, serie,
   förändring, procentuellFörändring, asymmetri, mättMått, ändraMätning,
@@ -355,7 +355,11 @@ describe("bakåtkompatibilitet med befintlig viktdata", () => {
       byggMätning({ ts: T(60), kg: 87.2, matt: { midja: 99 } }),
       byggMätning({ ts: T(1), kg: 82.4, matt: { midja: 91.5 } }),
     ];
+    // trend() räknar från dagens datum. Utan fryst klocka slutade testet gälla
+    // 90 dagar efter NU och hade då stoppat varje publicering.
+    vi.useFakeTimers(); vi.setSystemTime(NU);
     const t = trend(m, "kg", 90);
+    vi.useRealTimers();
     expect(t.diff).toBe(-4.8);
     expect(t.punkter).toBe(2);
   });

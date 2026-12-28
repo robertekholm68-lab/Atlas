@@ -1,0 +1,22 @@
+:root {
+  --askr-svart: #000000;
+  --askr-vit: #FFFFFF;
+  --askr-kolsvart: #0B0B0D;
+  --askr-grafit: #191A1E;
+  --askr-benvit: #F5F5F2;
+  --askr-appar: #2962FF;
+  --askr-klubbutik: #FF571F;
+  --askr-klader: #D9DBDF;
+  --askr-kosttillskott: #00C47A;
+  --askr-ap-klubb: #2962FF;
+  --askr-ap-medlem: #FF3038;
+  --askr-apex-performance: #B8BEC8;
+  --askr-apex-originals: #C8B69C;
+  --askr-ap-labs: #00C47A;
+  --askr-ignite: #B90434;
+  --askr-hydrate: #EFBB49;
+  --askr-recover: #01AE6C;
+  --askr-essentials-skogsgron: #092417;
+  --askr-essentials-varm-benvit: #F5E7CE;
+  --askr-essentials-bladgron: #B1CE78;
+}

@@ -153,7 +153,7 @@ export function SkannaMaskin({ onTräff, onClose }) {
               aspectRatio: "3/4", background: "#000" }}>
               <video ref={video} playsInline muted
                 style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              <div style={{ position: "absolute", inset: 0, border: `2px solid ${C.lime}`,
+              <div style={{ position: "absolute", inset: 0, border: `2px solid ${C.accent}`,
                 borderRadius: 16, margin: 28, pointerEvents: "none" }} />
             </div>
           )}
@@ -179,7 +179,7 @@ export function SkannaMaskin({ onTräff, onClose }) {
           {förhandsvisning && (
             <img src={förhandsvisning} alt="" style={{ width: "100%", borderRadius: 14, marginTop: 14, display: "block" }} />
           )}
-          <div style={{ ...label(C.lime), marginTop: 16, textAlign: "center" }}>Tittar på bilden…</div>
+          <div style={{ ...label(C.accentText), marginTop: 16, textAlign: "center" }}>Tittar på bilden…</div>
         </>
       )}
 

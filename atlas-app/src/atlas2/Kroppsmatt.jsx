@@ -8,7 +8,7 @@
 // Allt visuellt kommer ur design.js. Inga egna färger, inga egna storlekar.
 
 import { useState, useMemo } from "react";
-import { C, HFONT, MONO, hdr, label, unit, card, btnPrimary, btnGhost, btnText, volt, DASH } from "./design.js";
+import { C, HFONT, MONO, hdr, label, unit, card, btnPrimary, btnGhost, btnText, tint, DASH } from "./design.js";
 import {
   GRUPPER, KROPPSMATT, MATT_PAR, ALLA_INDEX, KROPPSSAMMANSATTNING, mattIGrupp, visaEnhet,
 } from "../data/kroppsmatt.js";
@@ -62,7 +62,7 @@ function diffFärg(v, bra) {
  * Y-axeln spänner mätvärdenas eget intervall med lite luft, inte 0–100. En
  * midja som går från 99 till 91,5 syns inte alls på en skala som börjar på noll.
  */
-export function Graf({ punkter, enhet, höjd = 120, färg = C.lime }) {
+export function Graf({ punkter, enhet, höjd = 120, färg = C.accent }) {
   if (!punkter || !punkter.length) return null;
   const v = punkter.map(p => p.v);
   const min = Math.min(...v), max = Math.max(...v);
@@ -398,7 +398,7 @@ export function NyMatning({ mätningar = [], befintlig = null, onSpara, onAvbryt
               }}>
               <span style={label(C.text)}>{g.namn}</span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: 9 }}>
-                {n > 0 && <span style={unit(C.lime, 11)}>{n} ifyllda</span>}
+                {n > 0 && <span style={unit(C.accentText, 11)}>{n} ifyllda</span>}
                 <span style={{ color: C.muted, fontSize: 15, transition: "transform 150ms ease-out", transform: är ? "rotate(180deg)" : "none" }}>⌄</span>
               </span>
             </button>
@@ -473,7 +473,7 @@ export function Historik({ mätningar = [], onValj, onÄndra }) {
               <span style={label(C.text)}>{fmtDatum(p.ts, true)}</span>
               {onÄndra && (
                 <button onClick={() => onÄndra(p)} data-andra={p.ts}
-                  style={{ ...btnText, padding: "6px 2px", minHeight: 32, color: C.lime, fontSize: 12.5 }}>
+                  style={{ ...btnText, padding: "6px 2px", minHeight: 32, color: C.accentText, fontSize: 12.5 }}>
                   Ändra
                 </button>
               )}

@@ -137,7 +137,7 @@ export function MuscleSheet({ regionId, sessions = [], onClose }) {
               <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: 74 }}>
                 {veckor.map((v, i) => (
                   <div key={i} style={{ flex: 1, textAlign: "center" }}>
-                    <div style={{ height: Math.max(3, (v / maxLast) * 58), background: i === veckor.length - 1 ? C.lime : C.border, borderRadius: 3 }} />
+                    <div style={{ height: Math.max(3, (v / maxLast) * 58), background: i === veckor.length - 1 ? C.accent : C.accentDeep, borderRadius: 3 }} />
                     <div style={{ fontSize: 9.5, color: C.muted, marginTop: 5 }}>{i === veckor.length - 1 ? "Nu" : `-${veckor.length - 1 - i}v`}</div>
                   </div>
                 ))}

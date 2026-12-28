@@ -9,7 +9,7 @@
 // och saknas det sägs det rakt ut i stället för att appen låtsas veta.
 
 import { useEffect, useState } from "react";
-import { C, HFONT, BFONT, hdr, label, btnPrimary, btnGhost, card, volt, DASH } from "./design.js";
+import { C, HFONT, BFONT, hdr, label, btnPrimary, btnGhost, card, tint, DASH } from "./design.js";
 import { FÄLT, KOSTHÅLLNINGAR, KOSTUPPLÄGG, NIVÅER, profilLuckor, sammanfogaProfil } from "../engines/profil.js";
 
 const KÖN = [{ id: "m", namn: "Man" }, { id: "f", namn: "Kvinna" }];
@@ -27,9 +27,9 @@ function Val({ etikett, hjälp, val, aktiv, onVälj, kompakt }) {
         {val.map(v => (
           <button key={String(v.id)} onClick={() => onVälj(v.id)} style={{
             padding: kompakt ? "9px 15px" : "10px 14px", borderRadius: 999, cursor: "pointer",
-            border: `1px solid ${aktiv === v.id ? C.lime : C.border}`,
-            background: aktiv === v.id ? volt(.06) : C.card2,
-            color: aktiv === v.id ? C.lime : C.text2,
+            border: `1px solid ${aktiv === v.id ? C.accent : C.border}`,
+            background: aktiv === v.id ? tint(.06) : C.card2,
+            color: aktiv === v.id ? C.accentText : C.text2,
             fontFamily: BFONT, fontSize: 12.5,
           }}>{v.namn}</button>
         ))}

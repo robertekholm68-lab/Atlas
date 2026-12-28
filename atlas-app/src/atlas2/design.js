@@ -6,41 +6,38 @@
 // data/tokens.js, styles/global.css och två gradienter i App.jsx) och en
 // omfärgning missade två av dem tyst.
 //
-// KÄLLA: ASKR Brand & UI Style Guide v1.0 (juli 2026). Avvikelser från guiden
-// är buggar, inte tolkningar — MED TVÅ MEDVETNA UNDANTAG för tillgänglighet
-// (WCAG vinner över guiden när de krockar):
-//   · `border` är ljusare än guidens #2A2A2A: kontrollramar (inputs, knappar,
-//     klickbara kort) behöver 3:1 mot ytan (WCAG 1.4.11). Guidens mörka linje
-//     finns som `hairline` för dekorativa ytor — kortkanter, avdelare — där
-//     kontrastkravet inte gäller.
-//   · `nodata` är upplyst till AA: ärlighetsprincipen kräver att "för lite
-//     data" SYNS, inte göms i svärtan.
+// KÄLLA: ASKR Performance, grafisk manual 3.5 (december 2026). Färgerna finns i
+// brand/profil-3.5/ASKR_3.5.css. Samma grund som AP Klubb och AP Medlem.
 //
-// Kärnregler ur guiden:
-//   · 90/10-regeln — Volt är aldrig mer än ~10 % av en yta. Data, progress och
-//     EN primär CTA per vy. Aldrig volt som brödtextfärg.
-//   · Siffror är hjältar — nyckeltal i Display (Archivo Expanded), enheten i
-//     Mono, liten och grå. Volt för det viktigaste talet per vy — max ett.
-//   · 1 px-border på alla kort. Skuggor används inte — djup skapas med yta.
-//   · Aldrig gradienter, aldrig fler än två accentnivåer i samma graf.
-//   · Alla övergångar: 150 ms ease-out. Hover ljusnar ytan ett steg. Selected
-//     är det enda state som får volt-border. Disabled sänker opacitet (40 %),
-//     byter aldrig färgton.
+// Kärnregler:
+//   · Kolsvart, grafit och benvitt är basen. EN accent: app-avdelningens blå.
+//   · Accenten som YTA, linje och ram är `accent`, med vit text (`onAccent`).
+//     Accenten som TEXT är alltid `accentText`: den rena blå når bara 4,0:1 mot
+//     kolsvart och 3,5:1 mot grafit, alltså under gränsen 4,5:1.
+//   · Montserrat i allt: Bold i rubriker, siffror och knappar, Regular i löptext.
+//   · 1 px-ram på alla kort. Inga skuggor, inga gradienter i kort och grafer.
+//   · Kontrollramar (`border`) håller 3:1 mot ytan (WCAG 1.4.11). `hairline` är
+//     bara dekor. `nodata` är upplyst: "för lite data" ska SYNAS.
+//   · Alla övergångar: 150 ms ease-out. Valt läge är det enda som får accentram.
+//
+// Får gymappen en egen färg räcker det att byta accent-raderna och tint().
 
 export const C = {
-  bg: "#0A0A0A",          // Ink — appens och varumärkets bakgrund
-  card: "#141414",        // Surface 1 — kortyta, paneler
-  card2: "#1B1B1B",       // Surface 2 — upphöjda element, inputs
-  border: "#66666E",      // kontrollramar — upplyst till WCAG 1.4.11 (3:1), se ovan
-  hairline: "#2A2A2A",    // guidens border — dekorativa kortkanter och avdelare
-  track: "#232323",       // spår under progress (volt PÅ #232323, enligt guiden)
-  text: "#F5F5F5",        // Bone — primär text och ikoner
-  text2: "#9A9A9A",       // Text 2 — sekundär text, brödtext, labels
-  muted: "#9A9A9A",       // = Text 2. Behålls som alias: halva appen pekar hit.
-  text3: "#5C5C5C",       // Text 3 — disabled, metadata
-  lime: "#D4FF00",        // Volt — primär accent. Data, progress, CTA, aktiva states.
-  voltDim: "#9BBF00",     // Volt Dim — sekundär datalinje, hover på volt
-  voltDeep: "#4A5A10",    // Volt Deep — fyllnad i grafer, selected-glow
+  bg: "#0B0B0D",          // Kolsvart — appens bakgrund
+  card: "#191A1E",        // Grafit — kortyta, paneler
+  card2: "#212227",       // upphöjda element, inputs
+  border: "#74767E",      // kontrollramar — 3:1 mot alla tre ytorna
+  hairline: "#2E3036",    // dekorativa kortkanter och avdelare
+  track: "#2A2B30",       // spår under progress
+  text: "#F5F5F2",        // Benvit — primär text och ikoner
+  text2: "#A3A5AC",       // sekundär text, brödtext, etiketter
+  muted: "#A3A5AC",       // = text2. Behålls som alias: halva appen pekar hit.
+  text3: "#65676E",       // avstängt, metadata
+  accent: "#2962FF",      // app-avdelningens blå. Ytor, linjer, ramar, CTA.
+  onAccent: "#FFFFFF",    // text och ikoner PÅ accenten (4,9:1)
+  accentText: "#7C9CFF",  // accenten som text på mörk yta
+  accentDim: "#8FA9FF",   // sekundär datalinje
+  accentDeep: "#1F2B4F",  // fyllnad i grafer
 
   // Statusfärger. Dessa är DATA, inte dekoration — de betyder något och får
   // aldrig bytas mot accenten för att det blir snyggare. Guiden reglerar
@@ -55,10 +52,10 @@ export const C = {
 };
 
 /**
- * Volt med alfa — selected-tints och glow. ENDA tillåtna genomskinliga volt;
+ * Accenten med alfa — valda ytor. ENDA tillåtna genomskinliga accenten;
  * en rgba-sträng i en komponent är samma bugg som en hårdkodad hex.
  */
-export const volt = a => `rgba(212,255,0,${a})`;
+export const tint = a => `rgba(41,98,255,${Math.min(1, a * 1.8)})`;
 
 /** Statusfärg för ett återhämtningsvärde. null = inget underlag. */
 export function statusColor(status) {
@@ -99,26 +96,25 @@ export function recoveryColor(score) {
   return `#${hex(0)}${hex(8)}${hex(4)}`;
 }
 
-// Typografi enligt guiden:
-//   Display — Archivo Expanded Bold. Versaler, tracking +2 %. Rubriker, siffror.
-//   UI & brödtext — Inter. Semibold för kortrubriker/knappar, Regular för
-//   brödtext. Radavstånd 1.45. Aldrig under 12 px i appen.
-//   Data & labels — JetBrains Mono. Versaler, tracking +8 %. Tabelldata,
-//   timers, mikrolabels, enheter.
-export const HFONT = "'Archivo','Archivo Expanded','Arial Narrow',sans-serif";
-export const BFONT = "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
-export const MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace";
+// Typografi: Montserrat i allt (manual 3.5). Filen är incheckad och bäddas in i
+// bygget — ingen extern typsnittstjänst, och rätt typsnitt även offline.
+// MONO finns kvar som namn: den bär etiketter, enheter och tidtagning. Siffrorna
+// får fast bredd via font-variant-numeric på body (atlas2.html).
+const MONTSERRAT = "'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+export const HFONT = MONTSERRAT;
+export const BFONT = MONTSERRAT;
+export const MONO = MONTSERRAT;
 
 /** Rubrik/nyckeltal i Display. En sak ska vara störst på varje skärm. */
 export const hdr = (size = 22, color = C.text) => ({
-  fontFamily: HFONT, fontSize: size, fontWeight: 800, fontStretch: "125%",
+  fontFamily: HFONT, fontSize: size, fontWeight: 700,
   textTransform: "uppercase", letterSpacing: "0.02em",
   lineHeight: 1.1, color,
 });
 
 /** Mikroetikett i Mono över ett värde — versaler, tracking +8 %. */
 export const label = (color = C.text2) => ({
-  fontFamily: MONO, fontSize: 10, fontWeight: 500,
+  fontFamily: MONO, fontSize: 10, fontWeight: 600,
   textTransform: "uppercase", letterSpacing: "0.08em", color,
 });
 
@@ -127,13 +123,13 @@ export const unit = (color = C.text2, size = 11) => ({
   fontFamily: MONO, fontSize: size, letterSpacing: "0.04em", color,
 });
 
-// Knappar enligt guiden: radie 12, Inter Semibold, inga versaler.
-// Primär CTA är volt-fylld med ink-text — EN per vy. btnGhost behåller den
+// Knappar: radie 12, Bold, inga versaler.
+// Primär CTA är accentfylld med vit text — EN per vy. btnGhost behåller den
 // ljusa kontrollramen (border), inte hairline: kanten ÄR knappens avgränsning.
 export const btnPrimary = {
   width: "100%", padding: "16px 16px", borderRadius: 12, border: "none",
-  background: C.lime, color: "#0A0A0A", cursor: "pointer",
-  fontFamily: BFONT, fontSize: 15.5, fontWeight: 600, letterSpacing: 0,
+  background: C.accent, color: C.onAccent, cursor: "pointer",
+  fontFamily: BFONT, fontSize: 15.5, fontWeight: 700, letterSpacing: 0,
   display: "flex", alignItems: "center", justifyContent: "center", gap: 12,
   minHeight: 44,
   transition: "background 150ms ease-out, opacity 150ms ease-out",
@@ -154,7 +150,7 @@ export const btnText = {
 
 // Kortanatomi: padding 18, radie 20, 1 px-border. Aldrig skugga.
 // Kortkanten är dekorativ (hairline); klickbara kort som behöver synlig ram
-// sätter borderColor själva (t.ex. selected = volt).
+// sätter borderColor själva (t.ex. valt = accent).
 export const card = {
   background: C.card, border: `1px solid ${C.hairline}`,
   borderRadius: 20, padding: 18,

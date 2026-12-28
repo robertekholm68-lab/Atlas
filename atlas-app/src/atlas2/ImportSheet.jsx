@@ -4,7 +4,7 @@
 // exakt vad som kommer in, och avgöra de fall appen inte kan avgöra själv.
 
 import { useState, useRef, useEffect } from "react";
-import { C, MONO, hdr, label, btnPrimary, btnGhost, card, volt } from "./design.js";
+import { C, MONO, hdr, label, btnPrimary, btnGhost, card, tint } from "./design.js";
 import { scanna, förbered, genomför } from "./import.js";
 import { buildV3Backup, v3BackupFilename, inspectV3Backup, restoreV3Backup } from "./backup2.js";
 import { formatBuildTime } from "../engines/index.js";
@@ -288,10 +288,10 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
               return (
                 <button key={i} onClick={() => setTaMed(t => i_med ? t.filter(x => x !== m.ny) : [...t, m.ny])}
                   style={{ width: "100%", textAlign: "left", padding: 13, marginBottom: 8, borderRadius: 13, cursor: "pointer",
-                    border: `1px solid ${i_med ? C.lime : C.border}`, background: i_med ? volt(.05) : C.card2, color: C.text }}>
+                    border: `1px solid ${i_med ? C.accent : C.border}`, background: i_med ? tint(.05) : C.card2, color: C.text }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
                     <span style={{ fontSize: 13.5 }}>{m.ny.title || "Pass"}</span>
-                    <span style={{ fontSize: 12, color: i_med ? C.lime : C.muted }}>{i_med ? "Tas med" : "Hoppas över"}</span>
+                    <span style={{ fontSize: 12, color: i_med ? C.accentText : C.muted }}>{i_med ? "Tas med" : "Hoppas över"}</span>
                   </div>
                   <div style={{ fontSize: 11.5, color: C.muted, marginTop: 4 }}>
                     {new Date(m.ny.completedAt).toLocaleString("sv-SE", { dateStyle: "medium", timeStyle: "short" })} · från {m.ny._källa}
@@ -317,8 +317,8 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
   return (
     <div style={{ textAlign: "center", padding: "10px 0" }}>
       <svg width="64" height="64" viewBox="0 0 64 64" style={{ margin: "0 auto 14px", display: "block" }} aria-hidden>
-        <circle cx="32" cy="32" r="28" fill="none" stroke={C.lime} strokeWidth="2.5" />
-        <path d="M19 33 l9 9 l17 -19" fill="none" stroke={C.lime} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="32" cy="32" r="28" fill="none" stroke={C.accent} strokeWidth="2.5" />
+        <path d="M19 33 l9 9 l17 -19" fill="none" stroke={C.accent} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <div style={hdr(20)}>Historiken är hämtad</div>
       <div style={{ fontSize: 13.5, color: C.muted, lineHeight: 1.65, marginTop: 12 }}>
