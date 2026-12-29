@@ -20,7 +20,7 @@
 // både ett batteriläckage och en förtroendefråga.
 
 import { useState, useEffect, useRef, useMemo } from "react";
-import { C, HFONT, MONO, hdr, label, card, btnPrimary, btnGhost, volt } from "./design.js";
+import { C, HFONT, MONO, hdr, label, card, btnPrimary, btnGhost, tint } from "./design.js";
 import { Ikon } from "./ikoner.jsx";
 import { lookupBarcode, tolkaPortion } from "../engines/index.js";
 import { DEKLARATION_SYSTEM, tolkaDeklaration, stämmerMakron } from "../engines/deklaration.js";
@@ -205,9 +205,9 @@ export function Streckkod({ onLägg, onStäng, onSpara }) {
 
   const snabbval = aktiv => ({
     padding: "8px 13px", minHeight: 40, borderRadius: 999, cursor: "pointer", fontSize: 12.5,
-    border: `1px solid ${aktiv ? C.lime : C.border}`,
-    color: aktiv ? C.lime : C.muted,
-    background: aktiv ? volt(.08) : C.card2,
+    border: `1px solid ${aktiv ? C.accent : C.border}`,
+    color: aktiv ? C.accentText : C.muted,
+    background: aktiv ? tint(.08) : C.card2,
   });
 
   const logga = () => {
@@ -321,7 +321,7 @@ export function Streckkod({ onLägg, onStäng, onSpara }) {
           )}
 
           {dekLäge === "läser" && (
-            <div style={{ ...label(C.lime), marginTop: 14, textAlign: "center" }}>
+            <div style={{ ...label(C.accentText), marginTop: 14, textAlign: "center" }}>
               Läser tabellen…
             </div>
           )}
@@ -400,7 +400,7 @@ export function Streckkod({ onLägg, onStäng, onSpara }) {
             </div>
             <div style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.6, marginTop: 10 }}>
               Uppgifterna kommer från produktdatabasen Open Food Facts och är
-              inte kontrollerade av Askr. Livsmedelsregistret är mer tillförlitligt
+              inte kontrollerade av AP Body. Livsmedelsregistret är mer tillförlitligt
               när varan finns där.
             </div>
           </div>

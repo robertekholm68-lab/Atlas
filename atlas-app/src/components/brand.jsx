@@ -9,14 +9,13 @@ import { useState } from "react";
 // hade "#D4FF3F" — en HELT annan, gulare grön än guidens Volt #D4FF00 — och
 // samma felskrivning hade hunnit spridas till fyra andra filer. Att kopiera en
 // hex är hur en palett glider isär; därför importeras den.
-import { C } from "../atlas2/design.js";
+import { C, HFONT } from "../atlas2/design.js";
 // Importerade (inte URL-byggda) så att Vite kan bädda in dem i bygget. Skrevs
 // de som `new URL(..., document.baseURI)` blev de systerfiler som en fristående
 // HTML-fil aldrig hittade — och headern visade textfallbacken i stället för
 // märket. Se assetsInlineLimit i vite-konfigurationerna.
-import ordmarke from "../assets/brand/askr-wordmark.webp";
-import primarlogo from "../assets/brand/askr-logo.webp";
-const LIME = C.lime;
+import logotyp from "../assets/brand/ap-body.svg";
+const LIME = C.accent;
 
 /**
  * A-märket: ett kantigt "A" byggt av två sneda ben och en tvärslå, där högra
@@ -29,29 +28,14 @@ const LIME = C.lime;
 // stället: hellre bara namnet än fel märke. Ingen kod refererar den längre.)
 
 /**
- * VARUMÄRKESFILERNA, enligt ASKR Brand & UI Style Guide v1.1.
+ * AP BODY, enligt grafisk manual 3.5: samma konstruktion som AP Klubb och AP
+ * Medlem — symbol 03 och appens namn i Montserrat Bold Italic, 65 % av symbolens
+ * höjd. Original i brand/profil-3.5/.
  *
- * GRÄNSEN FÖR VAD SOM BÄDDAS IN: identitet bäddas in i bygget, innehåll ligger
- * utanför. Ordmärke, primärlogotyp, symbol och kroppsfigurerna ÄR appen och ska
- * aldrig hinna blinka förbi som textfallback. Fotografier och receptbilder är
- * innehåll — de får ladda i efterhand och saknas de degraderar vyn snyggt.
- *
- * Det som gällde förut var fel på två sätt. Vektorfallbacken ritade ett kantigt
- * "A" — ATLAS-erans märke, från innan produkten hette Askr. Och rasterfilen som
- * användes som primär logotyp var METALLSYMBOLEN, som guiden uttryckligen bara
- * tillåter dekorativt. Båda tillgängliga märkena var alltså fel märke.
- *
- * Nu används guidens egna varianter:
- *   · Ordmärke horisontellt  → headers och sidfötter (den vanligaste ytan)
- *   · Primär mörk            → startsidan, där det finns yta för hela låset
- *   · Symbol                 → app-ikon och dekor, aldrig som primär logotyp
- *
- * Filerna bär tagline och bokstäver som DESIGNAD grafik. Därför sätts ingen
- * Archivo-text bredvid dem längre — det hade visat namnet två gånger.
- *
- * Storleken anges som HÖJD. Bredden följer av bildens förhållande, så låset
- * aldrig skevas — guiden: logotypen roteras, skevas eller färgläggs aldrig om.
+ * Storleken anges som HÖJD och bredden följer av förhållandet: märket skevas,
+ * roteras och färgläggs aldrig om. Identitet bäddas in i bygget.
  */
+const FÖRHÅLLANDE = 5.12;
 function Märke({ fil, höjd, förhållande, alt = "", style }) {
   const [ok, setOk] = useState(true);
   // `fil` är antingen en importerad (inbäddad) resurs eller ett filnamn som
@@ -61,8 +45,8 @@ function Märke({ fil, höjd, förhållande, alt = "", style }) {
   // Faller tillbaka på ren text om filen saknas (offline, trasig deploy).
   // Aldrig tillbaka på det gamla A-märket — hellre bara namnet än fel märke.
   if (!ok) return (
-    <span style={{ fontFamily: "'Archivo',sans-serif", fontStretch: "125%", fontWeight: 800,
-      fontSize: höjd * 0.7, letterSpacing: "0.06em", color: "#F5F5F5", lineHeight: 1, ...style }}>ASKR</span>
+    <span style={{ fontFamily: HFONT, fontWeight: 700,
+      fontSize: höjd * 0.7, letterSpacing: "0.06em", color: C.text, lineHeight: 1, ...style }}>AP BODY</span>
   );
   return (
     <img src={src} alt={alt} onError={() => setOk(false)}
@@ -70,19 +54,15 @@ function Märke({ fil, höjd, förhållande, alt = "", style }) {
   );
 }
 
-/** Ordmärket, horisontellt. Guidens variant för headers och sidfötter. */
+/** Logotypen i headers och sidopanel. */
 export function AskrWordmark({ höjd = 30, style }) {
-  return <Märke fil={ordmarke} höjd={höjd} förhållande={5.0} alt="Askr" style={style} />;
+  return <Märke fil={logotyp} höjd={höjd} förhållande={FÖRHÅLLANDE} alt="AP Body" style={style} />;
 }
 
-/** Primär mörk — hela låset med symbol, ordmärke och tagline. */
+/** Logotypen stort, på startsidan. */
 export function AskrLogo({ höjd = 150, style }) {
-  return <Märke fil={primarlogo} höjd={höjd} förhållande={1.0} alt="Askr" style={style} />;
+  return <Märke fil={logotyp} höjd={höjd} förhållande={FÖRHÅLLANDE} alt="AP Body" style={style} />;
 }
-
-// (Här låg AskrSymbol. Borttagen: den renderades ingenstans, så Rollup skakade
-// bort den ur bygget ändå. Symbolen når appen via public/askr-symbol.webp som
-// favicon och som app-ikon via manifestet — ingen komponent behövs för det.)
 
 /**
  * Bakåtkompatibel omslagning: mobilkompanjonen och äldre anrop skickar `size`

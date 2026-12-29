@@ -4,7 +4,7 @@
 // program, och då är det första man måste kunna göra att välja ett.
 
 import { useState, useMemo } from "react";
-import { C, hdr, btnText, label, btnPrimary, btnGhost, card, volt } from "./design.js";
+import { C, hdr, btnText, label, btnPrimary, btnGhost, card, tint } from "./design.js";
 import { ALL_TEMPLATES, copyProgram } from "../engines/programs.js";
 import { ProgramFile } from "./ProgramFile.jsx";
 import { CustomProgram } from "./CustomProgram.jsx";
@@ -55,7 +55,7 @@ export function ProgramSheet({ aktiv, sessions, programs = [], mode, live, setPr
       <div style={hdr(19)}>Program</div>
 
       {aktiv ? (
-        <div style={{ ...card, marginTop: 14, borderColor: C.lime, background: volt(.05) }}>
+        <div style={{ ...card, marginTop: 14, borderColor: C.accent, background: tint(.05) }}>
           <div style={hdr(16)}>{aktiv.name}</div>
           <div style={{ fontSize: 12.5, color: C.muted, marginTop: 5 }}>
             {vecka ? `Vecka ${vecka} · ` : ""}{aktiv.daysPerWeek} pass i veckan · {(aktiv.workouts || []).length} olika pass
@@ -88,7 +88,7 @@ export function ProgramSheet({ aktiv, sessions, programs = [], mode, live, setPr
         </div>
       ) : (
         <div style={{ fontSize: 13, color: C.muted, lineHeight: 1.6, margin: "10px 0 16px" }}>
-          Inget program valt. Med ett program vet Askr vad som ska komma härnäst
+          Inget program valt. Med ett program vet AP Body vad som ska komma härnäst
           — utan ett kan appen bara berätta hur kroppen mår, inte vad du ska göra.
         </div>
       )}
@@ -103,7 +103,7 @@ export function ProgramSheet({ aktiv, sessions, programs = [], mode, live, setPr
           Hela listan står kvar nedanför. */}
       {rek && !vald && (
         <div style={{ marginTop: 20 }}>
-          <div style={{ ...label(C.lime), marginBottom: 9 }}>Passar din målresa</div>
+          <div style={{ ...label(C.accentText), marginBottom: 9 }}>Passar din målresa</div>
           {rek.varning && (
             <div style={{ fontSize: 12, color: C.recovering, lineHeight: 1.55, marginBottom: 10 }}>{rek.varning}</div>
           )}
@@ -111,7 +111,7 @@ export function ProgramSheet({ aktiv, sessions, programs = [], mode, live, setPr
             <button key={f.mall.id} onClick={() => välj(f.mall)} style={{
               ...card, width: "100%", textAlign: "left", cursor: "pointer", color: C.text,
               display: "block", marginBottom: 8,
-              borderColor: aktiv && aktiv.name === f.mall.name ? C.lime : C.border,
+              borderColor: aktiv && aktiv.name === f.mall.name ? C.accent : C.border,
             }}>
               <div style={hdr(15)}>{f.mall.name}</div>
               {f.skäl.length > 0 && (

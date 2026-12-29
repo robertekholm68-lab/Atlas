@@ -75,7 +75,7 @@ describe("Askr 2.0 — med underlag härleds allt ur loggen", () => {
 describe("Askr 2.0 — designsystemet", () => {
   it("statusfärger är egna färger, aldrig accenten", () => {
     for (const s of ["ready", "recovering", "critical", "undertrained", "no_data"]) {
-      expect(statusColor(s)).not.toBe(C.lime);
+      expect(statusColor(s)).not.toBe(C.accent);
     }
   });
 

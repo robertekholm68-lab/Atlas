@@ -82,7 +82,7 @@ export function ReadinessSheet({ why, readiness, logg, onClose, onKost }) {
           ))}
 
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, padding: "14px 2px 0" }}>
-            <div style={{ ...label(C.lime) }}>Summa</div>
+            <div style={{ ...label(C.accentText) }}>Summa</div>
             <div style={{ fontFamily: MONO, fontSize: 16, color: C.text }}>{orDash(readiness)}</div>
           </div>
 

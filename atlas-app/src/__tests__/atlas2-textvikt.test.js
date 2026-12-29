@@ -29,7 +29,7 @@ describe("grundvikten är satt", () => {
   it("vikten finns bland de laddade", () => {
     // En vikt som inte laddas faller tyst tillbaka på närmaste — och gör
     // ändringen verkningslös utan att något felar.
-    expect(html).toMatch(/family=Inter:wght@[\d;]*\b500\b/);
+    expect(html).toMatch(/font-family: .Montserrat.[^}]*font-weight: 400 700/);
   });
 
   it("textutjämning är satt", () => {
@@ -46,11 +46,11 @@ describe("hierarkin står kvar", () => {
     // 500 mot 600 lämnar skillnaden mellan text och handling intakt. Hade
     // brödtexten gått till 600 hade knapparna slutat sticka ut.
     const design = readFileSync(resolve("src/atlas2/design.js"), "utf8");
-    expect(design).toMatch(/btnPrimary[\s\S]{0,300}fontWeight: 600/);
+    expect(design).toMatch(/btnPrimary[\s\S]{0,300}fontWeight: 700/);
   });
 
   it("rubrikerna väger mest", () => {
     const design = readFileSync(resolve("src/atlas2/design.js"), "utf8");
-    expect(design).toMatch(/fontFamily: HFONT[\s\S]{0,80}fontWeight: 800/);
+    expect(design).toMatch(/fontFamily: HFONT[\s\S]{0,80}fontWeight: 700/);
   });
 });

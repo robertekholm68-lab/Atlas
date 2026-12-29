@@ -60,7 +60,7 @@ describe("samma fel, olika besked", () => {
     miljö(UA_SKAL, "NotReadableError");
     const r = await micReady();
     expect(r.note).toMatch(/app-skalet/i);
-    expect(r.note).toMatch(/öppna Askr i webbläsaren/i);
+    expect(r.note).toMatch(/öppna AP Body i webbläsaren/i);
     // Det gamla rådet skickade efter en app som inte fanns.
     expect(r.note).not.toMatch(/stäng appar som spelar in/i);
     expect(r.note).toContain("NotReadableError");

@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { C, hdr, label, btnText, card, volt } from "./design.js";
+import { C, hdr, label, btnText, card, tint } from "./design.js";
 import { MUSCLES, GROUP_SV } from "../data/muscles.js";
 import { EXERCISES } from "../data/exercises.js";
 
@@ -95,9 +95,9 @@ export function MuscleSplit({ sessions = [], onClose }) {
 
   const flik = (aktiv) => ({
     padding: "7px 13px", minHeight: 36, cursor: "pointer", fontSize: 12.5, borderRadius: 14,
-    border: `1px solid ${aktiv ? C.lime : C.border}`,
-    color: aktiv ? C.lime : C.muted,
-    background: aktiv ? volt(.08) : C.card2,
+    border: `1px solid ${aktiv ? C.accent : C.border}`,
+    color: aktiv ? C.accentText : C.muted,
+    background: aktiv ? tint(.08) : C.card2,
   });
 
   return (
@@ -148,7 +148,7 @@ export function MuscleSplit({ sessions = [], onClose }) {
                 <div style={{
                   height: "100%", borderRadius: 3,
                   width: `${störst ? Math.max(2, Math.round((r.kg / störst) * 100)) : 0}%`,
-                  background: C.lime, transition: "width .4s",
+                  background: C.accent, transition: "width .4s",
                 }} />
               </div>
               <div style={{ fontSize: 11, color: C.muted, marginTop: 4 }}>

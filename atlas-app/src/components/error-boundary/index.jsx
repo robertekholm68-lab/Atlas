@@ -33,7 +33,7 @@ export class ErrorBoundary extends React.Component {
   constructor(props) { super(props); this.state = { error: null, saved: null, details: false }; }
   static getDerivedStateFromError(error) { return { error }; }
   componentDidCatch(error, info) {
-    try { console.error("Askr-fel:", error, info && info.componentStack); } catch (e) { }
+    try { console.error("AP Body-fel:", error, info && info.componentStack); } catch (e) { }
   }
   reset = () => {
     this.setState({ error: null, saved: null, details: false });
@@ -49,7 +49,7 @@ export class ErrorBoundary extends React.Component {
         <div style={{ maxWidth: 560, margin: "0 auto", background: CARD, border: `1px solid ${LINE}`, borderRadius: 16, padding: "22px 22px 20px" }}>
           <div style={{ fontSize: 10.5, letterSpacing: 1, color: AMBER, fontWeight: 700, marginBottom: 8 }}>NÅGOT GICK FEL</div>
           <div style={{ fontSize: 19, fontWeight: 800, marginBottom: 10 }}>
-            {compact ? "Den här vyn kunde inte visas" : "Askr kunde inte visa sidan"}
+            {compact ? "Den här vyn kunde inte visas" : "AP Body kunde inte visa sidan"}
           </div>
           <div style={{ fontSize: 13.5, color: MUTED, lineHeight: 1.6, marginBottom: 16 }}>
             <b style={{ color: TEXT }}>Din data är kvar.</b> Allt du loggat ligger sparat i webbläsaren — det är visningen som slutade fungera, inte lagringen.

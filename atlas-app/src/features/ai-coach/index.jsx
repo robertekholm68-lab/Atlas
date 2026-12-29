@@ -693,7 +693,7 @@ function AICoachView({ muscleStates, foodLog = [], recommendation, sessions, nut
             </div>
           )}
         </Card>
-        <div style={{ fontSize: 10.5, color: T.text.muted, marginTop: 4, lineHeight: 1.5 }}>Askr ger träningsvägledning utifrån din loggade data — inte medicinsk rådgivning. Lyssna på kroppen och sök vård vid smärta eller besvär.</div>
+        <div style={{ fontSize: 10.5, color: T.text.muted, marginTop: 4, lineHeight: 1.5 }}>AP Body ger träningsvägledning utifrån din loggade data — inte medicinsk rådgivning. Lyssna på kroppen och sök vård vid smärta eller besvär.</div>
       </div>
 
       <Card>

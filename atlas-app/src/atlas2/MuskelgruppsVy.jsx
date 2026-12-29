@@ -111,13 +111,13 @@ export function MuskelgruppsVy({ muscleStates = {}, regionState = regionStateDef
           aria-label={`Alla, ${EXERCISES.length} övningar`}
           style={{
             ...card, padding: "10px 6px 9px", cursor: "pointer", textAlign: "center",
-            border: `1px solid ${C.lime}`, background: C.card, minHeight: 44,
+            border: `1px solid ${C.accent}`, background: C.card, minHeight: 44,
           }}>
           <div style={{ display: "flex", justifyContent: "center", gap: 4, height: 150 }}>
             <Figur vy="front" regionIds={[]} höjd={150} />
             <Figur vy="back" regionIds={[]} höjd={150} />
           </div>
-          <div style={{ ...label(), color: C.lime, marginTop: 9, fontSize: 12 }}>Alla</div>
+          <div style={{ ...label(), color: C.accentText, marginTop: 9, fontSize: 12 }}>Alla</div>
           <div style={{ fontFamily: MONO, fontSize: 11, color: C.muted, marginTop: 3 }}>
             {EXERCISES.length} övningar
           </div>

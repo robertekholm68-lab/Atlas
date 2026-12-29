@@ -5,7 +5,7 @@
 // gräns: motorerna bär 550 tester och flera års domänbeslut, utseendet bär noll.
 
 import { useState, useEffect, useMemo, useRef } from "react";
-import { C, volt, HFONT, BFONT, hdr, label, btnPrimary, btnGhost, btnText, statRow, statCell, statusColor, orDash, DASH } from "./design.js";
+import { C, tint, HFONT, BFONT, hdr, label, btnPrimary, btnGhost, btnText, statRow, statCell, statusColor, orDash, DASH } from "./design.js";
 import { load, save, bodyState, weekSessions, lastSessionLabel, legacyAvailable, nextWorkout, identitet, migrera, stämplaLista, stämplaPost, identitetSync } from "./store.js";
 import { dagensBesked } from "../engines/dagsbesked.js";
 import { AskrWordmark, AskrLogo, FeatureIcon } from "../components/brand.jsx";
@@ -67,7 +67,7 @@ function Start({ onNext }) {
   return (
     <div style={{ minHeight: "100vh", background: C.bg, display: "flex", flexDirection: "column",
       width: "100%", maxWidth: 520, margin: "0 auto" }}>
-      <div style={{ padding: "20px 20px 0", display: "flex", justifyContent: "center" }}><AskrLogo höjd={104} /></div>
+      <div style={{ padding: "28px 20px 14px", display: "flex", justifyContent: "center" }}><AskrLogo höjd={64} /></div>
 
       <div style={{ position: "relative", height: 330, marginTop: 10, display: "flex", justifyContent: "center", overflow: "hidden" }}>
         {["m", "f"].map(k => (bildOk[k] && visa(k)) ? (
@@ -85,15 +85,15 @@ function Start({ onNext }) {
               transition: "width .35s ease", filter: "contrast(1.12) brightness(0.9)",
             }} />
         ) : null)}
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,#0A0A0A 0%,transparent 18%,transparent 82%,#0A0A0A 100%)" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(10,10,10,.45) 0%,transparent 22%,transparent 55%,rgba(10,10,10,.85) 88%,#0A0A0A 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg,#0B0B0D 0%,transparent 18%,transparent 82%,#0B0B0D 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(11,11,13,.45) 0%,transparent 22%,transparent 55%,rgba(11,11,13,.85) 88%,#0B0B0D 100%)" }} />
         <div style={{ position: "absolute", bottom: 20, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 14 }}>
           {[["m", "Man"], ["f", "Kvinna"]].map(([k, l]) => (
             <button key={k} onClick={() => setSex(sex === k ? null : k)} style={{
               minWidth: 132, padding: "13px 8px", borderRadius: 999, cursor: "pointer",
               fontFamily: HFONT, fontSize: 14.5, fontWeight: 800, textTransform: "uppercase", letterSpacing: 1.6,
-              border: `1.5px solid ${sex === k ? C.lime : "rgba(255,255,255,.75)"}`,
-              background: "rgba(10,10,10,.35)", color: sex === k ? C.lime : C.text,
+              border: `1.5px solid ${sex === k ? C.accent : "rgba(255,255,255,.75)"}`,
+              background: "rgba(11,11,13,.35)", color: sex === k ? C.accentText : C.text,
             }}>{l}</button>
           ))}
         </div>
@@ -102,9 +102,9 @@ function Start({ onNext }) {
 
       <div style={{ padding: "26px 20px 0" }}>
         <div style={hdr(40)}>Träna.</div>
-        <div style={hdr(40, C.lime)}>Utvecklas.</div>
+        <div style={hdr(40, C.accentText)}>Utvecklas.</div>
         <div style={hdr(40)}>Överträffa dig själv.</div>
-        <div style={{ width: 62, height: 4, background: C.lime, margin: "20px 0 18px", borderRadius: 2 }} />
+        <div style={{ width: 62, height: 4, background: C.accent, margin: "20px 0 18px", borderRadius: 2 }} />
         <div style={{ fontSize: 15, color: C.text2, lineHeight: 1.75, maxWidth: 330 }}>
           Se vilka muskler som är återhämtade, vad de tål idag, och när nästa pass
           gör nytta. Byggt på vad du faktiskt loggar — inte på gissningar.
@@ -117,7 +117,7 @@ function Start({ onNext }) {
           ["shield", "Ärliga siffror", "Saknas underlag säger appen det, i stället för att gissa."]].map(([ic, t, b], i) => (
           <div key={t} style={{ flex: 1, padding: "0 11px", borderLeft: i ? `1px solid ${C.border}` : "none", textAlign: "center" }}>
             <div style={{ height: 54, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <FeatureIcon name={ic} size={ic === "body" ? 30 : 38} accent={C.lime} />
+              <FeatureIcon name={ic} size={ic === "body" ? 30 : 38} accent={C.accent} />
             </div>
             <div style={{ ...hdr(13), letterSpacing: .9, margin: "9px 0 7px" }}>{t}</div>
             <div style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.65 }}>{b}</div>
@@ -152,7 +152,7 @@ function ModeChoice({ onPick }) {
           width: "100%", textAlign: "left", padding: 17, marginBottom: 11, borderRadius: 16,
           border: `1px solid ${C.border}`, background: C.card, color: C.text, cursor: "pointer",
         }}>
-          <div style={{ ...hdr(15), color: C.lime }}>{t}</div>
+          <div style={{ ...hdr(15), color: C.accentText }}>{t}</div>
           <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.55, marginTop: 5 }}>{b}</div>
         </button>
       ))}
@@ -161,7 +161,7 @@ function ModeChoice({ onPick }) {
         <div style={{ marginTop: 20, padding: 15, borderRadius: 14, border: `1px dashed ${C.border}` }}>
           <div style={{ fontSize: 13, color: C.text, marginBottom: 5 }}>Data hittad från tidigare version</div>
           <div style={{ fontSize: 12, color: C.muted, lineHeight: 1.55 }}>
-            {legacy.sessions} loggade pass ligger kvar i den gamla appen. Askr
+            {legacy.sessions} loggade pass ligger kvar i den gamla appen. AP Body
             rör dem inte — överföringen byggs som ett eget, bekräftat steg.
           </div>
         </div>
@@ -224,12 +224,12 @@ function Home({ sessions, activeProgram, onStart, onOpen, layout, nutRec, nudge,
       <button onClick={onMål} style={{
         width: "100%", display: "flex", alignItems: "center", gap: 10, flexShrink: 0,
         marginTop: 9, padding: "9px 12px", borderRadius: 12, cursor: "pointer",
-        border: `1px solid ${mål ? C.border : C.lime}`,
-        background: mål ? C.card2 : volt(.05), textAlign: "left",
+        border: `1px solid ${mål ? C.border : C.accent}`,
+        background: mål ? C.card2 : tint(.05), textAlign: "left",
       }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontFamily: HFONT, fontSize: 11, letterSpacing: .8, textTransform: "uppercase",
-            color: mål ? C.muted : C.lime }}>
+            color: mål ? C.muted : C.accentText }}>
             {mål ? mål.namn : "Sätt ett mål"}
           </div>
           <div style={{ fontSize: 12, color: C.text2, marginTop: 2, overflow: "hidden",
@@ -237,7 +237,7 @@ function Home({ sessions, activeProgram, onStart, onOpen, layout, nutRec, nudge,
             {nästa || (mål ? "Öppna målresan" : "Coachen planerar träning, kost och vila mot ett datum")}
           </div>
         </div>
-        <span style={{ color: mål ? C.muted : C.lime, fontSize: 17, flexShrink: 0 }}>→</span>
+        <span style={{ color: mål ? C.muted : C.accentText, fontSize: 17, flexShrink: 0 }}>→</span>
       </button>
     );
   };
@@ -253,7 +253,7 @@ function Home({ sessions, activeProgram, onStart, onOpen, layout, nutRec, nudge,
         {nudge.cta && onNudgeCta && (
           <button onClick={onNudgeCta} style={{
             marginTop: 8, padding: "8px 13px", borderRadius: 999, minHeight: 44, cursor: "pointer",
-            border: `1px solid ${C.lime}`, background: "transparent", color: C.lime, fontSize: 12.5,
+            border: `1px solid ${C.accent}`, background: "transparent", color: C.accentText, fontSize: 12.5,
           }}>{nudge.cta}</button>
         )}
       </div>
@@ -294,14 +294,14 @@ function Home({ sessions, activeProgram, onStart, onOpen, layout, nutRec, nudge,
           <button key={l} onClick={onVikt} data-hem-vikt="1" aria-label="Logga vikt"
             style={{ ...stil, background: "none", cursor: "pointer", minHeight: 44, color: C.text }}>
             {innehåll}
-            <div style={{ ...label(C.lime), marginTop: 3, fontSize: 8 }}>Logga</div>
+            <div style={{ ...label(C.accentText), marginTop: 3, fontSize: 8 }}>Logga</div>
           </button>
         );
         return tryckbar ? (
           <button key={l} onClick={() => onOpen("readiness")} aria-label="Varför den här readiness-siffran?"
             style={{ ...stil, background: "none", cursor: "pointer", minHeight: 44, color: C.text }}>
             {innehåll}
-            <div style={{ ...label(C.lime), marginTop: 3, fontSize: 8 }}>Varför?</div>
+            <div style={{ ...label(C.accentText), marginTop: 3, fontSize: 8 }}>Varför?</div>
           </button>
         ) : <div key={l} style={stil}>{innehåll}</div>;
       })}
@@ -367,8 +367,8 @@ function Home({ sessions, activeProgram, onStart, onOpen, layout, nutRec, nudge,
     }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
         <div style={{ minWidth: 0 }}>
-          <AskrWordmark höjd={26} />
-          <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2, textTransform: "capitalize" }}>{datum}</div>
+          <AskrWordmark höjd={24} />
+          <div style={{ fontSize: 11.5, color: C.muted, marginTop: 6, textTransform: "capitalize" }}>{datum}</div>
         </div>
         <button aria-label="Meny" onClick={() => onOpen("import")} style={{ background: "none", border: "none", padding: 10, cursor: "pointer", flexShrink: 0 }}>
           {[0, 1, 2].map(i => <div key={i} style={{ width: 21, height: 2, background: C.text, marginBottom: i < 2 ? 5 : 0 }} />)}
@@ -458,7 +458,7 @@ function Home({ sessions, activeProgram, onStart, onOpen, layout, nutRec, nudge,
           <BodyMap2 muscleStates={states} onSelect={id => onOpen("muskel:" + id)} sex={sex} fyll />
         </div>
         <div>
-          <div style={{ ...label(C.lime), marginBottom: 10 }}>Idag</div>
+          <div style={{ ...label(C.accentText), marginBottom: 10 }}>Idag</div>
           <div style={{ ...hdr(30), marginBottom: 16, textTransform: "capitalize" }}>{datum}</div>
           <MålRad />
           <Besked />
@@ -851,7 +851,7 @@ export function Atlas2() {
     const st = document.createElement("style");
     st.id = ID;
     st.textContent =
-      `:focus-visible{outline:2px solid ${C.lime};outline-offset:2px;border-radius:6px}` +
+      `:focus-visible{outline:2px solid ${C.accent};outline-offset:2px;border-radius:6px}` +
       `@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}}`;
     document.head.appendChild(st);
   }, []);
@@ -1093,7 +1093,7 @@ export function Atlas2() {
         <div style={{ padding: "70px 24px", textAlign: "center" }}>
           <div style={hdr(20)}>Inget pågående pass</div>
           <div style={{ fontSize: 13.5, color: C.muted, lineHeight: 1.6, margin: "12px 0 22px" }}>
-            {activeProgram ? `Nästa pass i ${activeProgram.name} väntar.` : "Välj ett program först, så vet Askr vad som kommer härnäst."}
+            {activeProgram ? `Nästa pass i ${activeProgram.name} väntar.` : "Välj ett program först, så vet AP Body vad som kommer härnäst."}
           </div>
           {/* PASSEN LIGGER HÄR, INTE BARA I PROGRAMARKET.
               Listan byggdes först inuti ProgramSheet, som stängs så fort man
@@ -1118,8 +1118,8 @@ export function Atlas2() {
                 return (
                   <div key={w.id || i} style={{
                     marginBottom: 8, borderRadius: 14, overflow: "hidden",
-                    border: `1px solid ${påTur ? C.lime : C.border}`,
-                    background: påTur ? volt(.07) : C.card2,
+                    border: `1px solid ${påTur ? C.accent : C.border}`,
+                    background: påTur ? tint(.07) : C.card2,
                   }}>
                     <button onClick={() => setFörhandsvisat(öppet ? null : (w.id || i))}
                       data-pass="1" aria-expanded={öppet}
@@ -1136,7 +1136,7 @@ export function Atlas2() {
                           Pass {i + 1} · {övningar.length} övning{övningar.length === 1 ? "" : "ar"}{påTur ? " · står på tur" : ""}
                         </span>
                       </span>
-                      <span style={{ color: påTur ? C.lime : C.muted, fontSize: 15, flexShrink: 0,
+                      <span style={{ color: påTur ? C.accentText : C.muted, fontSize: 15, flexShrink: 0,
                         transform: öppet ? "rotate(180deg)" : "none", transition: "transform 150ms ease-out" }}>⌄</span>
                     </button>
 
@@ -1249,7 +1249,7 @@ export function Atlas2() {
                   padding: "13px 6px 11px", minHeight: 44, borderRadius: 14, cursor: "pointer",
                   border: `1px solid ${C.border}`, background: C.card2, color: C.text,
                 }}>
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke={C.lime}
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke={C.accent}
                   strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   {k.ikon}
                 </svg>
@@ -1336,12 +1336,12 @@ export function Atlas2() {
         <div style={{
           position: "sticky", top: 0, zIndex: 70, display: "flex", alignItems: "center",
           justifyContent: "space-between", gap: 10, padding: "10px 14px",
-          background: C.lime, color: "#08101c",
+          background: C.accent, color: C.onAccent,
         }}>
-          <span style={{ fontSize: 13, fontWeight: 700 }}>Ny version av Askr finns</span>
+          <span style={{ fontSize: 13, fontWeight: 700 }}>Ny version av AP Body finns</span>
           <button onClick={() => window.location.reload()} style={{
             padding: "6px 14px", borderRadius: 999, border: "none",
-            background: "#08101c", color: "#fff", fontSize: 12.5, fontWeight: 700, cursor: "pointer",
+            background: "#FFFFFF", color: "#0B0B0D", fontSize: 12.5, fontWeight: 700, cursor: "pointer",
             minHeight: 32,
           }}>Ladda om</button>
         </div>

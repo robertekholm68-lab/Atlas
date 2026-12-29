@@ -254,7 +254,7 @@ await kolla("vilotimern visas efter set", finnsText("VILA"));
   ] };
   const antal = () => s.evaluate(() => JSON.parse(localStorage.getItem("atlas.v3.programs") || "[]").length);
   await välj({ scope: "v3", data: {} });
-  await s.getByText(/Välj en ASKR-programfil/).first().waitFor();
+  await s.getByText(/Välj en AP Body-programfil/).first().waitFor();
   await välj(testfil);
   await knapp(/^Avbryt$/i);
   await kolla("avbruten fil lämnar program oförändrade", (await antal()) === 0);

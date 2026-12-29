@@ -100,7 +100,7 @@ describe("appens beslut när en ny version är redo", () => {
     expect(laddadeOm).toBe(1);
     // Tyst är hela poängen: användaren ska aldrig se en fråga hen inte behöver
     // svara på.
-    expect(el.textContent).not.toContain("Ny version av Askr finns");
+    expect(el.textContent).not.toContain("Ny version av AP Body finns");
   });
 
   it("laddar om högst en gång per flik", async () => {
@@ -114,7 +114,7 @@ describe("appens beslut när en ny version är redo", () => {
     const el2 = await montera();       // ny flik-montering, sessionStorage kvar
     await act(async () => { window.dispatchEvent(new CustomEvent("atlas:update-ready")); });
     expect(laddadeOm).toBe(1);         // INTE 2
-    expect(el2.textContent).toContain("Ny version av Askr finns");
+    expect(el2.textContent).toContain("Ny version av AP Body finns");
     expect(el.isConnected || true).toBe(true);
   });
 
@@ -127,7 +127,7 @@ describe("appens beslut när en ny version är redo", () => {
     const el = await montera();
     await act(async () => { window.dispatchEvent(new CustomEvent("atlas:update-ready")); });
     expect(laddadeOm).toBe(0);
-    expect(el.textContent).toContain("Ny version av Askr finns");
+    expect(el.textContent).toContain("Ny version av AP Body finns");
   });
 
   it("raden har en knapp som laddar om", async () => {
@@ -148,6 +148,6 @@ describe("appens beslut när en ny version är redo", () => {
     localStorage.setItem("atlas.v3.mode", JSON.stringify("demo"));
     const el = await montera();
     expect(laddadeOm).toBe(0);
-    expect(el.textContent).not.toContain("Ny version av Askr finns");
+    expect(el.textContent).not.toContain("Ny version av AP Body finns");
   });
 });

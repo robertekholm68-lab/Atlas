@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { C, hdr, label, btnPrimary, btnGhost, btnText, card, volt } from "./design.js";
+import { C, hdr, label, btnPrimary, btnGhost, btnText, card, tint } from "./design.js";
 import { EXERCISES } from "../data/exercises.js";
 import { MUSCLES, GROUP_SV } from "../data/muscles.js";
 import { sökordFör } from "./sokord.js";
@@ -144,9 +144,9 @@ export function CustomProgram({ onKlar, onClose }) {
           <button key={i} onClick={() => setAktivt(i)} data-passflik="1"
             style={{
               ...rad, padding: "7px 13px", minHeight: 36, cursor: "pointer", fontSize: 12.5,
-              borderColor: i === aktivt ? C.lime : C.border,
-              color: i === aktivt ? C.lime : C.muted,
-              background: i === aktivt ? volt(.08) : C.card2,
+              borderColor: i === aktivt ? C.accent : C.border,
+              color: i === aktivt ? C.accentText : C.muted,
+              background: i === aktivt ? tint(.08) : C.card2,
             }}>{x.name} <span style={{ opacity: .6 }}>{x.exercises.length}</span></button>
         ))}
         <button onClick={() => { setPass(ps => [...ps, { name: `Pass ${ps.length + 1}`, exercises: [] }]); setAktivt(pass.length); }}
@@ -165,7 +165,7 @@ export function CustomProgram({ onKlar, onClose }) {
 
       {p.exercises.length === 0 && (
         <div style={{ ...card, padding: 16, marginTop: 12, fontSize: 13, color: C.muted, lineHeight: 1.6 }}>
-          Inga övningar än. Lägg till den första så räknar Askr ut vad passet belastar.
+          Inga övningar än. Lägg till den första så räknar AP Body ut vad passet belastar.
         </div>
       )}
 

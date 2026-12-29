@@ -39,7 +39,7 @@ export function ProgramFile({ programs, active, sessions, live, setPrograms, set
       <input type="file" accept=".json,application/json" aria-label="Välj programfil" disabled={reading}
         onChange={pick} style={{ maxWidth: "100%", color: C.text, minHeight: 42, fontSize: 14 }} />
       {plan && <div style={small}>
-        <strong style={{ color: C.lime }}>{plan.name}</strong>
+        <strong style={{ color: C.accentText }}>{plan.name}</strong>
         <div>{plan.workouts.length} pass i veckan</div>
         {plan.instructions && <p>{plan.instructions}</p>}
         {plan.workouts.map((w, i) => <details key={i} style={{ padding: "8px 0" }}>

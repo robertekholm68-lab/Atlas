@@ -65,8 +65,8 @@ describe("ikonerna", () => {
   });
 
   it("färgen följer med, så aktiv flik kan bli lime", () => {
-    const svg = rita({ name: "hem", color: C.lime });
-    expect(svg.querySelector("path").getAttribute("stroke")).toBe(C.lime);
+    const svg = rita({ name: "hem", color: C.accent });
+    expect(svg.querySelector("path").getAttribute("stroke")).toBe(C.accent);
   });
 
   it("pulsen fylls BARA när bandet är kopplat", () => {
@@ -89,8 +89,8 @@ describe("ikonerna", () => {
   });
 
   it("stoppikonen är fylld i användarens färg — annars läses den som en tom ruta", () => {
-    const svg = rita({ name: "stopp", color: C.lime });
-    expect(svg.querySelector("rect").getAttribute("fill")).toBe(C.lime);
+    const svg = rita({ name: "stopp", color: C.accent });
+    expect(svg.querySelector("rect").getAttribute("fill")).toBe(C.accent);
   });
 
   it("ett okänt namn ger coachen, inte ett tomt hål", () => {

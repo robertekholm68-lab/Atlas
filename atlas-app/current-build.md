@@ -2133,6 +2133,34 @@ Glyfvakten i `ikoner.test.jsx` täcker nu sju filer och alla tretton tecknen.
 och konstant, men i en vy utan slack är liten och konstant precis det som
 avgör.
 
+## Grafisk profil 3.5 (2026-12-28)
+
+Askr 2.0 följer ASKR Performance grafiska manual 3.5, samma grund som AP Klubb
+och AP Medlem. Guiden från juli (Volt, Archivo, Inter, JetBrains Mono) gäller
+inte längre.
+
+- **Färger** bor i `atlas2/design.js`. `C.lime`/`volt()` heter nu `C.accent`/
+  `tint()`. Text i accentfärg är `C.accentText`, text på accenten `C.onAccent`.
+- **Accenten är app-avdelningens blå (#2962FF).** Manualen har ingen egen färg
+  för gymappen. Kartans statusfärger är data och är orörda.
+- **Montserrat** bäddas in ur `src/assets/brand/`. Inget anrop till Google Fonts.
+- **Appen heter AP Body** (Robert 2026-12-29). Logotyp och ikon är byggda som AP
+  Klubb och AP Medlem; original i `brand/profil-3.5/`. OFÖRÄNDRAT med flit:
+  `app: "Askr"` i backupfilerna (gamla backuper måste gå att läsa), lagringens
+  `atlas.v3.*`, paketnamnet `se.atlas.app` och adressen `/Atlas/`.
+- **Inte omgjort:** desktop- och mobilbyggets färger och typsnitt.
+
+## Uppvärmning, nedvarvning, delning, tänd skärm (2026-12-29)
+
+- `engines/rutiner.js` väljer rörelser efter passets övningsgrupper. Knappen
+  Värm upp finns bara före första setet och delar rad med röstknappen: passvyn
+  får inte scrolla på SE. Nedvarvning nås från kvittot.
+- `atlas2/passbild.js` ritar passet som 1080 × 1350 PNG i telefonen. Puls och
+  kroppsvikt är aldrig med.
+- `atlas2/skarmlas.js` håller skärmen tänd i passet, tar om låset när appen syns
+  igen och släpper efter 15 minuter utan beröring.
+- Kontroll: `scripts/verify-atlas2-rutiner.mjs`.
+
 ## Matloggen bakåt i tiden
 
 Matvyn var låst till dagens datum: `foodLog` filtrerades på `idag(e.ts)` och

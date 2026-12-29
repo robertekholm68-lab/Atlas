@@ -89,7 +89,7 @@ describe("valet är familj först", () => {
     // Askr 50+ finns i en enda version. Ett nivåsteg med ett val är ett tomt steg.
     const el = await rendera();
     const solo = [...el.querySelectorAll('button[data-familj="1"]')]
-      .find(b => /ASKR 50\+/i.test(b.textContent));
+      .find(b => /AP Body 50\+/i.test(b.textContent));
     expect(solo.textContent).not.toMatch(/Novice · Intermediate/);
   });
 });

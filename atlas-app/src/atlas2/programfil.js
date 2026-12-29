@@ -28,7 +28,7 @@ export function readPlan(raw) {
   let data;
   try { data = JSON.parse(raw.replace(/^\uFEFF/, "")); } catch { throw new Error("Filen är inte giltig JSON."); }
   krav(data?.format === "askr-program-1" && Array.isArray(data.workouts) &&
-    data.workouts.length >= 1 && data.workouts.length <= 7, "Välj en ASKR-programfil med 1 till 7 pass per vecka.");
+    data.workouts.length >= 1 && data.workouts.length <= 7, "Välj en AP Body-programfil med 1 till 7 pass per vecka.");
   const seen = new Set();
   const workouts = data.workouts.map(w => {
     krav(Array.isArray(w?.exercises) && w.exercises.length && w.exercises.length <= 24, "Varje pass behöver 1 till 24 övningar.");

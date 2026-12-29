@@ -8,7 +8,7 @@
 // Fältnamnen är kcal/protein/carbs/fat — aldrig `calories`.
 
 import { useState } from "react";
-import { C, HFONT, hdr, label, btnPrimary, btnGhost, card, volt } from "./design.js";
+import { C, HFONT, hdr, label, btnPrimary, btnGhost, card, tint } from "./design.js";
 import { suggestNutritionTargets, formatKg } from "../engines/index.js";
 
 // Bara siffror som faktiskt fyllts i följer med — ett tomt fält är UTELÄMNAT,
@@ -89,10 +89,10 @@ export function NutritionSheet({ mål, setMål, weights = [], profile, onClose }
       {/* Förslag: räknar fram ett STARTvärde ur kroppsvikten. Aldrig påtvingat,
           alltid märkt som skattning. */}
       <div style={{ ...card, marginTop: 18 }}>
-        <div style={label(C.lime)}>Vet du inte var du ska börja?</div>
+        <div style={label(C.accentText)}>Vet du inte var du ska börja?</div>
         {vikt == null ? (
           <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.55, marginTop: 8 }}>
-            Logga en kroppsvikt först, så kan Askr föreslå ett startvärde. Utan vikt
+            Logga en kroppsvikt först, så kan AP Body föreslå ett startvärde. Utan vikt
             skattar vi inget — hellre tomt än påhittat.
           </div>
         ) : (
@@ -101,9 +101,9 @@ export function NutritionSheet({ mål, setMål, weights = [], profile, onClose }
               {MÅL.map(([id, l]) => (
                 <button key={id} onClick={() => setMålTyp(id)} style={{
                   flex: 1, padding: "9px 4px", borderRadius: 10, cursor: "pointer",
-                  border: `1px solid ${målTyp === id ? C.lime : C.border}`,
-                  background: målTyp === id ? volt(.05) : C.card2,
-                  color: målTyp === id ? C.lime : C.text, fontFamily: HFONT, fontSize: 12, fontWeight: 700,
+                  border: `1px solid ${målTyp === id ? C.accent : C.border}`,
+                  background: målTyp === id ? tint(.05) : C.card2,
+                  color: målTyp === id ? C.accentText : C.text, fontFamily: HFONT, fontSize: 12, fontWeight: 700,
                 }}>{l}</button>
               ))}
             </div>

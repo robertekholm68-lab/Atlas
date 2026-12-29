@@ -5,7 +5,7 @@
 import { NAV_HÖJD } from "./layout.js";
 import { useState, useMemo, useEffect } from "react";
 import { load, save } from "./store.js";
-import { C, HFONT, MONO, hdr, label, btnPrimary, btnGhost, btnText, card, volt } from "./design.js";
+import { C, HFONT, MONO, hdr, label, btnPrimary, btnGhost, btnText, card, tint } from "./design.js";
 import {
   byggMätning, massor, trend, tolkaOmronCsv, slåIhopMätningar, förändring,
   bästa1RM, progressionskarta, ändraMätning, raderaMätning,
@@ -298,14 +298,14 @@ export function UtvecklingView({ passInnehåll = null, startFlik = null, mätnin
   // femton mått blir trång på telefon, och det här är skärmar man gör EN sak i.
   if (detalj) {
     return (
-      <div style={{ padding: `4px 0 ${NAV_HÖJD + 32}px` }}>
+      <div style={{ padding: onClose ? `4px 0 ${NAV_HÖJD + 32}px` : `18px 18px ${NAV_HÖJD + 32}px` }}>
         <MattDetalj id={detalj} mätningar={mätningar} onStäng={() => setDetalj(null)} />
       </div>
     );
   }
   if (formulär) {
     return (
-      <div style={{ padding: `4px 0 ${NAV_HÖJD + 32}px` }}>
+      <div style={{ padding: onClose ? `4px 0 ${NAV_HÖJD + 32}px` : `18px 18px ${NAV_HÖJD + 32}px` }}>
         <NyMatning
           mätningar={mätningar}
           befintlig={formulär.ts ? formulär : null}
@@ -318,7 +318,7 @@ export function UtvecklingView({ passInnehåll = null, startFlik = null, mätnin
   }
 
   return (
-    <div style={{ padding: `4px 0 ${NAV_HÖJD + 32}px` }}>
+    <div style={{ padding: onClose ? `4px 0 ${NAV_HÖJD + 32}px` : `18px 18px ${NAV_HÖJD + 32}px` }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
         <div style={hdr(19)}>Utveckling</div>
         {onClose && <button onClick={onClose} style={btnText} aria-label="Stäng">Stäng</button>}
@@ -327,21 +327,22 @@ export function UtvecklingView({ passInnehåll = null, startFlik = null, mätnin
         Kroppen och styrkan över tid.
       </div>
 
-      <div style={{ display: "flex", gap: 7, margin: "14px 0 12px", overflowX: "auto" }}>
+      <div style={{ display: "flex", gap: 5, margin: "14px 0 12px", overflowX: "auto" }}>
         {FLIKAR.map(f => (
           <button key={f.id} onClick={() => setFlik(f.id)} data-flik={f.id}
             aria-pressed={flik === f.id}
             style={{
-              padding: "8px 14px", minHeight: 40, borderRadius: 999, cursor: "pointer", fontSize: 12.5,
+              padding: "8px 12px", minHeight: 40, borderRadius: 999, cursor: "pointer", fontSize: 12,
               flexShrink: 0,
-              border: `1px solid ${flik === f.id ? C.lime : C.border}`,
-              color: flik === f.id ? C.lime : C.muted,
-              background: flik === f.id ? volt(.08) : C.card2,
+              border: `1px solid ${flik === f.id ? C.accent : C.border}`,
+              color: flik === f.id ? C.accentText : C.muted,
+              background: flik === f.id ? tint(.08) : C.card2,
             }}>{f.namn}</button>
         ))}
       </div>
 
-      {flik === "pass" && passInnehåll}
+      {/* Passinnehållet bär egen sidmarginal — dra ut det så att den inte dubblas. */}
+      {flik === "pass" && <div style={{ margin: onClose ? 0 : "0 -18px" }}>{passInnehåll}</div>}
 
       {/* EN primär CTA per vy. Den hör till kroppsflikarna — i Pass-fliken
           vore "Ny mätning" fel handling. */}
@@ -383,10 +384,10 @@ export function UtvecklingView({ passInnehåll = null, startFlik = null, mätnin
         {DAGAR.map(d => (
           <button key={d.id} onClick={() => setPeriod(d.id)} data-period={d.id}
             style={{
-              padding: "8px 14px", minHeight: 40, borderRadius: 999, cursor: "pointer", fontSize: 12.5,
-              border: `1px solid ${period === d.id ? C.lime : C.border}`,
-              color: period === d.id ? C.lime : C.muted,
-              background: period === d.id ? volt(.08) : C.card2,
+              padding: "8px 12px", minHeight: 40, borderRadius: 999, cursor: "pointer", fontSize: 12,
+              border: `1px solid ${period === d.id ? C.accent : C.border}`,
+              color: period === d.id ? C.accentText : C.muted,
+              background: period === d.id ? tint(.08) : C.card2,
             }}>{d.namn}</button>
         ))}
       </div>
@@ -444,7 +445,7 @@ export function UtvecklingView({ passInnehåll = null, startFlik = null, mätnin
                 Vikt · {fmtDatum(serie[0].ts)}–{fmtDatum(serie[serie.length - 1].ts)}
               </div>
               <div style={{ ...card, padding: "14px 12px" }}>
-                <Kurva punkter={serie} fält="kg" färg={C.lime} minSpann={2} />
+                <Kurva punkter={serie} fält="kg" färg={C.accent} minSpann={2} />
               </div>
             </>
           )}
@@ -591,10 +592,10 @@ export function UtvecklingView({ passInnehåll = null, startFlik = null, mätnin
               <button key={id} onClick={() => sättMått(id)} data-matt-val={id}
                 aria-pressed={mått === id}
                 style={{
-                  padding: "8px 14px", minHeight: 40, borderRadius: 999, cursor: "pointer", fontSize: 12.5,
-                  border: `1px solid ${mått === id ? C.lime : C.border}`,
-                  color: mått === id ? C.lime : C.muted,
-                  background: mått === id ? volt(.08) : C.card2,
+                  padding: "8px 12px", minHeight: 40, borderRadius: 999, cursor: "pointer", fontSize: 12,
+                  border: `1px solid ${mått === id ? C.accent : C.border}`,
+                  color: mått === id ? C.accentText : C.muted,
+                  background: mått === id ? tint(.08) : C.card2,
                 }}>{namn}</button>
             ))}
             <span style={{ fontSize: 10.5, color: C.muted, alignSelf: "center", marginLeft: "auto" }}>
@@ -612,7 +613,7 @@ export function UtvecklingView({ passInnehåll = null, startFlik = null, mätnin
                 style={{
                   ...card, width: "100%", textAlign: "left", cursor: "pointer", color: C.text,
                   padding: "11px 13px", marginBottom: 7,
-                  borderColor: vald ? C.lime : C.border,
+                  borderColor: vald ? C.accent : C.border,
                 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -635,7 +636,7 @@ export function UtvecklingView({ passInnehåll = null, startFlik = null, mätnin
                 {/* Tryck på raden: hela kurvan med varje pass utsatt. */}
                 {vald && (
                   <div style={{ marginTop: 12, paddingTop: 12, borderTop: `1px solid ${C.border}` }}>
-                    <Kurva punkter={r.punkter} fält={r.fält} färg={C.lime} höjd={96} />
+                    <Kurva punkter={r.punkter} fält={r.fält} färg={C.accent} höjd={96} />
                     {mått === "styrka" && rekord && (
                       <div style={{ fontSize: 11, color: C.muted, marginTop: 9, lineHeight: 1.45 }}>
                         Bästa set: {rekord.weight} kg × {rekord.reps} reps, {fmtDatum(rekord.ts)}.

@@ -1,15 +1,16 @@
-# Askr — projektregler
+# AP Body — projektregler
 
 Läs den här filen först. Den är kort med flit. Föränderliga siffror, struktur
 och backlog står i `atlas-app/current-build.md`, inte här.
 
-## Vad Askr är
+## Vad AP Body är
 
 Svensk styrketräningsapp vars tes är **"kroppen är gränssnittet"**. Tagline:
 **"Fråga kroppen."** En interaktiv muskelkarta är kärnan — återhämtning per
 muskel, vad kroppen tål idag, och nästa bästa beslut.
 
-Produkten hette ATLAS till 2026-07-21. Namnet var omöjligt att äga.
+Produkten hette ATLAS till 2026-07-21 och Askr till 2026-12-29. Utseendet följer
+ASKR Performance grafiska manual 3.5 (`brand/profil-3.5/`).
 
 ## Språk
 
@@ -54,6 +55,7 @@ Namnbytet stannade medvetet vid ytan. Följande är kvar och ska förbli:
 - **Repo-namnet `Atlas` och Pages-adressen.** Android-skalet har adressen
   hårdkodad; byts repo-namnet slutar varje installerad app att fungera.
 - **Källmappen `atlas-app/`, `atlas2.html`, `sw-atlas2.js`, `atlas-icon-*`.**
+- **`app: "Askr"` i backupfilerna.** Byts det går äldre backuper inte att läsa in.
 - **`__ATLAS_BUILD__`** — definieras i vite-configerna och måste matcha.
 
 Rätt ordning den dag namnet ska bytas hela vägen: köp domänen `askr.body`, peka

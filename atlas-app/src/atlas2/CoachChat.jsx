@@ -9,7 +9,7 @@
 // Att skriva en andra coach hade betytt två sanningar om samma kropp.
 
 import { useState, useRef, useEffect } from "react";
-import { C, HFONT, BFONT, hdr, label, card, volt, btnPrimary, btnGhost } from "./design.js";
+import { C, HFONT, BFONT, hdr, label, card, tint, btnPrimary, btnGhost } from "./design.js";
 import { coachReply } from "../features/ai-coach/index.jsx";
 import { frågaCoachen } from "../engines/coach-llm.js";
 import { bestStrengthTrend } from "../engines/index.js";
@@ -350,7 +350,7 @@ export function CoachChat({ sessions, activeProgram, profile, foodLog, goal, nut
 
   return (
     <div>
-      <div style={{ ...label(C.lime), marginBottom: 10 }}>Fråga coachen</div>
+      <div style={{ ...label(C.accentText), marginBottom: 10 }}>Fråga coachen</div>
 
       {rader.length === 0 ? (
         <div style={{ ...card }}>
@@ -375,26 +375,26 @@ export function CoachChat({ sessions, activeProgram, profile, foodLog, goal, nut
               ) : (
                 <div style={{
                   maxWidth: "92%", padding: "12px 14px", borderRadius: "14px 14px 14px 3px",
-                  background: volt(.045), border: `1px solid ${C.border}`,
+                  background: tint(.045), border: `1px solid ${C.border}`,
                   fontSize: 13.5, lineHeight: 1.65, whiteSpace: "pre-wrap",
                 }}>
                   {/* Claudes svar kommer sekunder efter regelsvaret. Utan en
                       markering ser det ut som att coachen sagt emot sig själv. */}
                   {r.källa === "claude" && (
-                    <div style={{ ...label(C.lime), marginBottom: 6 }}>Coachen tänkte vidare</div>
+                    <div style={{ ...label(C.accentText), marginBottom: 6 }}>Coachen tänkte vidare</div>
                   )}
                   {r.text}
                   {r.action && r.action.kind === "start" && activeProgram && (
                     <button onClick={onStart} style={{
                       marginTop: 11, padding: "9px 15px", borderRadius: 999, cursor: "pointer",
-                      border: "none", background: C.lime, color: "#0A0A0A",
+                      border: "none", background: C.accent, color: C.onAccent,
                       fontFamily: HFONT, fontSize: 12.5, fontWeight: 700,
                     }}>{r.action.label}</button>
                   )}
                   {r.action && r.action.kind === "mål" && onOpenGoal && (
                     <button onClick={onOpenGoal} style={{
                       marginTop: 11, padding: "9px 15px", borderRadius: 999, cursor: "pointer",
-                      border: "none", background: C.lime, color: "#0A0A0A",
+                      border: "none", background: C.accent, color: C.onAccent,
                       fontFamily: HFONT, fontSize: 12.5, fontWeight: 700,
                     }}>{r.action.label}</button>
                   )}
@@ -413,8 +413,8 @@ export function CoachChat({ sessions, activeProgram, profile, foodLog, goal, nut
         const p = intervju.plan;
         const bana = intervju.bana || (p.viktmål ? viktbana({ startKg: p.viktmål.startKg, målKg: p.viktmål.målKg, målDatum: new Date(p.målDatum + "T12:00:00").getTime() }) : null);
         return (
-          <div style={{ ...card, marginTop: 12, borderColor: C.lime, background: volt(.045) }}>
-            <div style={label(C.lime)}>Förslag till målresa</div>
+          <div style={{ ...card, marginTop: 12, borderColor: C.accent, background: tint(.045) }}>
+            <div style={label(C.accentText)}>Förslag till målresa</div>
             <div style={{ ...hdr(17), marginTop: 6 }}>{p.namn}</div>
             <div style={{ fontSize: 12.5, color: C.muted, marginTop: 3 }}>
               Måldatum {p.målDatum} · {p.passPerVecka} styrkepass/v{p.cardioPerVecka ? ` · ${p.cardioPerVecka} cardio/v` : ""}
@@ -455,7 +455,7 @@ export function CoachChat({ sessions, activeProgram, profile, foodLog, goal, nut
             {setMål && (
               <button onClick={startaIntervju} style={{
                 padding: "8px 13px", borderRadius: 999, cursor: "pointer",
-                border: `1px solid ${C.lime}`, background: volt(.05), color: C.lime,
+                border: `1px solid ${C.accent}`, background: tint(.05), color: C.accentText,
                 fontFamily: BFONT, fontSize: 12.5,
               }}>{goal ? "Planera om målet" : "Sätt ett mål med coachen"}</button>
             )}
@@ -483,8 +483,8 @@ export function CoachChat({ sessions, activeProgram, profile, foodLog, goal, nut
           }} />
         <button onClick={() => fråga(text)} disabled={!text.trim()} style={{
           padding: "13px 19px", borderRadius: 999, cursor: text.trim() ? "pointer" : "default",
-          border: "none", background: text.trim() ? C.lime : C.border,
-          color: text.trim() ? "#0A0A0A" : C.muted,
+          border: "none", background: text.trim() ? C.accent : C.border,
+          color: text.trim() ? C.onAccent : C.muted,
           fontFamily: HFONT, fontSize: 14, fontWeight: 700,
         }}>Fråga</button>
       </div>

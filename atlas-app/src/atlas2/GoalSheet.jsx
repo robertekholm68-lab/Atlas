@@ -4,7 +4,7 @@
 // fejkad tidsaxel — bara en inbjudan att sätta ett.
 
 import { useState } from "react";
-import { C, HFONT, hdr, label, btnPrimary, btnGhost, card, statRow, statCell, volt, DASH } from "./design.js";
+import { C, HFONT, hdr, label, btnPrimary, btnGhost, card, statRow, statCell, tint, DASH } from "./design.js";
 import { MÅLTYPER, skapaMål, resa, delmål, resansText } from "./journey.js";
 import { delmålStatus, planLäge } from "../engines/malplan.js";
 
@@ -20,7 +20,7 @@ function Ny({ onSpara, onAvbryt }) {
     <div>
       <div style={hdr(19)}>Sätt ett mål</div>
       <div style={{ fontSize: 13, color: C.muted, lineHeight: 1.6, margin: "10px 0 20px" }}>
-        Med ett måldatum kan Askr dela in tiden i faser och säga var i resan du
+        Med ett måldatum kan AP Body dela in tiden i faser och säga var i resan du
         står — inte bara vad kroppen tål idag.
       </div>
 
@@ -28,10 +28,10 @@ function Ny({ onSpara, onAvbryt }) {
       {Object.entries(MÅLTYPER).map(([id, t]) => (
         <button key={id} onClick={() => setTyp(id)} style={{
           width: "100%", textAlign: "left", padding: 13, marginBottom: 8, borderRadius: 13, cursor: "pointer",
-          border: `1px solid ${typ === id ? C.lime : C.border}`,
-          background: typ === id ? volt(.05) : C.card2, color: C.text,
+          border: `1px solid ${typ === id ? C.accent : C.border}`,
+          background: typ === id ? tint(.05) : C.card2, color: C.text,
         }}>
-          <div style={{ ...hdr(14), color: typ === id ? C.lime : C.text }}>{t.namn}</div>
+          <div style={{ ...hdr(14), color: typ === id ? C.accentText : C.text }}>{t.namn}</div>
           <div style={{ fontSize: 12, color: C.muted, marginTop: 3 }}>{t.beskrivning}</div>
         </button>
       ))}
@@ -41,9 +41,9 @@ function Ny({ onSpara, onAvbryt }) {
         {[8, 12, 16, 20, 26].map(v => (
           <button key={v} onClick={() => setVeckor(v)} style={{
             flex: "1 1 60px", padding: "12px 4px", borderRadius: 12, cursor: "pointer",
-            border: `1px solid ${veckor === v ? C.lime : C.border}`,
-            background: veckor === v ? volt(.05) : C.card2,
-            color: veckor === v ? C.lime : C.text, fontFamily: HFONT, fontSize: 13.5, fontWeight: 700,
+            border: `1px solid ${veckor === v ? C.accent : C.border}`,
+            background: veckor === v ? tint(.05) : C.card2,
+            color: veckor === v ? C.accentText : C.text, fontFamily: HFONT, fontSize: 13.5, fontWeight: 700,
           }}>{v} v</button>
         ))}
       </div>
@@ -53,9 +53,9 @@ function Ny({ onSpara, onAvbryt }) {
         {[2, 3, 4, 5, 6].map(p => (
           <button key={p} onClick={() => setPass(p)} style={{
             flex: 1, padding: "12px 0", borderRadius: 12, cursor: "pointer",
-            border: `1px solid ${pass === p ? C.lime : C.border}`,
-            background: pass === p ? volt(.05) : C.card2,
-            color: pass === p ? C.lime : C.text, fontFamily: HFONT, fontSize: 14, fontWeight: 700,
+            border: `1px solid ${pass === p ? C.accent : C.border}`,
+            background: pass === p ? tint(.05) : C.card2,
+            color: pass === p ? C.accentText : C.text, fontFamily: HFONT, fontSize: 14, fontWeight: 700,
           }}>{p}</button>
         ))}
       </div>
@@ -86,7 +86,7 @@ export function GoalSheet({ mål, setMål, sessions, weights = [], onClose }) {
   return (
     <div>
       <div style={hdr(19)}>{mål.namn}</div>
-      <div style={{ fontSize: 13, color: C.lime, marginTop: 6 }}>{resansText(r)}</div>
+      <div style={{ fontSize: 13, color: C.accentText, marginTop: 6 }}>{resansText(r)}</div>
 
       {/* Tidslinjen. Faserna är olika breda eftersom de är olika långa — det är
           poängen, inte ett fel. */}
@@ -97,7 +97,7 @@ export function GoalSheet({ mål, setMål, sessions, weights = [], onClose }) {
           return (
             <div key={f.id} style={{
               flex: f.andel, borderRadius: 4,
-              background: klar ? C.lime : aktiv ? C.recovering : C.border,
+              background: klar ? C.accent : aktiv ? C.recovering : C.border,
               opacity: klar ? 0.5 : 1,
             }} title={`${f.namn} · ${f.veckor} v`} />
           );
@@ -108,8 +108,8 @@ export function GoalSheet({ mål, setMål, sessions, weights = [], onClose }) {
       </div>
 
       {r.aktivFas && (
-        <div style={{ ...card, marginTop: 16, borderColor: C.lime, background: volt(.045) }}>
-          <div style={label(C.lime)}>Just nu</div>
+        <div style={{ ...card, marginTop: 16, borderColor: C.accent, background: tint(.045) }}>
+          <div style={label(C.accentText)}>Just nu</div>
           <div style={{ ...hdr(17), marginTop: 6 }}>{r.aktivFas.namn}</div>
           <div style={{ fontSize: 13.5, color: C.text2, lineHeight: 1.6, marginTop: 7 }}>{r.aktivFas.fokus}</div>
           <div style={{ display: "flex", gap: 16, marginTop: 11, fontSize: 12, color: C.muted }}>
@@ -139,7 +139,7 @@ export function GoalSheet({ mål, setMål, sessions, weights = [], onClose }) {
       {dm.map(d => (
         <div key={d.id} style={{ display: "flex", gap: 11, padding: "12px 2px", borderBottom: `1px solid ${C.border}` }}>
           <div style={{ width: 8, height: 8, borderRadius: 4, marginTop: 5, flexShrink: 0,
-            background: d.passerat ? C.lime : C.border }} />
+            background: d.passerat ? C.accent : C.border }} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 13.5, color: d.passerat ? C.muted : C.text }}>{d.namn}</div>
             <div style={{ fontSize: 11.5, color: C.muted, marginTop: 2 }}>{dat(d.datum)}</div>
@@ -154,12 +154,12 @@ export function GoalSheet({ mål, setMål, sessions, weights = [], onClose }) {
         const läge = planLäge(mål, { weights, sessions });
         const namn = { vikt: "Vikt", pass: "Styrkepass", cardio: "Cardio" };
         const statusText = { uppnått: "Uppnått", missat: "Missat", ingen_mätning: "Ingen mätning", kommande: null };
-        const statusFärg = { uppnått: C.lime, missat: C.recovering, ingen_mätning: C.muted };
+        const statusFärg = { uppnått: C.accentText, missat: C.recovering, ingen_mätning: C.muted };
         return (
           <>
             {läge && (läge.viktAvvikelse != null || läge.viktSkäl || läge.passAvvikelse != null) && (
               <div style={{ ...card, marginTop: 16 }}>
-                <div style={label(C.lime)}>Läge mot plan</div>
+                <div style={label(C.accentText)}>Läge mot plan</div>
                 {läge.viktAvvikelse != null && (
                   <div style={{ fontSize: 13.5, color: C.text2, lineHeight: 1.6, marginTop: 6 }}>
                     Vikten ligger {Math.abs(läge.viktAvvikelse)} kg {läge.viktAvvikelse > 0 ? "över" : läge.viktAvvikelse < 0 ? "under" : "på"} planens kurva
@@ -187,7 +187,7 @@ export function GoalSheet({ mål, setMål, sessions, weights = [], onClose }) {
               return (
                 <div key={d.id} style={{ display: "flex", gap: 11, padding: "11px 2px", borderBottom: `1px solid ${C.border}`, alignItems: "baseline" }}>
                   <div style={{ width: 8, height: 8, borderRadius: 4, flexShrink: 0, alignSelf: "center",
-                    background: s.status === "uppnått" ? C.lime : s.status === "missat" ? C.recovering : C.border }} />
+                    background: s.status === "uppnått" ? C.accent : s.status === "missat" ? C.recovering : C.border }} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13.5, color: s.status === "kommande" ? C.text : C.muted }}>
                       {namn[d.metric] || d.metric} {d.metric === "vikt" ? `${d.target} kg` : `${d.target} ${d.unit}`}
@@ -213,7 +213,7 @@ export function GoalSheet({ mål, setMål, sessions, weights = [], onClose }) {
           <div style={{ ...label(), margin: "22px 0 4px" }}>Planen</div>
           {["träning", "kost", "cardio", "vila", "sömn"].map(k => mål.plan.dimensioner[k] ? (
             <div key={k} style={{ padding: "10px 2px", borderBottom: `1px solid ${C.border}` }}>
-              <div style={label(C.lime)}>{k.charAt(0).toUpperCase() + k.slice(1)}</div>
+              <div style={label(C.accentText)}>{k.charAt(0).toUpperCase() + k.slice(1)}</div>
               <div style={{ fontSize: 13, color: C.text2, lineHeight: 1.6, marginTop: 3 }}>{mål.plan.dimensioner[k]}</div>
             </div>
           ) : null)}

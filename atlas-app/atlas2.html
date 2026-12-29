@@ -3,21 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0A0A0A" />
-  <title>Askr — fråga kroppen</title>
+  <meta name="theme-color" content="#0B0B0D" />
+  <title>AP Body — fråga kroppen</title>
   <link rel="manifest" href="./atlas2.webmanifest" />
-  <link rel="icon" type="image/webp" href="./askr-symbol.webp" />
+  <link rel="icon" type="image/png" href="./atlas-icon-192.png" />
   <link rel="apple-touch-icon" href="./atlas-icon-192.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Typografi enligt ASKR Brand Guide v1.0: Archivo (Expanded via wdth-axeln)
-       för display, Inter för UI/brödtext, JetBrains Mono för data & labels.
-       display=swap ger systemfallback tills fonterna laddat — offline visas
-       fallback-stackarna, aldrig osynlig text. -->
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Montserrat (manual 3.5) bäddas in ur incheckad fil: rätt typsnitt offline
+       och inget anrop till en extern tjänst. -->
+  <style>
+    @font-face {
+      font-family: 'Montserrat'; font-style: normal; font-weight: 400 700; font-display: swap;
+      src: url('/src/assets/brand/montserrat-latin.woff2') format('woff2');
+    }
+    /* "html body": global.css laddas senare och sätter annars Inter. */
+    html body { background: #0B0B0D; font-family: 'Montserrat', system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
+    /* Knappar och fält ärver annars inte typsnittet: de föll till Arial. */
+    html button, html input, html select, html textarea { font-family: inherit; }
+  </style>
 </head>
 <body><div id="root"></div>
 <!-- Service workern registreras i src/atlas2/main2.jsx, inte här. Den behöver

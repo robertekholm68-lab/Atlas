@@ -124,14 +124,14 @@ describe("skrivbordsskalet", () => {
     for (const [, etikett] of FLIKAR) expect(el.textContent).toContain(etikett);
   });
 
-  it("aktiv flik markeras med volt-ram — det ENDA state som får det", async () => {
+  it("aktiv flik markeras med accentram — det ENDA state som får det", async () => {
     const el = await rendera({ aktiv: "utveckling", onChange: () => {}, onMeny: () => {}, children: null });
     const knappar = [...el.querySelectorAll("button")];
     const aktiv = knappar.find(b => /utveckling/i.test(b.textContent));
     const passiv = knappar.find(b => /^hem$/i.test(b.textContent.trim()));
     expect(aktiv.getAttribute("aria-current")).toBe("page");
-    // Volt #D4FF00 normaliseras till rgb av webbläsaren.
-    expect(aktiv.style.border).toContain("rgb(212, 255, 0)");
+    // Accenten #2962FF normaliseras till rgb av webbläsaren.
+    expect(aktiv.style.border).toContain("rgb(41, 98, 255)");
     expect(passiv.getAttribute("aria-current")).toBe(null);
     expect(passiv.style.border).toContain("transparent");
   });

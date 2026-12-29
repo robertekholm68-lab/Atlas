@@ -66,13 +66,13 @@ export function inspectV3Backup(text) {
   let obj;
   try { obj = JSON.parse(text); } catch (e) { return { ok: false, error: "Filen är inte giltig JSON." }; }
   if (!obj || obj.app !== "Askr" || !obj.data || typeof obj.data !== "object")
-    return { ok: false, error: "Det här ser inte ut som en Askr-backup." };
+    return { ok: false, error: "Det här ser inte ut som en AP Body-backup." };
   if (obj.backupVersion > V3_BACKUP_VERSION)
-    return { ok: false, error: "Backupen kommer från en nyare version av Askr än den du kör." };
+    return { ok: false, error: "Backupen kommer från en nyare version av AP Body än den du kör." };
   const keys = Object.keys(obj.data);
   const v3 = keys.filter(k => k.startsWith(NS));
   if (keys.length && v3.length === 0)
-    return { ok: false, error: "Det här är en backup från nuvarande appen, inte från Askr 2.0. Läs in den i nuvarande appens datasäkerhet i stället." };
+    return { ok: false, error: "Det här är en backup från nuvarande appen, inte från AP Body. Läs in den i nuvarande appens datasäkerhet i stället." };
   return {
     ok: true, obj,
     keys: v3.length,

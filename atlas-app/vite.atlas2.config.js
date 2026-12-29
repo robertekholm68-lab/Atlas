@@ -58,14 +58,14 @@ self.addEventListener("fetch", (e) => {
 `;
 
 const MANIFEST = JSON.stringify({
-  name: "Askr",
-  short_name: "Askr",
+  name: "AP Body",
+  short_name: "AP Body",
   start_url: "./atlas2.html",
   scope: "./",
   display: "standalone",
   orientation: "portrait",
-  background_color: "#0A0A0A",
-  theme_color: "#0A0A0A",
+  background_color: "#0B0B0D",
+  theme_color: "#0B0B0D",
   icons: [
     { src: "./atlas-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
     { src: "./atlas-icon-512.webp", sizes: "512x512", type: "image/webp", purpose: "any" },

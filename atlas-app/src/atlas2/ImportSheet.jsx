@@ -4,7 +4,7 @@
 // exakt vad som kommer in, och avgöra de fall appen inte kan avgöra själv.
 
 import { useState, useRef, useEffect } from "react";
-import { C, MONO, hdr, label, btnPrimary, btnGhost, card, volt } from "./design.js";
+import { C, MONO, hdr, label, btnPrimary, btnGhost, card, tint } from "./design.js";
 import { scanna, förbered, genomför } from "./import.js";
 import { buildV3Backup, v3BackupFilename, inspectV3Backup, restoreV3Backup } from "./backup2.js";
 import { formatBuildTime } from "../engines/index.js";
@@ -49,7 +49,7 @@ function InstallKort() {
     <div data-install-lage={läge.läge}>
       <div style={{ ...label(), margin: "22px 0 8px" }}>Appen</div>
       {läge.läge === "installerad" && (
-        <div style={{ ...text, marginTop: 0 }}>Askr kör som installerad app.</div>
+        <div style={{ ...text, marginTop: 0 }}>AP Body kör som installerad app.</div>
       )}
       {läge.läge === "prompt" && (
         <>
@@ -59,7 +59,7 @@ function InstallKort() {
             </button>
           )}
           <div style={text}>
-            {utfall === "accepterad" ? "Installerad — öppna Askr från hemskärmen härefter."
+            {utfall === "accepterad" ? "Installerad — öppna AP Body från hemskärmen härefter."
               : utfall === "avböjd" ? "Ingen installation den här gången. Knappen kommer tillbaka när Chrome erbjuder det igen."
               : "Egen ikon, startar utan webbläsarens ram — och allt Chrome kan, som pulsband, följer med."}
           </div>
@@ -81,8 +81,8 @@ function InstallKort() {
       )}
       {läge.läge === "webview" && (
         <div style={{ ...text, marginTop: 0 }}>
-          Du kör Askr i det gamla app-skalet. Skalet saknar det Chrome har — pulsband,
-          till exempel. Öppna Askr i Chrome och installera därifrån. Ta en backup
+          Du kör AP Body i det gamla app-skalet. Skalet saknar det Chrome har — pulsband,
+          till exempel. Öppna AP Body i Chrome och installera därifrån. Ta en backup
           nedan först: skalets data följer inte med av sig själv.
         </div>
       )}
@@ -132,14 +132,14 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
         <div style={hdr(19)}>Hämta din historik</div>
         {källor.length === 0 ? (
           <div style={{ fontSize: 13.5, color: C.muted, lineHeight: 1.6, marginTop: 14 }}>
-            Ingen data hittad från nuvarande Askr i den här webbläsaren. Historiken
+            Ingen data hittad från den gamla appen i den här webbläsaren. Historiken
             ligger kvar där den loggades — öppnar du 2.0 på samma enhet och i samma
             webbläsare som du använt appen, hittas den här.
           </div>
         ) : (
           <>
             <div style={{ fontSize: 13, color: C.muted, lineHeight: 1.6, margin: "12px 0 18px" }}>
-              Askr 2.0 har egen lagring och rör aldrig originalet. Din nuvarande app
+              AP Body har egen lagring och rör aldrig originalet. Din nuvarande app
               fungerar precis som förut efteråt.
             </div>
             {källor.map(k => (
@@ -194,7 +194,7 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
 
         <div style={{ ...label(), margin: "22px 0 8px" }}>Datasäkerhet</div>
         <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.6, marginBottom: 12 }}>
-          Allt du loggar i Askr 2.0 bor i den här webbläsaren. Rensas webbläsar-
+          Allt du loggar i AP Body bor i den här webbläsaren. Rensas webbläsar-
           datan försvinner det — spara en backup-fil då och då, särskilt före
           telefonbyte.
         </div>
@@ -243,7 +243,7 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
           </div>
         </div>
         <div style={{ fontSize: 12.5, color: C.recovering, lineHeight: 1.6, margin: "14px 0 4px" }}>
-          Det här ERSÄTTER all Askr 2.0-data i den här webbläsaren med filens
+          Det här ERSÄTTER all AP Body-data i den här webbläsaren med filens
           innehåll. Nuvarande appens och mobilens data rörs aldrig.
         </div>
         <button onClick={() => {
@@ -288,10 +288,10 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
               return (
                 <button key={i} onClick={() => setTaMed(t => i_med ? t.filter(x => x !== m.ny) : [...t, m.ny])}
                   style={{ width: "100%", textAlign: "left", padding: 13, marginBottom: 8, borderRadius: 13, cursor: "pointer",
-                    border: `1px solid ${i_med ? C.lime : C.border}`, background: i_med ? volt(.05) : C.card2, color: C.text }}>
+                    border: `1px solid ${i_med ? C.accent : C.border}`, background: i_med ? tint(.05) : C.card2, color: C.text }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
                     <span style={{ fontSize: 13.5 }}>{m.ny.title || "Pass"}</span>
-                    <span style={{ fontSize: 12, color: i_med ? C.lime : C.muted }}>{i_med ? "Tas med" : "Hoppas över"}</span>
+                    <span style={{ fontSize: 12, color: i_med ? C.accentText : C.muted }}>{i_med ? "Tas med" : "Hoppas över"}</span>
                   </div>
                   <div style={{ fontSize: 11.5, color: C.muted, marginTop: 4 }}>
                     {new Date(m.ny.completedAt).toLocaleString("sv-SE", { dateStyle: "medium", timeStyle: "short" })} · från {m.ny._källa}
@@ -317,13 +317,13 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
   return (
     <div style={{ textAlign: "center", padding: "10px 0" }}>
       <svg width="64" height="64" viewBox="0 0 64 64" style={{ margin: "0 auto 14px", display: "block" }} aria-hidden>
-        <circle cx="32" cy="32" r="28" fill="none" stroke={C.lime} strokeWidth="2.5" />
-        <path d="M19 33 l9 9 l17 -19" fill="none" stroke={C.lime} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="32" cy="32" r="28" fill="none" stroke={C.accent} strokeWidth="2.5" />
+        <path d="M19 33 l9 9 l17 -19" fill="none" stroke={C.accent} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <div style={hdr(20)}>Historiken är hämtad</div>
       <div style={{ fontSize: 13.5, color: C.muted, lineHeight: 1.65, marginTop: 12 }}>
         {klart.pass} pass, {klart.vikter} viktmätningar och {klart.måltider} måltider
-        finns nu i Askr 2.0. Din nuvarande app är orörd och fungerar som förut.
+        finns nu i AP Body. Din nuvarande app är orörd och fungerar som förut.
       </div>
       <button onClick={onClose} style={{ ...btnPrimary, marginTop: 22 }}>Till kroppskartan <span style={{ fontSize: 18 }}>→</span></button>
     </div>

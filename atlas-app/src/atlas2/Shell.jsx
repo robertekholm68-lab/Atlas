@@ -14,7 +14,7 @@
 // frestelsen att fylla ytan med paneler — men kroppen är gränssnittet, och då
 // är det kroppen som ska få ytan.
 
-import { C, HFONT, MONO, volt } from "./design.js";
+import { C, HFONT, MONO, tint } from "./design.js";
 import { AskrWordmark } from "../components/brand.jsx";
 import { NavIcon, FLIKAR } from "./Nav.jsx";
 import { PANEL_BREDD, INNEHÅLL_MAX, FULL_HÖJD } from "./layout.js";
@@ -27,12 +27,12 @@ function PanelKnapp({ id, etikett, aktiv, onClick }) {
       // Selected är det ENDA state som får volt-border (guiden). Övriga flikar
       // har ingen ram alls — en rad med fem ramar läser som fem knappar, inte
       // som en navigering.
-      border: aktiv ? `1px solid ${C.lime}` : "1px solid transparent",
-      background: aktiv ? volt(0.06) : "transparent",
-      color: aktiv ? C.lime : C.text2,
+      border: aktiv ? `1px solid ${C.accent}` : "1px solid transparent",
+      background: aktiv ? tint(0.06) : "transparent",
+      color: aktiv ? C.accentText : C.text2,
       transition: "background 150ms ease-out, border-color 150ms ease-out",
     }}>
-      <NavIcon name={id} size={21} color={aktiv ? C.lime : C.text2} />
+      <NavIcon name={id} size={21} color={aktiv ? C.accentText : C.text2} />
       <span style={{ fontFamily: HFONT, fontSize: 12.5, fontWeight: 700, letterSpacing: 1.1, textTransform: "uppercase" }}>{etikett}</span>
     </button>
   );
