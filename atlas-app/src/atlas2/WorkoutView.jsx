@@ -104,7 +104,7 @@ export function buildLive(program, workout, sessions) {
       exId: x.exId,
       senaste: senaste && senaste.length ? senaste : null,
       bästa1RM: rekord ? rekord.oneRM : null,
-      namn: (x.exercise && x.exercise.name) || x.exId,
+      namn: (x.shortName || (x.exercise && x.exercise.name) || x.exId) + (x.perSide ? " / sida" : ""),
       // Kräver övningen yttre vikt? Då får den inte loggas utan en — annars
       // blir volymen noll, muskellasten noll, och appen tror att passet aldrig
       // hänt. Ett tyst nolldatum är värre än att behöva knappa in en siffra.
