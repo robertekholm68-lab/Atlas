@@ -19,6 +19,7 @@ import { ProgressView } from "./ProgressView.jsx";
 import { UtvecklingView } from "./UtvecklingView.jsx";
 import { WorkoutView, DoneView, buildLive } from "./WorkoutView.jsx";
 import { SportView } from "./SportView.jsx";
+import { datesText } from "./programfil.js";
 import { ProgramSheet } from "./ProgramSheet.jsx";
 import { ExerciseBank } from "./ExerciseBank.jsx";
 import { MuskelgruppsVy } from "./MuskelgruppsVy.jsx";
@@ -1105,6 +1106,9 @@ export function Atlas2() {
               på är dyrt, eftersom klockan börjar gå. */}
           {activeProgram && (activeProgram.workouts || []).length > 0 ? (
             <div style={{ textAlign: "left", maxWidth: 420, margin: "0 auto" }}>
+              {activeProgram.importSource && activeProgram.instructions && (
+                <p style={{ color: C.text2, fontSize: 13, lineHeight: 1.5, overflowWrap: "anywhere" }}>{activeProgram.instructions}</p>
+              )}
               {(activeProgram.workouts || []).map((w, i) => {
                 const nästaW = (nästaPass(activeProgram, sessions) || {}).workout;
                 const påTur = nästaW && nästaW.id === w.id;
@@ -1126,6 +1130,7 @@ export function Atlas2() {
                       }}>
                       <span style={{ minWidth: 0 }}>
                         <span style={{ ...hdr(14), display: "block" }}>{w.name}</span>
+                        {activeProgram.importSource && Array.isArray(w.dates) && <span style={{ display: "block", color: C.text2, fontSize: 12, marginTop: 4 }}>{datesText(w)}</span>}
                         <span style={{ display: "block", fontSize: 11.5, color: C.muted, marginTop: 3 }}>
                           Pass {i + 1} · {övningar.length} övning{övningar.length === 1 ? "" : "ar"}{påTur ? " · står på tur" : ""}
                         </span>
@@ -1150,9 +1155,12 @@ export function Atlas2() {
                             }}>
                               <span style={{ fontSize: 12.5, color: C.text2, minWidth: 0 }}>
                                 {info.name || ex.exerciseId || "—"}
+                                {activeProgram.importSource && <span style={{ display: "block", color: C.muted, overflowWrap: "anywhere" }}>
+                                  {ex.warmup ? ex.warmup + " uppvärmningsset. " : ""}{ex.note || ""}
+                                </span>}
                               </span>
                               <span style={{ fontSize: 11.5, color: C.muted, flexShrink: 0, whiteSpace: "nowrap" }}>
-                                {[ex.sets ? `${ex.sets} set` : null, reps ? `${reps} reps` : null]
+                                {[ex.sets ? `${ex.sets} set` : null, reps ? `${reps} reps${ex.perSide ? "/sida" : ""}` : null]
                                   .filter(Boolean).join(" · ")}
                               </span>
                             </div>
@@ -1456,7 +1464,7 @@ export function Atlas2() {
                 setWeights={setWeights} setFoodLog={setFoodLog}
                 onClose={() => setSheet(null)} />
             ) : sheet === "program" ? (
-              <ProgramSheet aktiv={activeProgram} sessions={sessions}
+              <ProgramSheet aktiv={activeProgram} sessions={sessions} programs={programs} mode={mode} live={live}
                 setPrograms={setPrograms} setActiveProgramId={setActiveProgramId}
                 nästa={activeProgram ? nästaPass(activeProgram, sessions) : null}
                 onStarta={startaPass}

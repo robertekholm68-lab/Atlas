@@ -173,6 +173,9 @@ const EXERCISES = [
   // Calves
   { id: "bw_calf_raise", name: "Bodyweight Calf Raise", group: "Calves", equipment: "Bodyweight", pattern: "Calves", loadMode: "bodyweight", bwFraction: 0.9, aka: ["vadpress kroppsvikt", "tåhävning"], activation: [{ muscleId: "calves", factor: 1 }] },
   { id: "tibialis_raise", name: "Tibialis Raise", group: "Calves", equipment: "Bodyweight", pattern: "Calves", loadMode: "bodyweight", bwFraction: 0.3, aka: ["tibialis raise", "främre vad"], activation: [{ muscleId: "tibialis_anterior", factor: 1 }] },
+  // Rotatorkuffen saknar egen region i kartan. Logga seten utan påhittad muskellast.
+  { id: "cable_external_rotation", name: "Utåtrotation i kabel", group: "Shoulders", equipment: "Cable", pattern: "Rotation", loadMode: "external", draft: true, activation: [] },
+  { id: "cable_internal_rotation", name: "Inåtrotation i kabel", group: "Shoulders", equipment: "Cable", pattern: "Rotation", loadMode: "external", draft: true, activation: [] },
 ];
 
 // ── Stabila ID:n 001–160 (PDF-övningslista v2.0). String-id förblir funktionell nyckel
@@ -190,6 +193,7 @@ const STABLE_ID = {
   // Nya v2.0 (111–160)
   turkish_getup: "111", kb_clean: "112", kb_snatch: "113", kb_front_squat: "114", kb_floor_press: "115", kb_windmill: "116", kb_halo: "117", kb_suitcase_carry: "118", kb_farmers_carry: "119", inverted_row: "120", pike_push_up: "121", assisted_pull_up: "122", nordic_curl: "123", pistol_squat: "124", diamond_push_up: "125", side_plank: "126", bw_calf_raise: "127", dead_bug: "128", bird_dog: "129", ab_wheel: "130", cable_wood_chop: "131",
   incline_chest_press_m: "132", decline_chest_press_m: "133", iso_chest_press_m: "134", high_row_m: "135", iso_row_m: "136", pullover_m: "137", lateral_raise_m: "138", reverse_pec_deck: "139", assisted_dip_m: "140", belt_squat_m: "141", pendulum_squat_m: "142", v_squat_m: "143", single_leg_press: "144", glute_drive_m: "145", standing_leg_curl_m: "146", sled_push: "147", sled_pull: "148", trap_farmers_walk: "149", cable_pull_through: "150", landmine_squat: "151", landmine_row: "152", neutral_pulldown: "153", single_cable_row: "154", half_kneel_cable_press: "155", cable_oh_ext: "156", bayesian_curl: "157", single_leg_rdl: "158", copenhagen_plank: "159", tibialis_raise: "160",
+  cable_external_rotation: "161", cable_internal_rotation: "162",
 };
 // Attacha stabilt id + ny-flagga på varje canonical record.
 EXERCISES.forEach(e => { e.stableId = STABLE_ID[e.id] || null; e.isNew = e.stableId ? +e.stableId >= 111 : false; });
