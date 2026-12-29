@@ -342,9 +342,17 @@ export function nextWorkout(program, sessions = []) {
   if (last && last.workoutId) { const li = program.workouts.findIndex(w => w.id === last.workoutId); idx = li >= 0 ? (li + 1) % program.workouts.length : 0; }
   return { workout: program.workouts[idx], index: idx };
 }
+// Kompletterande övningar kan loggas, men saknar ännu anatomisk region.
+// De ska därför inte ingå i muskelkartans volym eller den automatiska generatorn.
+export const PROGRAM_EXTRAS = [
+  { id: "cable_external_rotation", name: "Utåtrotation i kabel", group: "Shoulders", equipment: "Cable", pattern: "Rotation", loadMode: "external", activation: [] },
+  { id: "cable_internal_rotation", name: "Inåtrotation i kabel", group: "Shoulders", equipment: "Cable", pattern: "Rotation", loadMode: "external", activation: [] },
+];
+export const PROGRAM_EXERCISES = [...EXERCISES, ...PROGRAM_EXTRAS];
+
 // Övningsdata för ett pass (för preview / Training Mode-seed)
 export function workoutExercises(workout) {
-  return (workout.exercises || []).map(x => ({ ...x, exercise: EXERCISES.find(e => e.id === x.exId) })).filter(x => x.exercise);
+  return (workout.exercises || []).map(x => ({ ...x, exercise: PROGRAM_EXERCISES.find(e => e.id === x.exId) })).filter(x => x.exercise);
 }
 
 // ── Versionering: tillämpa en liten reversibel ändring, spara föregående version ──

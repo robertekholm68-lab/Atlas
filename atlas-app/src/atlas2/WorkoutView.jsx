@@ -19,7 +19,7 @@ import { coachKommentar, förraPassetRad } from "../engines/coachKommentar.js";
 import { Ikon } from "./ikoner.jsx";
 import { bluetoothStatus, connectHeartRate, hrIntensity, sessionPulsFält } from "../engines/hr.js";
 import { bästa1RM } from "../engines/utveckling.js";
-import { workoutExercises, alternativesFor } from "../engines/programs.js";
+import { workoutExercises, alternativesFor, PROGRAM_EXERCISES } from "../engines/programs.js";
 import { progressionSuggestion, lastPerformance, formatWeight, formatVolume } from "../engines/index.js";
 import { buildSession } from "../engines/session.js";
 import { useLayout } from "./layout.js";
@@ -107,7 +107,7 @@ export function buildLive(program, workout, sessions) {
       exId: x.exId,
       senaste: senaste && senaste.length ? senaste : null,
       bästa1RM: rekord ? rekord.oneRM : null,
-      namn: (x.exercise && x.exercise.name) || x.exId,
+      namn: (x.shortName || (x.exercise && x.exercise.name) || x.exId) + (x.perSide ? " / sida" : ""),
       // Kräver övningen yttre vikt? Då får den inte loggas utan en — annars
       // blir volymen noll, muskellasten noll, och appen tror att passet aldrig
       // hänt. Ett tyst nolldatum är värre än att behöva knappa in en siffra.
@@ -1076,7 +1076,7 @@ export function DoneView({ resultat, sessions = [], onReason, onHome, ändrat = 
   );
   if (vy === "varva") return (
     <RutinView typ="nedvarvning" onKlar={() => setVy(null)}
-      grupper={[...new Set(sets.map(s => (EXERCISES.find(e => e.id === s.exerciseId) || {}).group).filter(Boolean))]} />
+      grupper={[...new Set(sets.map(s => (PROGRAM_EXERCISES.find(e => e.id === s.exerciseId) || {}).group).filter(Boolean))]} />
   );
 
   return (
@@ -1192,7 +1192,7 @@ export function DoneView({ resultat, sessions = [], onReason, onHome, ändrat = 
       <div style={{ ...label(), marginTop: 18, marginBottom: 6 }}>Övningar</div>
       {Object.entries(perÖvning).map(([id, o]) => (
         <div key={id} style={{ display: "flex", justifyContent: "space-between", padding: "12px 2px", borderBottom: `1px solid ${C.border}`, fontSize: 13.5 }}>
-          <span>{(EXERCISES.find(e => e.id === id) || {}).name || id}</span>
+          <span>{(PROGRAM_EXERCISES.find(e => e.id === id) || {}).name || id}</span>
           <span style={{ color: C.muted }}>{o.set} set · {formatWeight(o.max)} kg</span>
         </div>
       ))}

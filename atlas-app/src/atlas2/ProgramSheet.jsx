@@ -6,10 +6,11 @@
 import { useState, useMemo } from "react";
 import { C, hdr, btnText, label, btnPrimary, btnGhost, card, tint } from "./design.js";
 import { ALL_TEMPLATES, copyProgram } from "../engines/programs.js";
+import { ProgramFile } from "./ProgramFile.jsx";
 import { CustomProgram } from "./CustomProgram.jsx";
 import { programförslag, passarAktivtProgram } from "../engines/malprogram.js";
 
-export function ProgramSheet({ aktiv, sessions, setPrograms, setActiveProgramId, nästa, onStarta, onClose, mål, profile, readiness = null }) {
+export function ProgramSheet({ aktiv, sessions, programs = [], mode, live, setPrograms, setActiveProgramId, nästa, onStarta, onClose, mål, profile, readiness = null }) {
   const [vald, setVald] = useState(null);
   const [bygger, setBygger] = useState(false);   // vald familj, null = visa familjelistan
   // Familjerna i den ordning de står i ALL_TEMPLATES — Full Body, Upper/Lower
@@ -91,6 +92,9 @@ export function ProgramSheet({ aktiv, sessions, setPrograms, setActiveProgramId,
           — utan ett kan appen bara berätta hur kroppen mår, inte vad du ska göra.
         </div>
       )}
+
+      {mode === "real" && !vald && <ProgramFile key={aktiv?.id || "none"} programs={programs} active={aktiv} sessions={sessions}
+        live={live} setPrograms={setPrograms} setActiveProgramId={setActiveProgramId} />}
 
       {/* FÖRSLAG UR MÅLRESAN. Planen sa tre pass i veckan mot ett fettmål, och
           väljaren visade ändå samma lista som för alla andra — planen var

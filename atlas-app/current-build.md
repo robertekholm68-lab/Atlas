@@ -2204,3 +2204,12 @@ i `foodlog.js` var två implementationer av samma sak. De råkade vara överens,
 men dagsväljaren BYGGER på att de är det: filtreras listan på ett dygnsbegrepp
 och summeras totalerna på ett annat, hamnar poster i listan som inte finns i
 summan. `store.js` importerar nu funktionen i stället för att upprepa den.
+
+### Programfil i Askr 2.0
+
+I riktig profil kan Program läsa lokala JSON-filer av typen askr-program-1.
+Förhandsvisning före aktivering, tidigare program kan väljas igen. Datum hör
+till återkommande passmallar. Turordningen styrs som förut av senast loggade
+pass. Träningsloggen för ett valt program kan kopieras utan profil eller övriga
+pass. Kabelrotationerna finns som programtillägg och kan loggas men
+saknar egna regioner och bidrar därför inte till kartans muskelbelastning.

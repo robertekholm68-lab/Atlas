@@ -43,6 +43,10 @@ describe("passbilden", () => {
     expect(passbildData({ session, stats: [], tidigare: [{ completedAt: 1, sets: [set(70, 5)] }] }).rader[0].rekord).toBe(true);
     expect(passbildData({ session, stats: [], tidigare: [{ completedAt: 1, sets: [set(100, 5)] }] }).rader[0].rekord).toBe(false);
   });
+  it("visar namnet även på kompletterande övningar", () => {
+    const s = { ...session, sets: [{ exerciseId: "cable_external_rotation", weight: 5, reps: 12 }] };
+    expect(passbildData({ session: s, stats: [], tidigare: [] }).rader[0].namn).toBe("Utåtrotation i kabel");
+  });
   it("tar aldrig med puls", () => {
     expect(JSON.stringify(passbildData({ session, stats: [], tidigare: [] }))).not.toMatch(/141|180/);
   });

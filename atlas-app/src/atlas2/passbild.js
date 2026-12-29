@@ -5,7 +5,7 @@
 // gjord för att visas för andra, och de siffrorna är ingen annans sak.
 
 import { C, HFONT } from "./design.js";
-import { EXERCISES } from "../data/exercises.js";
+import { PROGRAM_EXERCISES as EXERCISES } from "../engines/programs.js";
 import { MUSCLES } from "../data/muscles.js";
 import { formatWeight } from "../engines/index.js";
 import { bästa1RM } from "../engines/utveckling.js";

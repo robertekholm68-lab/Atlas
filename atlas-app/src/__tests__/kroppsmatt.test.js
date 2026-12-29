@@ -355,11 +355,10 @@ describe("bakåtkompatibilitet med befintlig viktdata", () => {
       byggMätning({ ts: T(60), kg: 87.2, matt: { midja: 99 } }),
       byggMätning({ ts: T(1), kg: 82.4, matt: { midja: 91.5 } }),
     ];
-    // trend() räknar från dagens datum. Utan fryst klocka slutade testet gälla
-    // 90 dagar efter NU och hade då stoppat varje publicering.
-    vi.useFakeTimers(); vi.setSystemTime(NU);
-    const t = trend(m, "kg", 90);
-    vi.useRealTimers();
+    // Använd samma referensdag som mätningarna, annars åldras de ur 90-dagarsfönstret.
+    const clock = vi.spyOn(Date, "now").mockReturnValue(NU);
+    let t;
+    try { t = trend(m, "kg", 90); } finally { clock.mockRestore(); }
     expect(t.diff).toBe(-4.8);
     expect(t.punkter).toBe(2);
   });
