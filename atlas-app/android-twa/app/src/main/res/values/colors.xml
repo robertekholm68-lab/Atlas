@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Ink — samma som C.bg i design.js. -->
-    <color name="askr_bg">#0A0A0A</color>
+    <color name="askr_bg">#0B0B0D</color>
+    <color name="ikon_bakgrund">#0B0B0D</color>
 </resources>
