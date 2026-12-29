@@ -300,7 +300,7 @@ function Oversikt({ dagensLogg, totaler, mål, dagTs, visarIdag, onByt, dagarMed
                     Posten har burit carbs och fat hela tiden — motorn räknar
                     dem, buildEstimatedEntry sparar dem — men detaljvyn visade
                     bara P. Robert jämförde med en annan app och trodde att
-                    Askr räknade fel; det var ett VISNINGSfel, siffrorna fanns.
+                    AP Body räknade fel; det var ett VISNINGSfel, siffrorna fanns.
 
                     Kolhydrater och fett räknas ur livsmedlet när posten bär ett
                     (samma väg som kcal och protein ovan), annars ur postens
@@ -914,7 +914,7 @@ function SnabbLogg({ onLägg, onLoggad, skafferi = [] }) {
                 : `Coachen känner inte igen rätten${aiNotering ? `: ${aiNotering}` : "."} `}
               Talet ovan bygger på databasens råvaror och kan vara lågt för
               restaurangmat — skriv mängden ("200 g kyckling") eller rätten
-              närmare, så räknar Askr om.
+              närmare, så räknar AP Body om.
             </div>
           )}
 

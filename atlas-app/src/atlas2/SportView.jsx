@@ -208,7 +208,7 @@ export function SportView({ onLogg, onClose, profile = null }) {
               fontSize: 12, color: C.text2, lineHeight: 1.55,
             }}>
               Belastningen för {aktivitet.name} är ett <strong style={{ color: C.text }}>kategoriestimat</strong> —
-              Askr har ingen detaljmodell för just den här aktiviteten. Muskelfördelningen
+              AP Body har ingen detaljmodell för just den här aktiviteten. Muskelfördelningen
               nedan är alltså ungefärlig, inte uppmätt.
             </div>
           )}
@@ -345,7 +345,7 @@ export function SportView({ onLogg, onClose, profile = null }) {
 
       {!aktivitet && (
         <div style={{ fontSize: 12.5, color: C.muted, marginTop: 16, lineHeight: 1.6 }}>
-          Välj en aktivitet ovan, så visar Askr vad passet gör med kroppen innan
+          Välj en aktivitet ovan, så visar AP Body vad passet gör med kroppen innan
           du sparar.
         </div>
       )}

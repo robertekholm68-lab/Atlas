@@ -11,10 +11,10 @@ Play tar dessutom bort appar för det.
 ## Appnamn (max 30 tecken)
 
 ```
-Askr – fråga kroppen
+AP Body – fråga kroppen
 ```
 
-*20 tecken. Alternativ om du vill ha bara namnet: `Askr`.*
+*23 tecken. Alternativ om du vill ha bara namnet: `AP Body`.*
 
 ---
 
@@ -31,7 +31,7 @@ Muskelkartan visar vad kroppen tål idag. Styrketräning utan påhittade siffror
 ## Fullständig beskrivning (max 4000 tecken)
 
 ```
-Askr är en svensk styrketräningsapp som bygger på en enkel tes: kroppen är
+AP Body är en svensk styrketräningsapp som bygger på en enkel tes: kroppen är
 gränssnittet.
 
 I stället för en lista med pass möts du av en muskelkarta. Den färgas av det du
@@ -40,7 +40,7 @@ en muskel så ser du varför den ser ut som den gör.
 
 ÄRLIGHET FÖRE SIFFROR
 
-De flesta träningsappar visar ett tal oavsett om de har underlag för det. Askr
+De flesta träningsappar visar ett tal oavsett om de har underlag för det. AP Body
 gör inte det. Har du loggat två pass säger appen att den har för lite att gå på,
 i stället för att räkna fram en beredskapssiffra som låter exakt. Coachen ger
 allmänna råd ändå — det är diagnosen som utelämnas, inte hjälpen.
@@ -66,6 +66,9 @@ DET HÄR FINNS I APPEN
 • 276 recept, veckomeny och inköpslista
 • Mål med datum, delmål och en målresa coachen väger in i varje beslut
 • Sport och kondition — löpning, innebandy, kampsport och mer
+• Uppvärmning och nedvarvning på 5 eller 10 minuter, efter vad passet belastar
+• Dela passet som bild
+• Skärmen hålls tänd medan du tränar
 • Pulsband över Bluetooth
 • Import av sömn, vilopuls och HRV ur en exportfil från Garmin, Polar eller
   Apple Hälsa
@@ -75,14 +78,14 @@ DET HÄR FINNS I APPEN
 FÖR VEM
 
 För dig som redan tränar och vill veta vad kroppen tål i dag — inte för dig som
-vill ha en app som hejar. Askr är på svenska, och byggd för gymmet: stora
+vill ha en app som hejar. AP Body är på svenska, och byggd för gymmet: stora
 knappar, inget som kräver att du letar mellan seten.
 
 Appen är under aktiv utveckling. Hittar du något som är fel eller som låter
 tvärsäkert utan täckning vill jag veta det.
 ```
 
-*2 127 tecken.*
+*2 280 tecken.*
 
 ---
 
@@ -129,15 +132,12 @@ utvecklaren."*
 | Vad | Krav | Status |
 |---|---|---|
 | Appikon | 512×512 PNG | **Klar** — `lansering/play-ikon-512.png` |
-| Utvald bild | 1024×500 | **Saknas** — säg till så gör jag en |
+| Utvald bild | 1024×500 | **Klar** — `lansering/play-utvald-bild-1024x500.png` |
 | Telefonskärmbilder | Minst 2, helst 4–8, 16:9 eller 9:16 | **Saknas** — ta dem i appen |
 
-**Om appikonen.** `public/atlas-icon-512.webp` och `-mask.webp` har en rundad
-platta med skugga **inbakad i bilden**. Google rundar hörnen själv, både i
-butiken och på hemskärmen — en inbakad platta ger då en platta i en platta med
-dubbel skugga. Play-ikonen är därför gjord på nytt ur `public/askr-symbol.webp`:
-full yta, appens svärta ut i kanten, märket på 66 % av bredden och optiskt lyft
-sex pixlar eftersom det är tyngre nedtill.
+**Om appikonen.** Full yta i kolsvart utan rundade hörn: Google rundar själv.
+Märket är AP Bodys app-ikon enligt grafisk manual 3.5, original i
+`brand/profil-3.5/AP_BODY_ikon.svg`.
 
 Förslag på skärmbilder, i den ordning som säljer bäst:
 

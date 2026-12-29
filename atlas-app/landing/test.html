@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Askr — testinstruktion</title>
-<meta name="description" content="Instruktion och svarsblankett for dig som testar Askr." />
-<meta name="theme-color" content="#0A0A0A" />
+<title>AP Body — testinstruktion</title>
+<meta name="description" content="Instruktion och svarsblankett for dig som testar AP Body." />
+<meta name="theme-color" content="#0B0B0D" />
 <meta name="robots" content="noindex" />
-<link rel="icon" type="image/webp" href="./askr-symbol.webp" />
+<link rel="icon" type="image/png" href="./atlas-icon-192.png" />
 <link rel="apple-touch-icon" href="./atlas-icon-192.png" />
 <!-- APPENS MANIFEST, INTE SIDANS EGET.
      Installationsknappen nedan installerar det manifestet pekar ut — och det
@@ -17,18 +17,16 @@
      Scopet i manifestet är "./" från sajtens rot, så den här sidan ligger
      innanför det — ett krav för att webbläsaren ska erbjuda installation. -->
 <link rel="manifest" href="./atlas2.webmanifest" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
+  @font-face{font-family:'Montserrat'; font-weight:400 700; font-display:swap; src:url('./montserrat-latin.woff2') format('woff2')}
   /* Paletten ar appens (src/atlas2/design.js). Lime ar enda accenten; svart
-     text pa lime. Faltramar hojs till #66666E for WCAG 1.4.11 (3:1). */
+     text pa lime. Faltramar hojs till #74767E for WCAG 1.4.11 (3:1). */
   :root{
-    --bg:#0A0A0A; --card:#141414; --card2:#181818; --border:#232323;
-    --field:#66666E; --text:#FFFFFF; --text2:#C8CCD2; --muted:#8A8F98;
-    --lime:#D4FF00; --critical:#FF5C5C;
-    --h:'Roboto Condensed','Arial Narrow',sans-serif;
-    --b:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --bg:#0B0B0D; --card:#191A1E; --card2:#212227; --border:#2E3036;
+    --field:#74767E; --text:#F5F5F2; --text2:#C8CCD2; --muted:#A3A5AC;
+    --accent:#2962FF; --accent-text:#7C9CFF; --critical:#FF5C5C;
+    --h:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --b:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
   }
   *{box-sizing:border-box}
   body{
@@ -40,11 +38,11 @@
 
   header{padding:28px 0 0; display:flex; align-items:center; gap:11px}
   .mark{width:36px; height:36px; flex:none; display:block}
-  .name{font-family:var(--h); font-weight:800; font-size:28px; letter-spacing:.02em}
+  .name{font-family:var(--h); font-weight:700; font-size:28px; letter-spacing:.02em}
   .kicker{font-family:var(--h); font-weight:700; font-size:12px; letter-spacing:.14em;
     text-transform:uppercase; color:var(--muted); margin-left:auto}
 
-  h1{font-family:var(--h); font-weight:800; font-size:clamp(28px,8vw,40px);
+  h1{font-family:var(--h); font-weight:700; font-size:clamp(28px,8vw,40px);
     line-height:1; letter-spacing:-.01em; margin:24px 0 0; text-transform:uppercase;
     overflow-wrap:anywhere; word-break:break-word}
   .lede{color:var(--text2); font-size:16px; margin:14px 0 0}
@@ -64,7 +62,7 @@
 
   /* Den viktigaste punkten far accentens uppmarksamhet utan att bli dekoration. */
   .vasen{border-color:var(--field)}
-  .vasen h2{color:var(--lime); margin-top:0}
+  .vasen h2{color:var(--accent-text); margin-top:0}
 
   /* Formular */
   form{margin:0}
@@ -78,7 +76,7 @@
     padding:13px 14px; line-height:1.5; -webkit-appearance:none; appearance:none;
   }
   textarea{min-height:96px; resize:vertical}
-  input[type=text]:focus, textarea:focus{outline:2px solid var(--lime); outline-offset:1px; border-color:var(--lime)}
+  input[type=text]:focus, textarea:focus{outline:2px solid var(--accent-text); outline-offset:1px; border-color:var(--accent-text)}
 
   /* Radioval (Ja/Nej, 1-5) som piller */
   .val{display:flex; flex-wrap:wrap; gap:8px; position:relative}
@@ -88,21 +86,21 @@
     background:var(--card2); color:var(--text2); font-size:15px; cursor:pointer;
     user-select:none; transition:background .12s ease,color .12s ease,border-color .12s ease}
   .val input{position:absolute; opacity:0; width:1px; height:1px}
-  .val input:checked + label{background:var(--lime); color:#0A0A0A; border-color:var(--lime); font-weight:700}
+  .val input:checked + label{background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700}
   .val input:focus-visible + label{outline:2px solid var(--text); outline-offset:2px}
 
   /* Knappar */
   .actions{margin:34px 0 0; display:grid; gap:10px}
-  button{font-family:var(--h); font-weight:800; letter-spacing:.03em; text-transform:uppercase;
+  button{font-family:var(--h); font-weight:700; letter-spacing:.03em; text-transform:uppercase;
     border-radius:999px; cursor:pointer; width:100%}
-  .primar{padding:17px; font-size:18px; background:var(--lime); color:#0A0A0A; border:none;
+  .primar{padding:17px; font-size:18px; background:var(--accent); color:#fff; border:none;
     transition:transform .15s ease}
   .primar:hover{transform:translateY(-1px)}
   .primar:focus-visible{outline:2px solid var(--text); outline-offset:3px}
   .sekundar{padding:14px; font-size:15px; background:transparent; color:var(--text);
     border:1px solid var(--field); text-decoration:none; display:block; text-align:center}
-  .sekundar:focus-visible{outline:2px solid var(--lime); outline-offset:2px}
-  .status{min-height:20px; text-align:center; font-size:14px; color:var(--lime);
+  .sekundar:focus-visible{outline:2px solid var(--accent-text); outline-offset:2px}
+  .status{min-height:20px; text-align:center; font-size:14px; color:var(--accent-text);
     font-weight:600; margin:2px 0 0}
   .status.warn{color:var(--critical)}
 
@@ -134,8 +132,7 @@
 <div class="wrap">
 
   <header>
-    <img class="mark" src="./askr-symbol.webp" alt="" />
-    <span class="name">Askr</span>
+    <img src="./ap-body.svg" alt="AP Body" style="height:34px; width:auto; display:block" />
     <span class="kicker">För testare</span>
   </header>
 
@@ -169,9 +166,9 @@
     <h2>Installera appen</h2>
     <p id="install-text">Kontrollerar vad din telefon klarar …</p>
     <p class="noprint" style="margin:14px 0 0">
-      <button type="button" class="primar" id="installera" hidden>Installera Askr</button>
+      <button type="button" class="primar" id="installera" hidden>Installera AP Body</button>
       <a class="primar" id="oppna" href="./atlas2.html"
-         style="display:block; text-align:center; text-decoration:none">Öppna Askr →</a>
+         style="display:block; text-align:center; text-decoration:none">Öppna AP Body →</a>
     </p>
     <p style="margin:10px 0 0; font-size:14px; color:var(--muted)">
       Adressen, om du behöver skriva av den:
@@ -322,7 +319,7 @@
     </div>
   </form>
 
-  <footer>Askr · kroppen är gränssnittet<br />Svaret mejlas till mig. Ingen annan data lämnar din telefon.</footer>
+  <footer>AP Body · kroppen är gränssnittet<br />Svaret mejlas till mig. Ingen annan data lämnar din telefon.</footer>
 
 </div>
 
@@ -501,16 +498,16 @@
     var lage = installLage();
     installKnapp.hidden = (lage !== "prompt");
     if (lage === "installerad"){
-      installText.innerHTML = "Du kör redan Askr som app. <b>Logga alltid härifrån</b> — appen i en webbläsarflik har en egen, separat lagring.";
+      installText.innerHTML = "Du kör redan AP Body som app. <b>Logga alltid härifrån</b> — appen i en webbläsarflik har en egen, separat lagring.";
       oppnaKnapp.textContent = "Till appen →";
     } else if (lage === "prompt"){
-      installText.innerHTML = "Din telefon kan installera Askr direkt. <b>Gör det före du loggar något</b> — appen på hemskärmen och appen i fliken delar inte data.";
+      installText.innerHTML = "Din telefon kan installera AP Body direkt. <b>Gör det före du loggar något</b> — appen på hemskärmen och appen i fliken delar inte data.";
     } else if (lage === "ios"){
       installText.innerHTML = "På iPhone: öppna den här sidan i <b>Safari</b>, tryck <b>Dela</b> (fyrkanten med pilen uppåt) → <b>Lägg till på hemskärmen</b>. Gör det före du loggar något — Safari kan annars rensa bort data från vanliga webbsidor.";
     } else if (lage === "webview"){
       installText.innerHTML = "Du öppnade länken inifrån en annan app, och där går det varken att installera eller para pulsband. Tryck på menyn och välj <b>Öppna i Chrome</b> (eller Safari) först.";
     } else {
-      installText.innerHTML = "Öppna Askr och använd webbläsarens egen meny: <b>Chrome → ≡ → Installera appen</b>. Erbjuds det inte är du troligen i en webbläsare som inte stöder det — Chrome på Android fungerar säkert.";
+      installText.innerHTML = "Öppna AP Body och använd webbläsarens egen meny: <b>Chrome → ≡ → Installera appen</b>. Erbjuds det inte är du troligen i en webbläsare som inte stöder det — Chrome på Android fungerar säkert.";
     }
   }
 
@@ -521,7 +518,7 @@
   });
   window.addEventListener("appinstalled", function(){
     installHandelse = null;
-    installText.innerHTML = "Installerad. Öppna Askr från ikonen på hemskärmen från och med nu.";
+    installText.innerHTML = "Installerad. Öppna AP Body från ikonen på hemskärmen från och med nu.";
     installKnapp.hidden = true;
   });
 
@@ -533,10 +530,10 @@
     // Utfallet avgor texten. Avbryter man ska sidan inte pasta att det gick.
     (e.userChoice || Promise.resolve({ outcome: "dismissed" })).then(function(v){
       if (v && v.outcome === "accepted"){
-        installText.innerHTML = "Installerad. Öppna Askr från ikonen på hemskärmen från och med nu.";
+        installText.innerHTML = "Installerad. Öppna AP Body från ikonen på hemskärmen från och med nu.";
         installKnapp.hidden = true;
       } else {
-        installText.innerHTML = "Installationen avbröts. Du kan öppna Askr i webbläsaren ändå — men data följer inte med om du installerar senare.";
+        installText.innerHTML = "Installationen avbröts. Du kan öppna AP Body i webbläsaren ändå — men data följer inte med om du installerar senare.";
         installKnapp.hidden = true;
       }
     });

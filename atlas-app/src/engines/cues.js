@@ -81,6 +81,14 @@ export function restDoneCue(prefs = {}) {
   return used;
 }
 
+// Byte av steg i uppvärmning och nedvarvning. En pip, inte två — två betyder
+// "vilan är slut" och ska fortsätta göra det.
+export function stegCue(prefs = {}, namn = "") {
+  if (prefs.sound !== false) playBeep({ times: 1, freq: 660 });
+  if (prefs.voice && namn) speak(namn);
+  if (prefs.vibrate !== false) { try { if (navigator.vibrate) navigator.vibrate(120); } catch (e) { } }
+}
+
 // voiceInput = röstinmatning av vikt/reps under pass. Tillval, av som standard:
 // gymljud gör igenkänningen ojämn, och den ska aldrig vara enda vägen in.
 export const DEFAULT_CUES = { sound: true, voice: false, vibrate: true, notify: false, voiceInput: false };

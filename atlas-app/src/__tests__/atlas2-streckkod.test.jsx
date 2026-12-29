@@ -73,7 +73,7 @@ describe("streckkodsläsaren", () => {
 
     expect(el.textContent).toMatch(/open food facts/i);
     expect(el.textContent).toMatch(/overifierad/i);
-    expect(el.textContent).toMatch(/inte kontrollerade av Askr/i);
+    expect(el.textContent).toMatch(/inte kontrollerade av AP Body/i);
     expect(el.textContent).toContain("Havredryck");
   });
 

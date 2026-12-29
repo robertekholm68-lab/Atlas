@@ -175,8 +175,8 @@ const LEVEL_DURATION = { Novice: 45, Intermediate: 60, Advanced: 75 };
 const ex = (exId, sets, repMin, repMax, restSec) => ({ exId, sets, repMin, repMax, rir: 2, restSec, progression: "Dubbel progression (reps → vikt)" });
 const Askr_50PLUS = normalizeProgram({
   id: "tmpl_atlas_50plus",
-  name: "Askr 50+ Performance",
-  family: "Askr 50+",
+  name: "AP Body 50+ Performance",
+  family: "AP Body 50+",
   level: "Intermediate",
   goal: "Hypertrophy",
   split: "Helkropp 2-dagars",

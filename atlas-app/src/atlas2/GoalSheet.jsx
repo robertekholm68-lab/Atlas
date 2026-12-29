@@ -20,7 +20,7 @@ function Ny({ onSpara, onAvbryt }) {
     <div>
       <div style={hdr(19)}>Sätt ett mål</div>
       <div style={{ fontSize: 13, color: C.muted, lineHeight: 1.6, margin: "10px 0 20px" }}>
-        Med ett måldatum kan Askr dela in tiden i faser och säga var i resan du
+        Med ett måldatum kan AP Body dela in tiden i faser och säga var i resan du
         står — inte bara vad kroppen tål idag.
       </div>
 

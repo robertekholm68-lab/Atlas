@@ -49,7 +49,7 @@ function InstallKort() {
     <div data-install-lage={läge.läge}>
       <div style={{ ...label(), margin: "22px 0 8px" }}>Appen</div>
       {läge.läge === "installerad" && (
-        <div style={{ ...text, marginTop: 0 }}>Askr kör som installerad app.</div>
+        <div style={{ ...text, marginTop: 0 }}>AP Body kör som installerad app.</div>
       )}
       {läge.läge === "prompt" && (
         <>
@@ -59,7 +59,7 @@ function InstallKort() {
             </button>
           )}
           <div style={text}>
-            {utfall === "accepterad" ? "Installerad — öppna Askr från hemskärmen härefter."
+            {utfall === "accepterad" ? "Installerad — öppna AP Body från hemskärmen härefter."
               : utfall === "avböjd" ? "Ingen installation den här gången. Knappen kommer tillbaka när Chrome erbjuder det igen."
               : "Egen ikon, startar utan webbläsarens ram — och allt Chrome kan, som pulsband, följer med."}
           </div>
@@ -81,8 +81,8 @@ function InstallKort() {
       )}
       {läge.läge === "webview" && (
         <div style={{ ...text, marginTop: 0 }}>
-          Du kör Askr i det gamla app-skalet. Skalet saknar det Chrome har — pulsband,
-          till exempel. Öppna Askr i Chrome och installera därifrån. Ta en backup
+          Du kör AP Body i det gamla app-skalet. Skalet saknar det Chrome har — pulsband,
+          till exempel. Öppna AP Body i Chrome och installera därifrån. Ta en backup
           nedan först: skalets data följer inte med av sig själv.
         </div>
       )}
@@ -132,14 +132,14 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
         <div style={hdr(19)}>Hämta din historik</div>
         {källor.length === 0 ? (
           <div style={{ fontSize: 13.5, color: C.muted, lineHeight: 1.6, marginTop: 14 }}>
-            Ingen data hittad från nuvarande Askr i den här webbläsaren. Historiken
+            Ingen data hittad från den gamla appen i den här webbläsaren. Historiken
             ligger kvar där den loggades — öppnar du 2.0 på samma enhet och i samma
             webbläsare som du använt appen, hittas den här.
           </div>
         ) : (
           <>
             <div style={{ fontSize: 13, color: C.muted, lineHeight: 1.6, margin: "12px 0 18px" }}>
-              Askr 2.0 har egen lagring och rör aldrig originalet. Din nuvarande app
+              AP Body har egen lagring och rör aldrig originalet. Din nuvarande app
               fungerar precis som förut efteråt.
             </div>
             {källor.map(k => (
@@ -194,7 +194,7 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
 
         <div style={{ ...label(), margin: "22px 0 8px" }}>Datasäkerhet</div>
         <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.6, marginBottom: 12 }}>
-          Allt du loggar i Askr 2.0 bor i den här webbläsaren. Rensas webbläsar-
+          Allt du loggar i AP Body bor i den här webbläsaren. Rensas webbläsar-
           datan försvinner det — spara en backup-fil då och då, särskilt före
           telefonbyte.
         </div>
@@ -243,7 +243,7 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
           </div>
         </div>
         <div style={{ fontSize: 12.5, color: C.recovering, lineHeight: 1.6, margin: "14px 0 4px" }}>
-          Det här ERSÄTTER all Askr 2.0-data i den här webbläsaren med filens
+          Det här ERSÄTTER all AP Body-data i den här webbläsaren med filens
           innehåll. Nuvarande appens och mobilens data rörs aldrig.
         </div>
         <button onClick={() => {
@@ -323,7 +323,7 @@ export function ImportSheet({ sessions, setSessions, setWeights, setFoodLog, pro
       <div style={hdr(20)}>Historiken är hämtad</div>
       <div style={{ fontSize: 13.5, color: C.muted, lineHeight: 1.65, marginTop: 12 }}>
         {klart.pass} pass, {klart.vikter} viktmätningar och {klart.måltider} måltider
-        finns nu i Askr 2.0. Din nuvarande app är orörd och fungerar som förut.
+        finns nu i AP Body. Din nuvarande app är orörd och fungerar som förut.
       </div>
       <button onClick={onClose} style={{ ...btnPrimary, marginTop: 22 }}>Till kroppskartan <span style={{ fontSize: 18 }}>→</span></button>
     </div>

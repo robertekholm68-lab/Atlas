@@ -58,8 +58,8 @@ self.addEventListener("fetch", (e) => {
 `;
 
 const MANIFEST = JSON.stringify({
-  name: "Askr",
-  short_name: "Askr",
+  name: "AP Body",
+  short_name: "AP Body",
   start_url: "./atlas2.html",
   scope: "./",
   display: "standalone",

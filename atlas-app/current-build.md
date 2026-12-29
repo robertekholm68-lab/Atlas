@@ -2144,10 +2144,22 @@ inte längre.
 - **Accenten är app-avdelningens blå (#2962FF).** Manualen har ingen egen färg
   för gymappen. Kartans statusfärger är data och är orörda.
 - **Montserrat** bäddas in ur `src/assets/brand/`. Inget anrop till Google Fonts.
-- **Märket är AP-symbolen ensam.** Appens nya namn är inte bestämt, så texten
-  säger fortfarande Askr. Applogotyp enligt mönstret AP + namn återstår.
-- **Inte omgjort:** desktop- och mobilbygget (färger och typsnitt) samt
-  landningssidorna i `landing/`.
+- **Appen heter AP Body** (Robert 2026-12-29). Logotyp och ikon är byggda som AP
+  Klubb och AP Medlem; original i `brand/profil-3.5/`. OFÖRÄNDRAT med flit:
+  `app: "Askr"` i backupfilerna (gamla backuper måste gå att läsa), lagringens
+  `atlas.v3.*`, paketnamnet `se.atlas.app` och adressen `/Atlas/`.
+- **Inte omgjort:** desktop- och mobilbyggets färger och typsnitt.
+
+## Uppvärmning, nedvarvning, delning, tänd skärm (2026-12-29)
+
+- `engines/rutiner.js` väljer rörelser efter passets övningsgrupper. Knappen
+  Värm upp finns bara före första setet och delar rad med röstknappen: passvyn
+  får inte scrolla på SE. Nedvarvning nås från kvittot.
+- `atlas2/passbild.js` ritar passet som 1080 × 1350 PNG i telefonen. Puls och
+  kroppsvikt är aldrig med.
+- `atlas2/skarmlas.js` håller skärmen tänd i passet, tar om låset när appen syns
+  igen och släpper efter 15 minuter utan beröring.
+- Kontroll: `scripts/verify-atlas2-rutiner.mjs`.
 
 ## Matloggen bakåt i tiden
 

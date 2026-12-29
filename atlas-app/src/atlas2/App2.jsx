@@ -159,7 +159,7 @@ function ModeChoice({ onPick }) {
         <div style={{ marginTop: 20, padding: 15, borderRadius: 14, border: `1px dashed ${C.border}` }}>
           <div style={{ fontSize: 13, color: C.text, marginBottom: 5 }}>Data hittad från tidigare version</div>
           <div style={{ fontSize: 12, color: C.muted, lineHeight: 1.55 }}>
-            {legacy.sessions} loggade pass ligger kvar i den gamla appen. Askr
+            {legacy.sessions} loggade pass ligger kvar i den gamla appen. AP Body
             rör dem inte — överföringen byggs som ett eget, bekräftat steg.
           </div>
         </div>
@@ -1091,7 +1091,7 @@ export function Atlas2() {
         <div style={{ padding: "70px 24px", textAlign: "center" }}>
           <div style={hdr(20)}>Inget pågående pass</div>
           <div style={{ fontSize: 13.5, color: C.muted, lineHeight: 1.6, margin: "12px 0 22px" }}>
-            {activeProgram ? `Nästa pass i ${activeProgram.name} väntar.` : "Välj ett program först, så vet Askr vad som kommer härnäst."}
+            {activeProgram ? `Nästa pass i ${activeProgram.name} väntar.` : "Välj ett program först, så vet AP Body vad som kommer härnäst."}
           </div>
           {/* PASSEN LIGGER HÄR, INTE BARA I PROGRAMARKET.
               Listan byggdes först inuti ProgramSheet, som stängs så fort man
@@ -1329,7 +1329,7 @@ export function Atlas2() {
           justifyContent: "space-between", gap: 10, padding: "10px 14px",
           background: C.accent, color: C.onAccent,
         }}>
-          <span style={{ fontSize: 13, fontWeight: 700 }}>Ny version av Askr finns</span>
+          <span style={{ fontSize: 13, fontWeight: 700 }}>Ny version av AP Body finns</span>
           <button onClick={() => window.location.reload()} style={{
             padding: "6px 14px", borderRadius: 999, border: "none",
             background: "#FFFFFF", color: "#0B0B0D", fontSize: 12.5, fontWeight: 700, cursor: "pointer",

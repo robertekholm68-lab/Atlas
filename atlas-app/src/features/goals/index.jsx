@@ -295,7 +295,7 @@ function CreateMissionWizard({ goals, onCreate, onClose }) {
       <>
         <label style={lbl}>Begränsningar (valfritt)</label>
         <textarea value={d.constraints} onChange={e => set("constraints", e.target.value)} placeholder="t.ex. återkommande vadbesvär, ont om tid vissa veckor." style={{ ...input, minHeight: 70, resize: "vertical" }} />
-        <div style={{ fontSize: 11.5, color: T.text.muted, marginTop: 8 }}>Detta är din egen notering. Askr ger träningsvägledning, inte medicinsk bedömning.</div>
+        <div style={{ fontSize: 11.5, color: T.text.muted, marginTop: 8 }}>Detta är din egen notering. AP Body ger träningsvägledning, inte medicinsk bedömning.</div>
       </>
     ), valid: () => true },
     { q: "Vilka delmål ska kopplas?", body: (

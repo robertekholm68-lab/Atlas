@@ -92,7 +92,7 @@ export function NutritionSheet({ mål, setMål, weights = [], profile, onClose }
         <div style={label(C.accentText)}>Vet du inte var du ska börja?</div>
         {vikt == null ? (
           <div style={{ fontSize: 12.5, color: C.muted, lineHeight: 1.55, marginTop: 8 }}>
-            Logga en kroppsvikt först, så kan Askr föreslå ett startvärde. Utan vikt
+            Logga en kroppsvikt först, så kan AP Body föreslå ett startvärde. Utan vikt
             skattar vi inget — hellre tomt än påhittat.
           </div>
         ) : (

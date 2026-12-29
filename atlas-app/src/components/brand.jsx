@@ -14,7 +14,7 @@ import { C, HFONT } from "../atlas2/design.js";
 // de som `new URL(..., document.baseURI)` blev de systerfiler som en fristående
 // HTML-fil aldrig hittade — och headern visade textfallbacken i stället för
 // märket. Se assetsInlineLimit i vite-konfigurationerna.
-import symbol from "../assets/brand/ap-symbol.svg";
+import logotyp from "../assets/brand/ap-body.svg";
 const LIME = C.accent;
 
 /**
@@ -28,16 +28,14 @@ const LIME = C.accent;
 // stället: hellre bara namnet än fel märke. Ingen kod refererar den längre.)
 
 /**
- * MÄRKET, enligt grafisk manual 3.5: AP-symbolen (03), vit på mörk botten.
- *
- * Manualen har färdiga applogotyper för AP Klubb och AP Medlem men ingen för
- * gymappen. Tills namnet är bestämt står symbolen ensam. När logotypen finns
- * byts filen här, på ett ställe.
+ * AP BODY, enligt grafisk manual 3.5: samma konstruktion som AP Klubb och AP
+ * Medlem — symbol 03 och appens namn i Montserrat Bold Italic, 65 % av symbolens
+ * höjd. Original i brand/profil-3.5/.
  *
  * Storleken anges som HÖJD och bredden följer av förhållandet: märket skevas,
  * roteras och färgläggs aldrig om. Identitet bäddas in i bygget.
  */
-const SYMBOL_FÖRHÅLLANDE = 423.14 / 219.76;
+const FÖRHÅLLANDE = 5.12;
 function Märke({ fil, höjd, förhållande, alt = "", style }) {
   const [ok, setOk] = useState(true);
   // `fil` är antingen en importerad (inbäddad) resurs eller ett filnamn som
@@ -48,7 +46,7 @@ function Märke({ fil, höjd, förhållande, alt = "", style }) {
   // Aldrig tillbaka på det gamla A-märket — hellre bara namnet än fel märke.
   if (!ok) return (
     <span style={{ fontFamily: HFONT, fontWeight: 700,
-      fontSize: höjd * 0.7, letterSpacing: "0.06em", color: C.text, lineHeight: 1, ...style }}>AP</span>
+      fontSize: höjd * 0.7, letterSpacing: "0.06em", color: C.text, lineHeight: 1, ...style }}>AP BODY</span>
   );
   return (
     <img src={src} alt={alt} onError={() => setOk(false)}
@@ -56,19 +54,15 @@ function Märke({ fil, höjd, förhållande, alt = "", style }) {
   );
 }
 
-/** Symbolen i headers och sidopanel. */
+/** Logotypen i headers och sidopanel. */
 export function AskrWordmark({ höjd = 30, style }) {
-  return <Märke fil={symbol} höjd={höjd} förhållande={SYMBOL_FÖRHÅLLANDE} alt="Askr" style={style} />;
+  return <Märke fil={logotyp} höjd={höjd} förhållande={FÖRHÅLLANDE} alt="AP Body" style={style} />;
 }
 
-/** Symbolen stort, på startsidan. */
+/** Logotypen stort, på startsidan. */
 export function AskrLogo({ höjd = 150, style }) {
-  return <Märke fil={symbol} höjd={höjd} förhållande={SYMBOL_FÖRHÅLLANDE} alt="Askr" style={style} />;
+  return <Märke fil={logotyp} höjd={höjd} förhållande={FÖRHÅLLANDE} alt="AP Body" style={style} />;
 }
-
-// (Här låg AskrSymbol. Borttagen: den renderades ingenstans, så Rollup skakade
-// bort den ur bygget ändå. Symbolen når appen via public/askr-symbol.webp som
-// favicon och som app-ikon via manifestet — ingen komponent behövs för det.)
 
 /**
  * Bakåtkompatibel omslagning: mobilkompanjonen och äldre anrop skickar `size`

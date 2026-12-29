@@ -210,7 +210,7 @@ export function felText(kod) {
   switch (kod) {
     case "not-allowed":
     case "service-not-allowed":
-      return "Mikrofonen är blockerad. Tillåt mikrofon för Askr i webbläsarens inställningar.";
+      return "Mikrofonen är blockerad. Tillåt mikrofon för AP Body i webbläsarens inställningar.";
     case "no-speech":
       return "Hörde ingenting.";
     case "network":
@@ -219,13 +219,13 @@ export function felText(kod) {
       // Ingen ljudström alls. Vanligast i en inbäddad webbvy (en länk öppnad
       // inifrån en annan app) som inte får öppna mikrofonen — samma vägg som
       // app-skalet gick in i.
-      return "Mikrofonen gick inte att öppna, så ingenting spelades in. Öppnar du Askr inifrån en annan app får webbvyn ofta inte tillgång — öppna sidan direkt i webbläsaren i stället.";
+      return "Mikrofonen gick inte att öppna, så ingenting spelades in. Öppnar du AP Body inifrån en annan app får webbvyn ofta inte tillgång — öppna sidan direkt i webbläsaren i stället.";
     case "aborted":
-      return "Inspelningen avbröts innan något hanns säga. Sker ofta när sidan ligger i en inbäddad webbvy — öppna Askr direkt i webbläsaren.";
+      return "Inspelningen avbröts innan något hanns säga. Sker ofta när sidan ligger i en inbäddad webbvy — öppna AP Body direkt i webbläsaren.";
     case "language-not-supported":
       // Kommer efter att omförsöket utan lokalt krav också nekat — då saknas
       // svenskan på riktigt, inte bara offline. Rådet ska peka på var den hämtas.
-      return "Svenska saknas i telefonens taligenkänning. Installera svenskt röstpaket under Inställningar → Allmän hantering → Röstinmatning (Google), eller prova Askr i Chrome.";
+      return "Svenska saknas i telefonens taligenkänning. Installera svenskt röstpaket under Inställningar → Allmän hantering → Röstinmatning (Google), eller prova AP Body i Chrome.";
     default:
       // Namnet är det enda som gör felet lagbart. Att svälja det och skriva en
       // allmän mening har redan kostat två felsökningsvarv.
@@ -360,11 +360,11 @@ export function voiceSupport() {
   };
   if (platformKind() === "ios" && isStandalone()) return {
     ok: false, reason: "ios-hemskarm",
-    note: "Apple har inte kopplat in mikrofonen för webbappar som ligger på hemskärmen — funktionen finns men är tyst. Öppna Askr i Safari om du vill prova rösten där.",
+    note: "Apple har inte kopplat in mikrofonen för webbappar som ligger på hemskärmen — funktionen finns men är tyst. Öppna AP Body i Safari om du vill prova rösten där.",
   };
   if (platformKind() === "ios") return {
     ok: true, reason: "ios-safari",
-    note: "Fungerar i Safari, men inte om du lägger till Askr på hemskärmen.",
+    note: "Fungerar i Safari, men inte om du lägger till AP Body på hemskärmen.",
   };
   return { ok: true, reason: "ok", note: "Säg vikt och reps, till exempel \"åttio åtta\"." };
 }
@@ -405,7 +405,7 @@ export async function micReady() {
       reason: namn === "NotAllowedError" ? "nekad" : namn === "NotFoundError" ? "ingen-mikrofon" : "fel",
       namn,
       note: namn === "NotAllowedError"
-        ? "Mikrofonen är inte tillåten. Tillåt mikrofon för Askr i appens eller webbläsarens inställningar."
+        ? "Mikrofonen är inte tillåten. Tillåt mikrofon för AP Body i appens eller webbläsarens inställningar."
         : namn === "NotFoundError"
         ? "Ingen mikrofon hittades."
         : namn === "NotReadableError"
@@ -421,7 +421,7 @@ export async function micReady() {
         // skicka hen efter något som inte finns. Beskedet säger vad vi vet och
         // pekar på vägen som fungerar.
         ? isAndroidWebView()
-          ? `Röstloggning fungerar inte i app-skalet på den här telefonen (${namn}). Android ger inte skalet tillgång till mikrofonen trots att behörigheten är beviljad, och det går inte att lösa inifrån appen. Öppna Askr i webbläsaren om du vill diktera.`
+          ? `Röstloggning fungerar inte i app-skalet på den här telefonen (${namn}). Android ger inte skalet tillgång till mikrofonen trots att behörigheten är beviljad, och det går inte att lösa inifrån appen. Öppna AP Body i webbläsaren om du vill diktera.`
           : "Mikrofonen är upptagen av något annat. Stäng appar som spelar in och försök igen."
         : `Mikrofonen gick inte att öppna (${namn}). Behörigheten kan mycket väl vara i ordning — det här är något annat, och felnamnet är ledtråden.`,
     };

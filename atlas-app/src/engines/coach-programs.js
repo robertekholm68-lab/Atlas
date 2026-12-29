@@ -8,7 +8,7 @@ import { weeklyVolume, groupSv, MUSCLE_GROUPS, WEEKDAYS, alternativesFor } from 
 const COMPOUND = ["Squat", "Hinge", "Lunge", "Horizontal Push", "Incline Push", "Vertical Push", "Horizontal Pull", "Vertical Pull"];
 const isCompound = e => e && COMPOUND.includes(e.pattern);
 const DAY = 86400000;
-export const EVIDENCE = { measured: { label: "Mätdata", c: "#4DA3FF" }, feedback: { label: "Din feedback", c: "#9B7CFF" }, estimate: { label: "Askr-estimat", c: "#687385" } };
+export const EVIDENCE = { measured: { label: "Mätdata", c: "#4DA3FF" }, feedback: { label: "Din feedback", c: "#9B7CFF" }, estimate: { label: "AP Body-estimat", c: "#687385" } };
 
 function progSessions(program, sessions) {
   return (sessions || []).filter(s => s.programId === program.id).sort((a, b) => (a.completedAt || 0) - (b.completedAt || 0));

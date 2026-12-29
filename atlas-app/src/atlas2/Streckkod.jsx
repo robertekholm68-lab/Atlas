@@ -400,7 +400,7 @@ export function Streckkod({ onLägg, onStäng, onSpara }) {
             </div>
             <div style={{ fontSize: 11.5, color: C.muted, lineHeight: 1.6, marginTop: 10 }}>
               Uppgifterna kommer från produktdatabasen Open Food Facts och är
-              inte kontrollerade av Askr. Livsmedelsregistret är mer tillförlitligt
+              inte kontrollerade av AP Body. Livsmedelsregistret är mer tillförlitligt
               när varan finns där.
             </div>
           </div>

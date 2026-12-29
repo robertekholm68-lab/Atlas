@@ -23,6 +23,9 @@ import { workoutExercises, alternativesFor } from "../engines/programs.js";
 import { progressionSuggestion, lastPerformance, formatWeight, formatVolume } from "../engines/index.js";
 import { buildSession } from "../engines/session.js";
 import { useLayout } from "./layout.js";
+import { useSkärmTänd } from "./skarmlas.js";
+import { RutinView } from "./RutinView.jsx";
+import { DelaPass } from "./DelaPass.jsx";
 import { buildPostSession, attachReason, reasonSignal, målrad } from "../engines/post-session.js";
 import { createSetListener, voiceSupport } from "../engines/voice.js";
 import { EXERCISES } from "../data/exercises.js";
@@ -257,6 +260,8 @@ export function WorkoutView({ live, setLive, sessions, setSessions, onDone, onAb
   // när skärmen är smal.
   const layout = useLayout();
   const it = live.items[live.idx];
+  useSkärmTänd(true);
+  const [värmer, setVärmer] = useState(false);
   const [vikt, setVikt] = useState(it ? it.vikt : null);
   const [reps, setReps] = useState(it ? it.reps : 8);
   const [vila, setVila] = useState(0);
@@ -655,6 +660,11 @@ export function WorkoutView({ live, setLive, sessions, setSessions, onDone, onAb
     </div>
   );
 
+  if (värmer) return (
+    <RutinView typ="uppvärmning" grupper={live.items.map(x => x.grupp).filter(Boolean)}
+      första={{ namn: it.namn, yttreVikt: it.yttreVikt }} onKlar={() => setVärmer(false)} />
+  );
+
   const allaKlara = klaraSet >= totaltSet;
 
   return (
@@ -699,7 +709,7 @@ export function WorkoutView({ live, setLive, sessions, setSessions, onDone, onAb
         ))}
       </div>
 
-      <div style={{ ...card, marginTop: 8, display: "flex", padding: "13px 4px" }}>
+      <div style={{ ...card, marginTop: 8, display: "flex", padding: "9px 4px" }}>
         {[["Passtid", passtid(passMin).tal, passtid(passMin).enhet],
           ["Set klara", `${klaraSet}`, `av ${totaltSet}`],
           ["Övning", `${live.idx + 1}`, `av ${live.items.length}`]].map(([l, v, e], i) => (
@@ -932,14 +942,22 @@ export function WorkoutView({ live, setLive, sessions, setSessions, onDone, onAb
 
           {/* Rösten fyller bara stegarna — "Avsluta set" är fortfarande enda
               vägen in i loggen. */}
+          {/* VÄRM UPP DELAR RAD MED RÖSTKNAPPEN, och bara före passets första
+              set. En egen rad ryms inte: passvyn får inte scrolla på SE. */}
+          <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+          {klaraSet === 0 && !(röst && röst.läge === "lyssnar") && (
+            <button onClick={() => setVärmer(true)} data-varm-upp="1"
+              style={{ ...btnGhost, marginTop: 0, flex: 1, borderColor: C.accent, color: C.accentText }}>Värm upp</button>
+          )}
           <button onClick={lyssnaSet} style={{
-            ...btnGhost, marginTop: 8,
+            ...btnGhost, marginTop: 0, flex: 1,
             borderColor: röst && röst.läge === "lyssnar" ? C.accent : C.border,
             color: röst && röst.läge === "lyssnar" ? C.accentText : C.text2,
           }}>
             <Ikon name={röst && röst.läge === "lyssnar" ? "stopp" : "mikrofon"} size={17} color="currentColor" />
-            {röst && röst.läge === "lyssnar" ? " Lyssnar — tryck för att avbryta" : " Säg set — ”åttio åtta”"}
+            {röst && röst.läge === "lyssnar" ? " Lyssnar — tryck för att avbryta" : (klaraSet === 0 ? " Säg set" : " Säg set — ”åttio åtta”")}
           </button>
+          </div>
 
           {röst && röst.läge === "fel" && (
             <div style={{ textAlign: "center", fontSize: 12, color: C.recovering, lineHeight: 1.55, marginTop: 9 }}>{röst.note}</div>
@@ -1029,6 +1047,7 @@ export function DoneView({ resultat, sessions = [], onReason, onHome, ändrat = 
     [session.id, mål, activeProgram, weights]
   );
   const [svarat, setSvarat] = useState(null);
+  const [vy, setVy] = useState(null);          // null | "dela" | "varva"
   const svara = code => {
     setSvarat(code);
     if (code !== "skip" && onReason) onReason(attachReason(session, code, post.question));
@@ -1041,6 +1060,24 @@ export function DoneView({ resultat, sessions = [], onReason, onHome, ändrat = 
     const o = perÖvning[s.exerciseId] || (perÖvning[s.exerciseId] = { set: 0, max: 0 });
     o.set++; if (s.weight > o.max) o.max = s.weight;
   });
+
+  const stats = session.sport
+          ? [["Tid", minuter, "min"],
+             ["Kondition", Math.round(session.cardioLoad || 0), "last"],
+             session.distanceKm
+               ? ["Distans", String(session.distanceKm).replace(".", ","),
+                  tempoPerKm(session.distanceKm, minuter) ? `km · ${tempoPerKm(session.distanceKm, minuter)}/km` : "km"]
+               : ["Muskler", Object.keys(session.muscleLoads || {}).length, "belastade"]]
+          : [["Tid", minuter, "min"], ["Set", sets.length, "totalt"], ["Volym", formatVolume(volym), "kg"]];
+
+  if (vy === "dela") return (
+    <DelaPass session={session} stats={stats} onStäng={() => setVy(null)}
+      tidigare={(sessions || []).filter(x => x && x.id !== session.id)} />
+  );
+  if (vy === "varva") return (
+    <RutinView typ="nedvarvning" onKlar={() => setVy(null)}
+      grupper={[...new Set(sets.map(s => (EXERCISES.find(e => e.id === s.exerciseId) || {}).group).filter(Boolean))]} />
+  );
 
   return (
     <div style={{ padding: "16px 18px 72px" }}>
@@ -1062,21 +1099,18 @@ export function DoneView({ resultat, sessions = [], onReason, onHome, ändrat = 
             med muskelräkningen i stället för att lägga till en fjärde cell:
             fyra celler blir för trånga på en iPhone SE. Tempot står som enhet
             när det går att räkna, och påstås inte annars. */}
-        {(session.sport
-          ? [["Tid", minuter, "min"],
-             ["Kondition", Math.round(session.cardioLoad || 0), "last"],
-             session.distanceKm
-               ? ["Distans", String(session.distanceKm).replace(".", ","),
-                  tempoPerKm(session.distanceKm, minuter) ? `km · ${tempoPerKm(session.distanceKm, minuter)}/km` : "km"]
-               : ["Muskler", Object.keys(session.muscleLoads || {}).length, "belastade"]]
-          : [["Tid", minuter, "min"], ["Set", sets.length, "totalt"], ["Volym", formatVolume(volym), "kg"]]
-        ).map(([l, v, e], i) => (
+        {stats.map(([l, v, e], i) => (
           <div key={l} style={{ flex: 1, textAlign: "center", borderLeft: i ? `1px solid ${C.border}` : "none" }}>
             <div style={label()}>{l}</div>
             <div style={{ ...hdr(23), marginTop: 3 }}>{v}</div>
             <div style={{ fontSize: 10.5, color: C.muted }}>{e}</div>
           </div>
         ))}
+      </div>
+
+      <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+        <button onClick={() => setVy("varva")} data-varva-ner="1" style={{ ...btnGhost, marginTop: 0, flex: 1 }}>Varva ner</button>
+        <button onClick={() => setVy("dela")} data-dela="1" style={{ ...btnGhost, marginTop: 0, flex: 1 }}>Dela passet</button>
       </div>
 
       {/* PULSEN PÅ KVITTOT — en rad, inte en fjärde cell (fyra celler blir

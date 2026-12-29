@@ -1,6 +1,6 @@
-# ATLAS – kom igång (testare)
+# AP Body – kom igång (testare)
 
-Hej! Det här är en tidig version av **ATLAS**, en app för styrketräning, återhämtning och kost. Den ligger på en länk — du behöver inte installera något från App Store.
+Hej! Det här är en tidig version av **AP Body**, en app för styrketräning, återhämtning och kost. Den ligger på en länk — du behöver inte installera något från App Store.
 
 ## Så kommer du igång
 
@@ -10,12 +10,12 @@ Hej! Det här är en tidig version av **ATLAS**, en app för styrketräning, åt
 4. **Fyll i namn och vikt** om du valde riktig profil. Båda är frivilliga — vikten används för att räkna belastning i kroppsviktsövningar, och utan den utelämnas de beräkningarna hellre än gissas.
 
 ### iPhone
-Tryck på **Dela**-ikonen i Safari (fyrkanten med pilen uppåt) → **Lägg till på hemskärmen** → **Lägg till**. Öppna sedan alltid ATLAS från ikonen på hemskärmen.
+Tryck på **Dela**-ikonen i Safari (fyrkanten med pilen uppåt) → **Lägg till på hemskärmen** → **Lägg till**. Öppna sedan alltid AP Body från ikonen på hemskärmen.
 
 *Varför:* Safari kan rensa bort sparad data för vanliga webbsidor som inte använts på ett tag. Ligger appen på hemskärmen behandlas den som en app och din träningshistorik blir kvar. Notiser fungerar också bara i det läget.
 
 ### Android
-Tryck på **menyn** (tre prickar) → **Installera app**. Öppna sedan ATLAS från ikonen.
+Tryck på **menyn** (tre prickar) → **Installera app**. Öppna sedan AP Body från ikonen.
 
 ## Viktigt vid uppdatering
 
@@ -27,7 +27,7 @@ fallet, i stället för att låtsas att allt är på plats.
 
 - **Din data stannar i din telefon.** Inget konto, ingen server, ingenting skickas till mig. Det betyder också att jag inte ser vad du gör — så berätta gärna.
 - **Ta en backup ibland.** I webbversionen under *Profil → Datasäkerhet* kan du spara allt till en fil. Bra före en längre paus.
-- **Ny version?** Appen säger till med en blå rad högst upp: *"Ny version av ATLAS finns"*. Tryck **Ladda om** så är du uppdaterad.
+- **Ny version?** Appen säger till med en blå rad högst upp: *"Ny version av AP Body finns"*. Tryck **Ladda om** så är du uppdaterad.
 
 ## Vad som fungerar var
 

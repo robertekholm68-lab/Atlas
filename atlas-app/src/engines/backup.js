@@ -49,9 +49,9 @@ export function inspectBackup(text) {
   let obj;
   try { obj = JSON.parse(text); } catch (e) { return { ok: false, error: "Filen är inte giltig JSON." }; }
   if (!obj || obj.app !== "Askr" || !obj.data || typeof obj.data !== "object")
-    return { ok: false, error: "Det här ser inte ut som en Askr-backup." };
+    return { ok: false, error: "Det här ser inte ut som en AP Body-backup." };
   if (obj.backupVersion > BACKUP_VERSION)
-    return { ok: false, error: "Backupen kommer från en nyare version av Askr än den du kör." };
+    return { ok: false, error: "Backupen kommer från en nyare version av AP Body än den du kör." };
   const keys = Object.keys(obj.data);
   return {
     ok: true, obj, keys: keys.length, createdAt: obj.createdAt || null,

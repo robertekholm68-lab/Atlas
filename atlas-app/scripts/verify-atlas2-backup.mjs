@@ -48,7 +48,7 @@ const annan = { app: "Askr", scope: "v3", backupVersion: 1, createdAt: new Date(
 writeFileSync("/tmp/annan-backup.json", JSON.stringify(annan));
 await page.setInputFiles('input[type="file"]', "/tmp/annan-backup.json");
 await page.waitForTimeout(400);
-await kolla("granskning före skrivning visas", finns("ERSÄTTER all Askr 2.0-data"));
+await kolla("granskning före skrivning visas", finns("ERSÄTTER all AP Body-data"));
 await klick("Ersätt och läs in"); await page.waitForFunction(() => document.readyState === "complete" && (document.body.innerText || "").length > 10, { timeout: 25000 }).catch(() => console.log("VÄNTAN GAV UPP"));
 await klick("Mat"); await page.waitForTimeout(400);
 await kolla("återställd data efter omladdning", finns("återställd måltid"));

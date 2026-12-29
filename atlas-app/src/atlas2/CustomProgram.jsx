@@ -165,7 +165,7 @@ export function CustomProgram({ onKlar, onClose }) {
 
       {p.exercises.length === 0 && (
         <div style={{ ...card, padding: 16, marginTop: 12, fontSize: 13, color: C.muted, lineHeight: 1.6 }}>
-          Inga övningar än. Lägg till den första så räknar Askr ut vad passet belastar.
+          Inga övningar än. Lägg till den första så räknar AP Body ut vad passet belastar.
         </div>
       )}
 

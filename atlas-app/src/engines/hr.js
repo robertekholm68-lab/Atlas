@@ -85,7 +85,7 @@ export function bluetoothStatus() {
   if (bluetoothSupported()) return { ok: true, skäl: null };
   const os = platformKind();
   if (os === "ios") return { ok: false, skäl: "Apple har inte implementerat Web Bluetooth, så pulsband går inte att koppla på iPhone." };
-  if (isAndroidWebView()) return { ok: false, skäl: "Appens skal saknar Bluetooth. Öppna Askr i Chrome för att koppla bandet." };
+  if (isAndroidWebView()) return { ok: false, skäl: "Appens skal saknar Bluetooth. Öppna AP Body i Chrome för att koppla bandet." };
   return { ok: false, skäl: "Den här webbläsaren saknar Web Bluetooth. Chrome på Android eller dator har det." };
 }
 
