@@ -67,9 +67,11 @@ const MANIFEST = JSON.stringify({
   background_color: "#0B0B0D",
   theme_color: "#0B0B0D",
   icons: [
-    { src: "./atlas-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
-    { src: "./atlas-icon-512.webp", sizes: "512x512", type: "image/webp", purpose: "any" },
-    { src: "./atlas-icon-512-mask.webp", sizes: "512x512", type: "image/webp", purpose: "maskable" },
+    // ?v= måste höjas när ikonen byts: telefonen hämtar bara en ny ikon om
+    // adressen i manifestet ändrats.
+    { src: "./atlas-icon-192.png?v=ap1", sizes: "192x192", type: "image/png", purpose: "any" },
+    { src: "./atlas-icon-512.webp?v=ap1", sizes: "512x512", type: "image/webp", purpose: "any" },
+    { src: "./atlas-icon-512-mask.webp?v=ap1", sizes: "512x512", type: "image/webp", purpose: "maskable" },
   ],
 }, null, 2);
 

@@ -18,8 +18,8 @@ android {
         minSdk 24
         targetSdk 34
         // Högre än WebView-skalets 1, annars vägrar Android uppdatera.
-        versionCode 2
-        versionName "2.1"
+        versionCode 3
+        versionName "2.2"
     }
 
     signingConfigs {
