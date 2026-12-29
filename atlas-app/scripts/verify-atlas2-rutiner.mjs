@@ -63,7 +63,10 @@ for (const [w, h] of [[375, 667], [390, 844]]) {
   await klick("Avsluta i förtid"); await p.clock.runFor(500);
   kolla(`${w}: låset släpps efter passet`, await p.evaluate(() => window.__lås.tagna - window.__lås.släppta) === 0);
 
-  await klick("Varva ner"); kolla(`${w}: nedvarvning öppnas`, /nedvarvning/i.test(await text())); await p.evaluate(() => document.querySelector('[aria-label="Tillbaka"]').click()); await p.clock.runFor(300);
+  await klick("Varva ner"); kolla(`${w}: nedvarvning öppnas`, /nedvarvning/i.test(await text()));
+  await klick("Starta nedvarvning"); await p.clock.fastForward(150000); await p.clock.runFor(300);
+  kolla(`${w}: två och en halv minut bort hoppar till rätt steg (${await steg()})`, await steg() === 3);
+  await p.evaluate(() => document.querySelector('[aria-label="Tillbaka"]').click()); await p.clock.runFor(300);
   await klick("Dela passet");
   await p.waitForSelector('[data-dela-pass] img', { timeout: 8000 });
   const mått = await p.evaluate(async () => { const i = document.querySelector("[data-dela-pass] img"); await i.decode(); return [i.naturalWidth, i.naturalHeight]; });

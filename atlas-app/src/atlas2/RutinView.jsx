@@ -44,7 +44,15 @@ export function RutinView({ typ, grupper = [], första = null, onKlar }) {
     if (idx < 0 || paus) return;
     const t = setInterval(() => {
       const k = Math.max(0, Math.ceil((slut.current - Date.now()) / 1000));
-      if (k > 0) setKvar(k); else gåTill(idx + 1, true);
+      if (k > 0) { setKvar(k); return; }
+      // Appen kan ha legat i bakgrunden över flera steg. Räkna vidare från det
+      // gamla klockslaget, annars blir rutinen längre än den lovar.
+      let i = idx + 1, gräns = slut.current;
+      while (i < steg.length && gräns + steg[i].sek * 1000 <= Date.now()) { gräns += steg[i].sek * 1000; i++; }
+      if (i >= steg.length) { gåTill(i, true); return; }
+      slut.current = gräns + steg[i].sek * 1000;
+      setIdx(i); setKvar(Math.ceil((slut.current - Date.now()) / 1000));
+      stegCue(signaler.current, steg[i].namn);
     }, 250);
     return () => clearInterval(t);
   }, [idx, paus, steg]);
