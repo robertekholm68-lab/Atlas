@@ -19,6 +19,7 @@ import { ProgressView } from "./ProgressView.jsx";
 import { UtvecklingView } from "./UtvecklingView.jsx";
 import { WorkoutView, DoneView, buildLive } from "./WorkoutView.jsx";
 import { SportView } from "./SportView.jsx";
+import { PROGRAM_EXTRAS } from "../engines/programs.js";
 import { datesText } from "./programfil.js";
 import { ProgramSheet } from "./ProgramSheet.jsx";
 import { ExerciseBank } from "./ExerciseBank.jsx";
@@ -1144,7 +1145,7 @@ export function Atlas2() {
                         {övningar.map((ex, n) => {
                           // Övningens namn slås upp ur banken. Passet bär bara id
                           // och volym; namnet hör hemma på ett ställe.
-                          const info = EXERCISES.find(e => e.id === (ex.exerciseId || ex.exId || ex.id)) || {};
+                          const info = EXERCISES.find(e => e.id === (ex.exerciseId || ex.exId || ex.id)) || PROGRAM_EXTRAS.find(e => e.id === ex.exId) || {};
                           const reps = ex.repMin && ex.repMax && ex.repMin !== ex.repMax
                             ? `${ex.repMin}–${ex.repMax}` : (ex.reps || ex.repMin || "");
                           return (
@@ -1160,7 +1161,7 @@ export function Atlas2() {
                                 </span>}
                               </span>
                               <span style={{ fontSize: 11.5, color: C.muted, flexShrink: 0, whiteSpace: "nowrap" }}>
-                                {[ex.sets ? `${ex.sets} set` : null, reps ? `${reps} reps${ex.perSide ? "/sida" : ""}` : null]
+                                {[ex.sets ? `${ex.sets} set` : null, reps ? `${reps} reps` + (ex.perSide ? "/sida" : "") : null]
                                   .filter(Boolean).join(" · ")}
                               </span>
                             </div>

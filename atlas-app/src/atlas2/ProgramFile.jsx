@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { C, hdr, btnGhost, btnPrimary, card } from "./design.js";
-import { EXERCISES } from "../data/exercises.js";
+import { PROGRAM_EXERCISES as EXERCISES } from "../engines/programs.js";
 import { readPlan, asProgram, datesText, planLog } from "./programfil.js";
 
 const small = { fontSize: 13, lineHeight: 1.55, color: C.text2, overflowWrap: "anywhere" };

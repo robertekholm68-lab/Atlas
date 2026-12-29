@@ -235,6 +235,44 @@ await kolla("vilotimern visas efter set", finnsText("VILA"));
   await sida.close();
 }
 
+// En riktig fil genom filväljaren. Kontrollera även att avbryt, upprepad
+// import och omladdning inte skapar nya program eller loggar framtida pass.
+{
+  const s = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  s.setDefaultTimeout(7500);
+  s.on("pageerror", e => fel.push("programfil: " + e.message));
+  await s.goto("http://localhost:8932/");
+  const knapp = name => s.getByRole("button", { name }).first().click();
+  await knapp(/Kom igång/i);
+  await knapp(/Riktig profil/i);
+  await knapp(/Välj program/i);
+  const välj = obj => s.locator('input[aria-label="Välj programfil"]').setInputFiles({
+    name: "test.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(obj))
+  });
+  const testfil = { format: "askr-program-1", name: "Filtest", workouts: [
+    { name: "Provpass", dates: ["2030-04-01"], exercises: [{ exId: "cable_external_rotation", sets: 2, repMin: 8, repMax: 10 }] }
+  ] };
+  const antal = () => s.evaluate(() => JSON.parse(localStorage.getItem("atlas.v3.programs") || "[]").length);
+  await välj({ scope: "v3", data: {} });
+  await s.getByText(/Välj en ASKR-programfil/).first().waitFor();
+  await välj(testfil);
+  await knapp(/^Avbryt$/i);
+  await kolla("avbruten fil lämnar program oförändrade", (await antal()) === 0);
+  await välj(testfil);
+  await knapp(/Lägg till och aktivera/i);
+  await s.waitForFunction(() => !!JSON.parse(localStorage.getItem("atlas.v3.activeProgramId") || "null"));
+  await välj(testfil);
+  await knapp(/Använd sparat program/i);
+  await kolla("dubbel import ger ett program", (await antal()) === 1);
+  await kolla("import lägger inte till historik", await s.evaluate(() => JSON.parse(localStorage.getItem("atlas.v3.sessions") || "[]").length === 0));
+  await s.reload();
+  await s.getByText(/Föreslaget: Provpass/i).first().waitFor();
+  await knapp(/Starta första passet|Starta pass/i);
+  await s.getByText(/Utåtrotation i kabel/i).first().waitFor();
+  await kolla("importerat pass kan startas efter omladdning", true);
+  await s.close();
+}
+
 console.log(steg.join("\n"));
 if (fel.length) { console.log("\nPAGE ERRORS:\n" + fel.join("\n")); process.exit(1); }
 if (steg.some(s => s.startsWith("FEL"))) process.exit(1);

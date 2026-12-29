@@ -1,5 +1,5 @@
 // Endast träningsplaner. Läs aldrig in profil, historik, råa nycklar eller främmande id:n.
-import { EXERCISES } from "../data/exercises.js";
+import { PROGRAM_EXERCISES as EXERCISES } from "../engines/programs.js";
 import { WEEKDAYS } from "../engines/programs.js";
 
 function krav(ok, message) {
@@ -19,7 +19,7 @@ function exercise(x) {
   return { exId: x.exId, sets: antal(x.sets, 1, 10), repMin, repMax: antal(x.repMax, repMin, 100),
     restSec: antal(x.restSec ?? 90, 10, 600), rir: antal(x.rir ?? 2, 0, 10),
     warmup: antal(x.warmup ?? 0, 0, 6), perSide: x.perSide === true,
-    note: x.note ? text(x.note, 100) : "" };
+    shortName: x.shortName ? text(x.shortName, 32) : "", note: x.note ? text(x.note, 100) : "" };
 }
 
 // En veckas mallar + valfria datum per mall. En månad får inte räknas som en veckas volym.

@@ -91,7 +91,7 @@ Container nollställs mellan sessioner. Varaktig källa = repot
 
 | Sak | Antal |
 |---|---|
-| Övningar | 162 |
+| Övningar | 160 |
 | Maskintyper (`MACHINE_TYPES`) | 43 |
 | Maskinmodeller (`MACHINE_MODELS`) | 67 |
 | Maskinmärken (`MACHINE_BRANDS`) | 14 |
@@ -103,8 +103,8 @@ Container nollställs mellan sessioner. Varaktig källa = repot
 | — varav kuraterade | 73 |
 | Recept | 276 |
 | Recept med bild | 140 av 276 |
-| Övningar med bild (`MED_BILD`) | 58 av 162 |
-| Övningar med teknikpunkter (`TEKNIK_CUES`) | 87 av 162 |
+| Övningar med bild (`MED_BILD`) | 58 av 160 |
+| Övningar med teknikpunkter (`TEKNIK_CUES`) | 87 av 160 |
 | Kunskapsposter | 21 |
 | Kosttillskott | 25 |
 | Tester (vitest) | 1978 i 162 filer |
@@ -237,7 +237,7 @@ Tillkomna i augusti (43 filer totalt): `CustomProgram.jsx` (bygg eget program),
 `CustomRecipe.jsx` (egna recept med beräknad näring), `ExerciseBank.jsx`,
 `MachineGuide.jsx`, `SkannaMaskin.jsx`, `MuscleSplit.jsx` (muskelfördelning),
 `muscleIcon.jsx` (kroppssiluett med primärmuskeln markerad — miniatyren för
-160 av 162 övningar, till skillnad från fotona i `MED_BILD`), `KnowledgeView.jsx`,
+alla 160 övningar, till skillnad från fotona i `MED_BILD`), `KnowledgeView.jsx`,
 `ProfileSheet.jsx`, `UtvecklingView.jsx`, `FotoMaltid.jsx`, `Streckkod.jsx`,
 `sokord.js` (mängdord och synonymer i matsöket).
 
@@ -1453,7 +1453,7 @@ Kunskap, Maskiner och Feedback flyttade till Mer-menyn på Hem, där Om dig,
 Datasäkerhet och Version redan låg. De låg i passflikens rutnät för att det
 fanns plats, inte för att de hör till pass.
 
-**Muskelgruppsvyn är enda ingången till banken**, med "Alla · 162 övningar" som
+**Muskelgruppsvyn är enda ingången till banken**, med "Alla · 160 övningar" som
 första kort. Övningsbanken hade tre ingångar; två av dem var samma lista med
 olika första steg.
 
@@ -1468,8 +1468,8 @@ en flik under. Bottenmarginalen räknar nu med `NAV_HÖJD`.
 
 `MuskelgruppsVy.jsx` — nio kort, ett per grupp i övningsbanken, figuren med
 gruppen markerad. Gruppernas storlek, räknad ur `EXERCISES`: Legs 38, Back 27,
-Shoulders 24, Core 19, Chest 18, Triceps 12, Biceps 11, Glutes 9, Calves 4.
-Summa 162.
+Shoulders 22, Core 19, Chest 18, Triceps 12, Biceps 11, Glutes 9, Calves 4.
+Summa 160.
 
 **Färgen symboliserar gruppen, inte dagsläget** (`C.critical` vid 0,92). Vyn
 färgades först ur användarens återhämtning, som kroppskartan — men det här är en
@@ -2183,5 +2183,5 @@ I riktig profil kan Program läsa lokala JSON-filer av typen askr-program-1.
 Förhandsvisning före aktivering, tidigare program kan väljas igen. Datum hör
 till återkommande passmallar. Turordningen styrs som förut av senast loggade
 pass. Träningsloggen för ett valt program kan kopieras utan profil eller övriga
-pass. Kabelrotationerna 161 och 162 saknar egen region och bidrar därför
-inte till kartans muskelbelastning.
+pass. Kabelrotationerna finns som programtillägg och kan loggas men
+saknar egna regioner och bidrar därför inte till kartans muskelbelastning.

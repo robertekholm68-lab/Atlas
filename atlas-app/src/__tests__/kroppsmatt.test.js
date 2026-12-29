@@ -10,7 +10,7 @@
 // Testerna vaktar därför två saker samtidigt: att kroppsmåtten fungerar, och
 // att den gamla viktkedjan är orörd.
 
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   byggMätning, tolkaTal, slåIhopMätningar, vikterUrMätningar, mätvärde, serie,
   förändring, procentuellFörändring, asymmetri, mättMått, ändraMätning,
@@ -355,7 +355,10 @@ describe("bakåtkompatibilitet med befintlig viktdata", () => {
       byggMätning({ ts: T(60), kg: 87.2, matt: { midja: 99 } }),
       byggMätning({ ts: T(1), kg: 82.4, matt: { midja: 91.5 } }),
     ];
-    const t = trend(m, "kg", 90);
+    // Använd samma referensdag som mätningarna, annars åldras de ur 90-dagarsfönstret.
+    const clock = vi.spyOn(Date, "now").mockReturnValue(NU);
+    let t;
+    try { t = trend(m, "kg", 90); } finally { clock.mockRestore(); }
     expect(t.diff).toBe(-4.8);
     expect(t.punkter).toBe(2);
   });
